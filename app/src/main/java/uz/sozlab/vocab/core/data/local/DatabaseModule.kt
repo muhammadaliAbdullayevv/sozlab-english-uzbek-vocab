@@ -24,7 +24,9 @@ object DatabaseModule {
             context,
             SozLabDatabase::class.java,
             "sozlab_vocab.db"
-        ).build()
+        )
+            .createFromAsset("database/sozlab_prepackaged.db")
+            .build()
 
     @Provides
     fun provideWordDao(database: SozLabDatabase): WordDao = database.wordDao()

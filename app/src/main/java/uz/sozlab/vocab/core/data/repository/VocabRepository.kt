@@ -75,14 +75,33 @@ class VocabRepository @Inject constructor(
 
     fun observeTotalWordCount(): Flow<Int> = wordDao.observeTotalWordCount()
 
-    suspend fun syncFromServer(): Result<Int> = withContext(ioDispatcher) {
+    suspend fun syncFromServer(force: Boolean = false): Result<Int> = withContext(ioDispatcher) {
         syncMutex.withLock {
             _syncStatus.value = SyncStatus(isSyncing = true)
             runCatching {
                 ensureInitialized()
-                Log.i("SozLabSync", "Starting sync from server...")
+                Log.i("SozLabSync", "Checking server dataset version...")
                 val health = apiClient.fetchHealth().getOrThrow()
-                Log.i("SozLabSync", "Health ok: words=${health.wordsCount}, decks=${health.decksCount}")
+                val localCount = wordDao.countWords()
+                val prefs = preferencesDataStore.preferences.first()
+                Log.i(
+                    "SozLabSync",
+                    "Health ok: serverWords=${health.wordsCount}, serverVer=${health.datasetVersion}, localWords=$localCount, localVer=${prefs.syncedDatasetVersion}"
+                )
+                if (!force && localCount >= 12_000 && health.datasetVersion <= prefs.syncedDatasetVersion) {
+                    preferencesDataStore.setSyncMetadata(
+                        version = health.datasetVersion,
+                        epochMs = System.currentTimeMillis()
+                    )
+                    _syncStatus.value = SyncStatus(
+                        isSyncing = false,
+                        syncedSoFar = localCount,
+                        totalTarget = localCount,
+                        lastError = null
+                    )
+                    return@runCatching localCount
+                }
+
                 _syncStatus.value = SyncStatus(isSyncing = true, syncedSoFar = 0, totalTarget = health.wordsCount)
 
                 val remoteDecks = apiClient.fetchDecks().getOrThrow()

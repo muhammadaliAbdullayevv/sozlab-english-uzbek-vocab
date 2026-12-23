@@ -90,7 +90,7 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             isSyncingFlow.value = true
             val isUz = uiState.value.preferences.uiLanguage == AppLanguage.UZBEK
-            vocabRepository.syncFromServer()
+            vocabRepository.syncFromServer(force = true)
                 .onSuccess { syncedCount ->
                     statusMessageFlow.value = if (isUz) {
                         "Serverdan $syncedCount ta so'z sinxronlandi"

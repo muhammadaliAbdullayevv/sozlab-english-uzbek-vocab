@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -105,5 +106,47 @@ class SozLabDatabaseTest {
         assertEquals("kitob, asar", afterUpsert.word.uzbekLatin)
         assertEquals(true, afterUpsert.progress?.isBookmarked)
         assertEquals(3, afterUpsert.progress?.masteryLevel)
+    }
+
+    @Test
+    fun prepackagedDatabase_loadsCleanlyWithAll12kWords() = runTest {
+        val candidates = listOf(
+            File("src/main/assets/database/sozlab_prepackaged.db"),
+            File("app/src/main/assets/database/sozlab_prepackaged.db")
+        )
+        val assetDb = candidates.firstOrNull { it.exists() }
+        assertTrue("Prepackaged DB asset missing", assetDb != null)
+
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val verifyName = "prepackaged_verify_${System.nanoTime()}.db"
+        val prepackagedDb = Room.databaseBuilder(
+            context,
+            SozLabDatabase::class.java,
+            verifyName
+        )
+            .createFromFile(assetDb!!)
+            .allowMainThreadQueries()
+            .build()
+
+        try {
+            val wordCount = prepackagedDb.wordDao().countWords()
+            val deckCount = prepackagedDb.deckDao().countSeededDecks()
+            val firstPage = prepackagedDb.wordDao().observeDictionarySummaries(
+                query = "",
+                cefrLevel = null,
+                partOfSpeech = null,
+                bookmarkedOnly = false,
+                limit = 400
+            ).first()
+            val ftsHits = prepackagedDb.wordDao().searchFts("ability*", 10)
+
+            assertTrue("Expected >= 12000 words, got $wordCount", wordCount >= 12_000)
+            assertTrue("Expected >= 9 decks, got $deckCount", deckCount >= 9)
+            assertEquals(400, firstPage.size)
+            assertTrue("Expected FTS match for ability*", ftsHits.isNotEmpty())
+        } finally {
+            prepackagedDb.close()
+            context.deleteDatabase(verifyName)
+        }
     }
 }

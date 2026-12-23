@@ -1,3 +1,8 @@
 -keepattributes Signature
 -keepattributes *Annotation*
 -keep class kotlinx.serialization.** { *; }
+-keep class uz.sozlab.vocab.core.data.remote.** { *; }
+-keep class uz.sozlab.vocab.core.data.local.entity.** { *; }
+-keep class uz.sozlab.vocab.core.data.local.dao.WordSummaryRow { *; }
+-keep class uz.sozlab.vocab.core.data.local.dao.DeckWithStatsRow { *; }
+-keep class uz.sozlab.vocab.core.notifications.** { *; }
