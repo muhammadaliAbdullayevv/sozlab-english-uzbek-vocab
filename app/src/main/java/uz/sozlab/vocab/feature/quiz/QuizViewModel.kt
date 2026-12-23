@@ -61,7 +61,7 @@ class QuizViewModel @Inject constructor(
 
     private val modeName: String = savedStateHandle.get<String>("modeName") ?: QuizMode.MULTIPLE_CHOICE.name
     private val deckIdArg: Long = savedStateHandle.get<Long>("deckId") ?: -1L
-    private val targetDeckId: Long? = deckIdArg.takeIf { it > 0L }
+    private val targetDeckId: Long? = deckIdArg.takeIf { it > 0L || it == VocabRepository.WEAK_WORDS_DECK_ID }
 
     private val quizMode: QuizMode = QuizMode.entries.firstOrNull { it.name == modeName } ?: QuizMode.MULTIPLE_CHOICE
 
@@ -89,7 +89,11 @@ class QuizViewModel @Inject constructor(
                 )
             }
             val prefs = preferencesDataStore.preferences.first()
-            val (targets, pool) = vocabRepository.getQuizWordsAndPool(deckId = targetDeckId, count = 10)
+            val (targets, pool) = vocabRepository.getQuizWordsAndPool(
+                deckId = targetDeckId,
+                count = if (quizMode == QuizMode.CONTEXT_CLOZE) 40 else 10,
+                requireExamples = quizMode == QuizMode.CONTEXT_CLOZE
+            )
             val generated = quizGenerator.generateQuestions(
                 mode = quizMode,
                 targetWords = targets,
@@ -129,6 +133,7 @@ class QuizViewModel @Inject constructor(
         val isCorrect = when (question) {
             is QuizQuestion.MultipleChoice -> optionIndex == question.correctIndex
             is QuizQuestion.Listening -> optionIndex == question.correctIndex
+            is QuizQuestion.ContextCloze -> optionIndex == question.correctIndex
             else -> false
         }
         val gain = if (isCorrect) 8 else 2

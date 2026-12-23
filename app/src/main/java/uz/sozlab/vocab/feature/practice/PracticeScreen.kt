@@ -62,6 +62,7 @@ import uz.sozlab.vocab.core.ui.theme.bentoTokens
 fun PracticeScreen(
     onStartFlashcards: () -> Unit,
     onStartQuizMode: (QuizMode) -> Unit,
+    onReviewWeakWords: () -> Unit,
     onOpenDeck: (Long) -> Unit,
     onOpenSettings: () -> Unit,
     viewModel: PracticeViewModel = hiltViewModel()
@@ -263,6 +264,63 @@ fun PracticeScreen(
             }
         }
 
+        // Mistakes Notebook: Review Weak Words (auto-populated from missed quizzes & "Again" reviews)
+        if (state.weakWordsCount > 0) {
+            item {
+                val weakBg = if (tokens.isDark) Color(0xFF3F1D2B) else Color(0xFFFFF1F2)
+                val weakBorder = if (tokens.isDark) Color(0xFF881337) else Color(0xFFFECDD3)
+                val weakAccent = if (tokens.isDark) Color(0xFFFDA4AF) else Color(0xFFE11D48)
+
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable(onClick = onReviewWeakWords),
+                    shape = RoundedCornerShape(16.dp),
+                    color = weakBg,
+                    border = BorderStroke(1.dp, weakBorder)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = if (strings.isUzbek) "Xato qilingan so'zlar" else "Needs Review · Weak Words",
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = if (strings.isUzbek) {
+                                    "${state.weakWordsCount} ta so'zni qayta mustahkamlang"
+                                } else {
+                                    "${state.weakWordsCount} words missed in quizzes or flashcards"
+                                },
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Surface(
+                            color = weakAccent,
+                            shape = RoundedCornerShape(10.dp)
+                        ) {
+                            Text(
+                                text = if (strings.isUzbek) "Mashq →" else "Drill →",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         // Section: Interactive Quiz Modes (color-coded mode cards)
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -337,6 +395,19 @@ fun PracticeScreen(
                         modifier = Modifier.weight(1f)
                     )
                 }
+
+                // Featured Context Cloze Mode (Fill in the blank from real sentences)
+                QuizModeCard(
+                    title = if (strings.isUzbek) "Gapni to'ldirish" else "Context Cloze",
+                    subtitle = if (strings.isUzbek) "Real inglizcha gap ichidan so'zni toping" else "Pick the missing word in a real example sentence",
+                    badgeText = if (strings.isUzbek) "Kontekst" else "Sentence Blank",
+                    icon = Icons.AutoMirrored.Rounded.MenuBook,
+                    iconBg = blueTint,
+                    iconTint = blueInk,
+                    borderColor = tokens.border,
+                    onClick = { onStartQuizMode(QuizMode.CONTEXT_CLOZE) },
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
 

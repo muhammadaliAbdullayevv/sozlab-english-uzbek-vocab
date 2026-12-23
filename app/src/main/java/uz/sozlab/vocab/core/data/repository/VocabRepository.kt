@@ -65,6 +65,11 @@ class VocabRepository @Inject constructor(
     private val streakCalculator: StreakCalculator,
     @IoDispatcher private val ioDispatcher: CoroutineDispatcher
 ) {
+    companion object {
+        const val WEAK_WORDS_DECK_ID = -2L
+        const val BUNDLED_DATASET_VERSION = 2
+    }
+
     private val syncMutex = Mutex()
     private val _syncStatus = MutableStateFlow(SyncStatus())
     val syncStatus: StateFlow<SyncStatus> = _syncStatus.asStateFlow()
@@ -88,7 +93,12 @@ class VocabRepository @Inject constructor(
                     "SozLabSync",
                     "Health ok: serverWords=${health.wordsCount}, serverVer=${health.datasetVersion}, localWords=$localCount, localVer=${prefs.syncedDatasetVersion}"
                 )
-                if (!force && localCount >= 12_000 && health.datasetVersion <= prefs.syncedDatasetVersion) {
+                val effectiveVersion = if (localCount >= 12_600) {
+                    maxOf(prefs.syncedDatasetVersion, BUNDLED_DATASET_VERSION)
+                } else {
+                    prefs.syncedDatasetVersion
+                }
+                if (!force && localCount >= health.wordsCount && health.datasetVersion <= effectiveVersion) {
                     preferencesDataStore.setSyncMetadata(
                         version = health.datasetVersion,
                         epochMs = System.currentTimeMillis()
@@ -266,6 +276,39 @@ class VocabRepository @Inject constructor(
     fun observeBookmarkedCount(): Flow<Int> =
         progressDao.observeBookmarkedCount()
 
+    fun observeWeakWordsCount(): Flow<Int> =
+        progressDao.observeWeakWordsCount()
+
+    fun observeWeakWords(): Flow<List<Word>> =
+        wordDao.observeWeakWords().map { list -> list.map { it.toDomain() } }
+
+    suspend fun findFuzzySuggestions(
+        query: String,
+        cefrLevel: CefrLevel?
+    ): List<uz.sozlab.vocab.core.domain.model.WordListEntry> = withContext(ioDispatcher) {
+        val clean = query.trim().lowercase()
+        if (clean.length < 3) return@withContext emptyList()
+        val firstChar = clean.take(1)
+        val minLen = (clean.length - 2).coerceAtLeast(1)
+        val maxLen = clean.length + 2
+        val candidates = wordDao.getFuzzyCandidates(
+            firstEn = firstChar,
+            firstUz = firstChar,
+            minLen = minLen,
+            maxLen = maxLen,
+            cefrLevel = cefrLevel?.name,
+            limit = 300
+        ).map { row ->
+            uz.sozlab.vocab.core.domain.model.WordListEntry(
+                id = row.id,
+                english = row.english,
+                uzbekLatin = row.uzbekLatin,
+                isBookmarked = row.isBookmarked
+            )
+        }
+        uz.sozlab.vocab.core.domain.usecase.FuzzySearchMatcher.findBestMatches(clean, candidates, maxResults = 6)
+    }
+
     fun observeCefrStats(): Flow<List<CefrMasteryStat>> =
         progressDao.observeCefrMasteryStats().map { list ->
             list.map { it.toDomain() }.sortedBy { it.level.sortOrder }
@@ -287,6 +330,9 @@ class VocabRepository @Inject constructor(
         maxSessionSize: Int = 20
     ): List<Word> = withContext(ioDispatcher) {
         ensureInitialized()
+        if (deckId == WEAK_WORDS_DECK_ID) {
+            return@withContext wordDao.getWeakWords(maxSessionSize).map { it.toDomain() }
+        }
         val now = System.currentTimeMillis()
         val prefs = preferencesDataStore.preferences.first()
         val todayActivity = activityDao.getActivityForDay(LocalDate.now().toEpochDay())
@@ -324,16 +370,23 @@ class VocabRepository @Inject constructor(
 
     suspend fun getQuizWordsAndPool(
         deckId: Long? = null,
-        count: Int = 10
+        count: Int = 10,
+        requireExamples: Boolean = false
     ): Pair<List<Word>, List<Word>> = withContext(ioDispatcher) {
         ensureInitialized()
-        val pool = wordDao.getTopFrequencyWords(180).map { it.toDomain() }
-        val targets = if (deckId != null) {
-            wordDao.getWordsInDeck(deckId).map { it.toDomain() }
-        } else {
-            val now = System.currentTimeMillis()
-            val due = wordDao.getDueWords(now, count).map { it.toDomain() }
-            if (due.size >= 4) due else pool.shuffled().take(count)
+        val pool = wordDao.getTopFrequencyWords(220).map { it.toDomain() }
+        val targets = when {
+            deckId == WEAK_WORDS_DECK_ID -> {
+                val weak = wordDao.getWeakWords(count.coerceAtLeast(15)).map { it.toDomain() }
+                if (requireExamples) weak.filter { it.exampleEn.isNotBlank() }.ifEmpty { weak } else weak
+            }
+            deckId != null -> wordDao.getWordsInDeck(deckId).map { it.toDomain() }
+            requireExamples -> wordDao.getWordsWithExamples(80).map { it.toDomain() }.shuffled().take(count.coerceAtLeast(24))
+            else -> {
+                val now = System.currentTimeMillis()
+                val due = wordDao.getDueWords(now, count).map { it.toDomain() }
+                if (due.size >= 4) due else pool.shuffled().take(count)
+            }
         }
         targets to pool
     }

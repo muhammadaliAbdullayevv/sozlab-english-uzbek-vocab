@@ -78,4 +78,28 @@ class QuizGeneratorTest {
             assertTrue(listening.correctIndex in 0..3)
         }
     }
+
+    @Test
+    fun contextCloze_blanksTargetWordAndCreatesValidOptions() {
+        val exampleWords = listOf(
+            Word(1, "book", "kitob", "", "/bʊk/", "/bʊk/", PartOfSpeech.NOUN, CefrLevel.A1, 1, "", "", "I bought a new book yesterday.", "Kecha yangi kitob sotib oldim."),
+            Word(2, "water", "suv", "", "/ˈwɔːtər/", "/ˈwɔːtə/", PartOfSpeech.NOUN, CefrLevel.A1, 2, "", "", "Drink enough water every day.", "Har kuni yetarli suv iching."),
+            Word(3, "friend", "do'st", "", "/frend/", "/frend/", PartOfSpeech.NOUN, CefrLevel.A1, 3, "", "", "My friend lives in Tashkent.", "Do'stim Toshkentda yashaydi."),
+            Word(4, "school", "maktab", "", "/skuːl/", "/skuːl/", PartOfSpeech.NOUN, CefrLevel.A1, 4, "", "", "She walks to school each morning.", "U har tong maktabga piyoda boradi.")
+        )
+        val questions = generator.generateQuestions(
+            mode = QuizMode.CONTEXT_CLOZE,
+            targetWords = exampleWords,
+            distractorPool = exampleWords,
+            count = 4,
+            random = Random(11)
+        )
+        assertEquals(4, questions.size)
+        questions.forEach { q ->
+            val cloze = q as QuizQuestion.ContextCloze
+            assertTrue("Expected _____ in ${cloze.blankedSentence}", cloze.blankedSentence.contains("_____"))
+            assertEquals(4, cloze.options.size)
+            assertEquals(cloze.targetWord.english, cloze.options[cloze.correctIndex])
+        }
+    }
 }

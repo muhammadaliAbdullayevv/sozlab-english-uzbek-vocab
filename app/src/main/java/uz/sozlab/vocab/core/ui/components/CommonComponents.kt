@@ -1,5 +1,14 @@
 package uz.sozlab.vocab.core.ui.components
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,10 +34,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.SlowMotionVideo
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -42,20 +54,28 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import uz.sozlab.vocab.core.domain.model.CefrLevel
 import uz.sozlab.vocab.core.domain.model.Deck
 import uz.sozlab.vocab.core.domain.model.Word
 import uz.sozlab.vocab.core.domain.model.WordListEntry
+import uz.sozlab.vocab.core.domain.usecase.WordInsightsHelper
 import uz.sozlab.vocab.core.ui.theme.bentoTokens
 
 /**
@@ -273,6 +293,118 @@ fun WordDetailBottomSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val isBookmarked = word.progress?.isBookmarked == true
     val tokens = bentoTokens()
+    val context = LocalContext.current
+    val insights = remember(word.id) { WordInsightsHelper.extractInsights(word) }
+
+    var isShadowing by remember(word.id) { mutableStateOf(false) }
+    var shadowingFeedback by remember(word.id) { mutableStateOf<Pair<Boolean?, String>?>(null) }
+
+    val speechRecognizer = remember(context) {
+        if (SpeechRecognizer.isRecognitionAvailable(context)) {
+            SpeechRecognizer.createSpeechRecognizer(context)
+        } else {
+            null
+        }
+    }
+
+    DisposableEffect(word.id, speechRecognizer) {
+        if (speechRecognizer != null) {
+            speechRecognizer.setRecognitionListener(
+                object : RecognitionListener {
+                    override fun onReadyForSpeech(params: Bundle?) {
+                        isShadowing = true
+                        shadowingFeedback = null to if (strings.isUzbek) {
+                            "Ayting: \"${word.english}\"..."
+                        } else {
+                            "Say \"${word.english}\"..."
+                        }
+                    }
+
+                    override fun onBeginningOfSpeech() {}
+                    override fun onRmsChanged(rmsdB: Float) {}
+                    override fun onBufferReceived(buffer: ByteArray?) {}
+                    override fun onEndOfSpeech() {
+                        isShadowing = false
+                    }
+
+                    override fun onError(error: Int) {
+                        isShadowing = false
+                        if (error != SpeechRecognizer.ERROR_CLIENT) {
+                            shadowingFeedback = false to if (strings.isUzbek) {
+                                "Ovoz eshitilmadi, qayta urinib ko'ring"
+                            } else {
+                                "Didn't catch that — tap Say It again"
+                            }
+                        }
+                    }
+
+                    override fun onResults(results: Bundle?) {
+                        isShadowing = false
+                        val hypotheses = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
+                        val targetNorm = word.english.trim().lowercase().replace(Regex("[^a-z\\s']"), "")
+                        val matched = hypotheses.any { cand ->
+                            val clean = cand.trim().lowercase().replace(Regex("[^a-z\\s']"), "")
+                            clean == targetNorm || clean.contains(targetNorm)
+                        }
+                        val heard = hypotheses.firstOrNull().orEmpty()
+                        shadowingFeedback = if (matched) {
+                            true to if (strings.isUzbek) "Zo'r talaffuz! ✓" else "Great pronunciation! ✓"
+                        } else {
+                            false to if (strings.isUzbek) {
+                                "Eshitildi: \"$heard\" — \"${word.english}\" deb ayting"
+                            } else {
+                                "Heard \"$heard\" — try \"${word.english}\""
+                            }
+                        }
+                    }
+
+                    override fun onPartialResults(partialResults: Bundle?) {}
+                    override fun onEvent(eventType: Int, params: Bundle?) {}
+                }
+            )
+        }
+        onDispose {
+            runCatching { speechRecognizer?.destroy() }
+        }
+    }
+
+    val startShadowing: () -> Unit = {
+        if (speechRecognizer == null) {
+            shadowingFeedback = false to if (strings.isUzbek) "Mikrofon xizmati mavjud emas" else "Speech service unavailable"
+        } else if (isShadowing) {
+            runCatching { speechRecognizer.stopListening() }
+            isShadowing = false
+        } else {
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")
+                putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+            }
+            runCatching {
+                isShadowing = true
+                speechRecognizer.startListening(intent)
+            }.onFailure {
+                isShadowing = false
+                shadowingFeedback = false to if (strings.isUzbek) "Mikrofonni yoqib bo'lmadi" else "Could not start microphone"
+            }
+        }
+    }
+
+    val micPermLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) startShadowing() else {
+            shadowingFeedback = false to if (strings.isUzbek) "Mikrofon ruxsati kerak" else "Microphone permission required"
+        }
+    }
+
+    val onSayItClick: () -> Unit = {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            startShadowing()
+        } else {
+            micPermLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -366,19 +498,19 @@ fun WordDetailBottomSheet(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Button(
                         onClick = onSpeakNormal,
                         shape = RoundedCornerShape(12.dp),
-                        contentPadding = PaddingValues(vertical = 10.dp, horizontal = 14.dp),
+                        contentPadding = PaddingValues(vertical = 10.dp, horizontal = 10.dp),
                         modifier = Modifier
-                            .weight(1.25f)
-                            .height(42.dp)
+                            .weight(1.1f)
+                            .height(40.dp)
                     ) {
-                        Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(strings.listenNormal, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null, modifier = Modifier.size(17.dp))
+                        Spacer(Modifier.width(5.dp))
+                        Text(strings.listenNormal, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     }
                     Button(
                         onClick = onSpeakSlow,
@@ -387,14 +519,65 @@ fun WordDetailBottomSheet(
                             containerColor = tokens.surfaceAlt,
                             contentColor = MaterialTheme.colorScheme.primary
                         ),
-                        contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp),
+                        contentPadding = PaddingValues(vertical = 10.dp, horizontal = 10.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(42.dp)
+                            .height(40.dp)
                     ) {
-                        Icon(Icons.Rounded.SlowMotionVideo, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(strings.slowAudio, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Icon(Icons.Rounded.SlowMotionVideo, contentDescription = null, modifier = Modifier.size(17.dp))
+                        Spacer(Modifier.width(5.dp))
+                        Text(if (strings.isUzbek) "Sekin" else "0.75x", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    }
+                    Button(
+                        onClick = onSayItClick,
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (isShadowing) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = if (isShadowing) Color.White else MaterialTheme.colorScheme.onSecondaryContainer
+                        ),
+                        contentPadding = PaddingValues(vertical = 10.dp, horizontal = 10.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(40.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isShadowing) Icons.Rounded.GraphicEq else Icons.Rounded.Mic,
+                            contentDescription = null,
+                            modifier = Modifier.size(17.dp)
+                        )
+                        Spacer(Modifier.width(5.dp))
+                        Text(
+                            text = if (isShadowing) "..." else if (strings.isUzbek) "Ayting" else "Say It",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+                shadowingFeedback?.let { (passed, msg) ->
+                    val pillBg = when (passed) {
+                        true -> if (tokens.isDark) Color(0xFF064E3B) else Color(0xFFD1FAE5)
+                        false -> MaterialTheme.colorScheme.secondaryContainer
+                        null -> tokens.surfaceAlt
+                    }
+                    val pillFg = when (passed) {
+                        true -> if (tokens.isDark) Color(0xFF6EE7B7) else Color(0xFF065F46)
+                        false -> MaterialTheme.colorScheme.onSecondaryContainer
+                        null -> MaterialTheme.colorScheme.primary
+                    }
+                    Surface(
+                        color = pillBg,
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = msg,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = pillFg,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                        )
                     }
                 }
             }
@@ -503,6 +686,66 @@ fun WordDetailBottomSheet(
                                     lineHeight = 19.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 3b. Grammar Forms & Collocations Insights (clean editorial strip)
+            if (insights.formsLabel != null || insights.collocations.isNotEmpty()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp)
+                        .padding(bottom = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.AutoAwesome,
+                            contentDescription = null,
+                            tint = Color(0xFF7C3AED),
+                            modifier = Modifier.size(15.dp)
+                        )
+                        Text(
+                            text = if (strings.isUzbek) "SHAKLLAR VA BIRIKMALAR" else "FORMS & COLLOCATIONS",
+                            fontSize = 11.sp,
+                            letterSpacing = 1.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF7C3AED)
+                        )
+                    }
+                    insights.formsLabel?.let { forms ->
+                        Text(
+                            text = forms,
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (insights.collocations.isNotEmpty()) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            insights.collocations.forEach { collocation ->
+                                Surface(
+                                    color = if (tokens.isDark) Color(0xFF2E1065) else Color(0xFFF3E8FF),
+                                    shape = RoundedCornerShape(8.dp)
+                                ) {
+                                    Text(
+                                        text = collocation,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = if (tokens.isDark) Color(0xFFDDD6FE) else Color(0xFF6D28D9),
+                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                    )
+                                }
                             }
                         }
                     }

@@ -376,6 +376,11 @@ private fun SozLabRoot(
                     onStartQuizMode = { mode ->
                         navController.navigate(SozLabRoute.QuizSession(modeName = mode.name))
                     },
+                    onReviewWeakWords = {
+                        navController.navigate(
+                            SozLabRoute.Flashcards(uz.sozlab.vocab.core.data.repository.VocabRepository.WEAK_WORDS_DECK_ID)
+                        )
+                    },
                     onOpenDeck = { deckId -> navController.navigate(SozLabRoute.DeckDetail(deckId)) },
                     onOpenSettings = { navController.navigate(SozLabRoute.Settings) }
                 )

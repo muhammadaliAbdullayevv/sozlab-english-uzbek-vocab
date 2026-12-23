@@ -46,7 +46,7 @@ class FlashcardViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val deckIdArg: Long = savedStateHandle.get<Long>("deckId") ?: -1L
-    private val targetDeckId: Long? = deckIdArg.takeIf { it > 0L }
+    private val targetDeckId: Long? = deckIdArg.takeIf { it > 0L || it == VocabRepository.WEAK_WORDS_DECK_ID }
 
     private val _uiState = MutableStateFlow(FlashcardUiState())
     val uiState: StateFlow<FlashcardUiState> = _uiState.asStateFlow()

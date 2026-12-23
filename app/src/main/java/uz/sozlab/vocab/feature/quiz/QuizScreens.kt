@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Keyboard
+import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
@@ -106,6 +107,12 @@ fun QuizSetupScreen(
                 subtitle = if (isUzbek) "Talaffuzni tinglab ma'nosini toping" else "Hear English audio and select meaning",
                 icon = Icons.Rounded.Headphones,
                 onClick = { onSelectMode(QuizMode.LISTENING) }
+            )
+            QuizModeCard(
+                title = if (isUzbek) "Gapni to'ldirish" else "Context Cloze",
+                subtitle = if (isUzbek) "Real gapdagi bo'sh joyni to'ldiring" else "Fill the blank inside a real sentence",
+                icon = Icons.Rounded.MenuBook,
+                onClick = { onSelectMode(QuizMode.CONTEXT_CLOZE) }
             )
         }
     }
@@ -255,6 +262,16 @@ fun QuizSessionScreen(
                                     modifier = Modifier.weight(1f)
                                 )
                             }
+                            is QuizQuestion.ContextCloze -> {
+                                ContextClozeView(
+                                    question = question,
+                                    selectedIndex = state.selectedOptionIndex,
+                                    submitted = state.answerSubmitted,
+                                    isUzbek = isUz,
+                                    onSelect = viewModel::selectOption,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                         }
 
                         if (state.answerSubmitted) {
@@ -379,6 +396,68 @@ private fun ListeningQuestionView(
                 )
                 OutlinedButton(onClick = onPlaySlow) {
                     Text(if (isUzbek) "Sekinroq tinglash (0.75x)" else "Play Slowly (0.75x)")
+                }
+            }
+        }
+
+        question.options.forEachIndexed { idx, option ->
+            OptionCard(
+                text = option,
+                isSelected = selectedIndex == idx,
+                isCorrectOption = idx == question.correctIndex,
+                submitted = submitted,
+                onClick = { onSelect(idx) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun ContextClozeView(
+    question: QuizQuestion.ContextCloze,
+    selectedIndex: Int?,
+    submitted: Boolean,
+    isUzbek: Boolean,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = if (isUzbek) "GAPNI TO'LDIRING" else "COMPLETE THE SENTENCE",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = question.blankedSentence,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold
+                )
+                if (submitted) {
+                    Text(
+                        text = "${question.targetWord.english} — ${question.targetWord.uzbekLatin}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    if (question.sentenceUz.isNotBlank()) {
+                        Text(
+                            text = question.sentenceUz,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }

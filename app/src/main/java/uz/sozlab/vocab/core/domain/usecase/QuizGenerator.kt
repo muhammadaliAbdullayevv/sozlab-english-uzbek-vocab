@@ -10,7 +10,8 @@ enum class QuizMode {
     MULTIPLE_CHOICE,
     TYPING,
     MATCHING,
-    LISTENING
+    LISTENING,
+    CONTEXT_CLOZE
 }
 
 enum class QuizDirection {
@@ -48,6 +49,14 @@ sealed interface QuizQuestion {
         override val targetWord: Word,
         val pairs: List<Word>
     ) : QuizQuestion
+
+    data class ContextCloze(
+        override val targetWord: Word,
+        val blankedSentence: String,
+        val sentenceUz: String,
+        val options: List<String>,
+        val correctIndex: Int
+    ) : QuizQuestion
 }
 
 @Singleton
@@ -76,6 +85,16 @@ class QuizGenerator @Inject constructor() {
             }
         }
 
+        if (mode == QuizMode.CONTEXT_CLOZE) {
+            val clozeCandidates = combinedPool
+                .filter { it.exampleEn.isNotBlank() && it.english.length >= 3 && !it.english.contains(' ') }
+            val orderedTargets = (targetWords.filter { it.exampleEn.isNotBlank() && !it.english.contains(' ') } + clozeCandidates)
+                .distinctBy { it.id }
+            return orderedTargets
+                .mapNotNull { buildContextCloze(it, combinedPool, random) }
+                .take(count)
+        }
+
         val selected = targetWords.shuffled(random).take(count)
         return selected.mapIndexed { index, word ->
             val direction = if (index % 2 == 0) QuizDirection.EN_TO_UZ else QuizDirection.UZ_TO_EN
@@ -83,7 +102,7 @@ class QuizGenerator @Inject constructor() {
                 QuizMode.MULTIPLE_CHOICE -> buildMultipleChoice(word, direction, combinedPool, random)
                 QuizMode.TYPING -> buildTyping(word, direction)
                 QuizMode.LISTENING -> buildListening(word, combinedPool, random)
-                QuizMode.MATCHING -> error("Handled above")
+                QuizMode.MATCHING, QuizMode.CONTEXT_CLOZE -> error("Handled above")
             }
         }
     }
@@ -132,6 +151,29 @@ class QuizGenerator @Inject constructor() {
         val options = (distractors + correctText).distinct().shuffled(random)
         return QuizQuestion.Listening(
             targetWord = word,
+            options = options,
+            correctIndex = options.indexOf(correctText)
+        )
+    }
+
+    private fun buildContextCloze(
+        word: Word,
+        pool: List<Word>,
+        random: Random
+    ): QuizQuestion.ContextCloze? {
+        val rawSentence = word.exampleEn.trim()
+        if (rawSentence.isBlank()) return null
+        val pattern = Regex("\\b${Regex.escape(word.english.trim())}[a-z]{0,4}\\b", RegexOption.IGNORE_CASE)
+        if (!pattern.containsMatchIn(rawSentence)) return null
+        val blanked = pattern.replaceFirst(rawSentence, "_____")
+        val correctText = word.english
+        val distractors = pickDistractors(word, pool, 3, random).map { it.english }
+        val options = (distractors + correctText).distinct().shuffled(random)
+        if (options.size < 2) return null
+        return QuizQuestion.ContextCloze(
+            targetWord = word,
+            blankedSentence = blanked,
+            sentenceUz = word.exampleUz,
             options = options,
             correctIndex = options.indexOf(correctText)
         )

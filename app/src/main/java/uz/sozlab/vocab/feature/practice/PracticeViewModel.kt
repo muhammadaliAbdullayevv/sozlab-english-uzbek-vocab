@@ -20,6 +20,7 @@ data class PracticeUiState(
     val streak: StreakSummary = StreakSummary(0, 0, 0, 0, 0, false),
     val dailyGoalXp: Int = 50,
     val dueCount: Int = 0,
+    val weakWordsCount: Int = 0,
     val masteredCount: Int = 0,
     val recommendedDecks: List<Deck> = emptyList()
 )
@@ -34,12 +35,12 @@ class PracticeViewModel @Inject constructor(
         preferencesDataStore.preferences,
         vocabRepository.observeStreakSummary(),
         vocabRepository.observeDueCount(),
-        vocabRepository.observeMasteredCount(),
+        vocabRepository.observeWeakWordsCount(),
         vocabRepository.observeDecks()
     ) { prefs: UserPreferences,
         streak: StreakSummary,
         due: Int,
-        mastered: Int,
+        weakCount: Int,
         decks: List<Deck> ->
         val sortedDecks = decks
             .filter { !it.isCustom }
@@ -51,7 +52,8 @@ class PracticeViewModel @Inject constructor(
             streak = streak,
             dailyGoalXp = prefs.dailyGoalXp,
             dueCount = due,
-            masteredCount = mastered,
+            weakWordsCount = weakCount,
+            masteredCount = 0,
             recommendedDecks = sortedDecks
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PracticeUiState())

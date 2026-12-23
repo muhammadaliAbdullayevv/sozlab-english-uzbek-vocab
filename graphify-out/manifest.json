@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "app/build.gradle.kts": {
-    "mtime": 1798055175.3622947,
-    "seen": 1798055302.2624228,
-    "ast_hash": "b05f5dcfabef6906790ad98b56d24eaa",
+    "mtime": 1798065485.1765175,
+    "seen": 1798065662.588951,
+    "ast_hash": "72c0239a388503f732b353b6891e746d",
     "semantic_hash": ""
   },
   "app/schemas/uz.sozlab.vocab.core.data.local.SozLabDatabase/1.json": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/MainActivity.kt": {
-    "mtime": 1798053195.287267,
-    "seen": 1798053537.4728315,
-    "ast_hash": "1137a7e7a13044d5e908e0ea541ecd99",
+    "mtime": 1798065348.8798847,
+    "seen": 1798065662.5889585,
+    "ast_hash": "7f8f6c2cf44fbe8927ad2c0f4b87e1f1",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/SozLabApp.kt": {
@@ -96,15 +96,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/data/local/dao/ProgressAndActivityDao.kt": {
-    "mtime": 1797972624.7923064,
-    "seen": 1797973112.411622,
-    "ast_hash": "797f3371d1c04baa56c3a8b4a906e1aa",
+    "mtime": 1798065268.3085108,
+    "seen": 1798065662.5889688,
+    "ast_hash": "9de9fd02fa419fcb494c52d35eec533a",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/data/local/dao/WordDao.kt": {
-    "mtime": 1798053195.297267,
-    "seen": 1798053537.4728565,
-    "ast_hash": "eb548b9b937d6e03fce769d7a0692a49",
+    "mtime": 1798065268.2845106,
+    "seen": 1798065662.5889697,
+    "ast_hash": "f92baf8f27fb4a0134f51b0de979eacf",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/data/local/entity/VocabEntities.kt": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/data/repository/VocabRepository.kt": {
-    "mtime": 1798054676.9558556,
-    "seen": 1798054873.0490944,
-    "ast_hash": "ea15e99d13b8bc7365634514bcfc24de",
+    "mtime": 1798065464.4324212,
+    "seen": 1798065662.5889761,
+    "ast_hash": "8912321850eb24136fbc5718c7ea90bb",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/domain/model/VocabEnums.kt": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/domain/usecase/QuizGenerator.kt": {
-    "mtime": 1797972724.13251,
-    "seen": 1797973112.411628,
-    "ast_hash": "dc91882b242306336ccca9be981be248",
+    "mtime": 1798065348.7328842,
+    "seen": 1798065662.5889826,
+    "ast_hash": "fecf61ec78446e2604403ddab0c669c7",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/domain/usecase/StreakCalculator.kt": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/ui/components/CommonComponents.kt": {
-    "mtime": 1798053443.128769,
-    "seen": 1798053537.4728823,
-    "ast_hash": "873b0028f1d8e35ed54163cecaf01ae8",
+    "mtime": 1798065304.324678,
+    "seen": 1798065662.588987,
+    "ast_hash": "5ace747eb9a3168a4e9602f16914a25d",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/ui/theme/Color.kt": {
@@ -192,15 +192,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/dictionary/DictionaryScreen.kt": {
-    "mtime": 1798053443.141769,
-    "seen": 1798053537.4728894,
-    "ast_hash": "c1271ab995db70d03fc20478e038ad55",
+    "mtime": 1798065304.3036778,
+    "seen": 1798065662.5889904,
+    "ast_hash": "e1f7c6e0b1ad0214575289bcab32eef2",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/dictionary/DictionaryViewModel.kt": {
-    "mtime": 1798053402.7157333,
-    "seen": 1798053537.4728916,
-    "ast_hash": "5345b11e39785e9431d8d6345e66da21",
+    "mtime": 1798065268.341511,
+    "seen": 1798065662.5889912,
+    "ast_hash": "58fe639b840d354ac2ef81fe61369bcb",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/flashcards/FlashcardScreen.kt": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/flashcards/FlashcardViewModel.kt": {
-    "mtime": 1797972842.5687525,
-    "seen": 1797973112.4116356,
-    "ast_hash": "b9191066598e6f9feda6908d5d624c6c",
+    "mtime": 1798065348.7788844,
+    "seen": 1798065662.5889928,
+    "ast_hash": "6131dc43e84fa8f78639008d8642b26b",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/lists/DeckDetailScreen.kt": {
@@ -246,15 +246,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/quiz/QuizScreens.kt": {
-    "mtime": 1797972842.5867527,
-    "seen": 1797973112.4116423,
-    "ast_hash": "75b967851b39c25237c67b3d6584ef55",
+    "mtime": 1798065522.4726906,
+    "seen": 1798065662.5889995,
+    "ast_hash": "d6665a1723442c90399daaab33090372",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/quiz/QuizViewModel.kt": {
-    "mtime": 1797972842.5797524,
-    "seen": 1797973112.411643,
-    "ast_hash": "bb6dbffc3b6aa7fcf43581c833e7da51",
+    "mtime": 1798065348.7518842,
+    "seen": 1798065662.5890005,
+    "ast_hash": "938936caa88568034875a0f6f85fc76c",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/settings/SettingsScreen.kt": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "app/src/test/java/uz/sozlab/vocab/core/domain/usecase/QuizGeneratorTest.kt": {
-    "mtime": 1797972911.7298942,
-    "seen": 1797973112.4116483,
-    "ast_hash": "64700c738583a92ca46f3c562e6c223e",
+    "mtime": 1798065386.5830598,
+    "seen": 1798065662.5890079,
+    "ast_hash": "ca98c73bee24a4bb3d9fcce71a205e83",
     "semantic_hash": ""
   },
   "app/src/test/java/uz/sozlab/vocab/core/domain/usecase/StreakCalculatorTest.kt": {
@@ -330,15 +330,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/practice/PracticeScreen.kt": {
-    "mtime": 1798052758.0146892,
-    "seen": 1798052842.4419594,
-    "ast_hash": "3fc73690f1599c4120a8cc0c79d4f6b8",
+    "mtime": 1798065348.8478847,
+    "seen": 1798065662.5889978,
+    "ast_hash": "9af538003c42125286525d6c258c5d41",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/practice/PracticeViewModel.kt": {
-    "mtime": 1798015344.6412482,
-    "seen": 1798015418.4712603,
-    "ast_hash": "54ee85705175acfd7e2ec914cda080a6",
+    "mtime": 1798065348.8268845,
+    "seen": 1798065662.5889986,
+    "ast_hash": "f62ef61e03cd878a5441b6c09943544a",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/data/remote/SozLabApiClient.kt": {
@@ -567,6 +567,30 @@
     "mtime": 1798054641.6618245,
     "seen": 1798054873.0491295,
     "ast_hash": "631e3a839f3777416209d7d776baeb8f",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/uz/sozlab/vocab/core/domain/usecase/FuzzySearchMatcher.kt": {
+    "mtime": 1798065254.4694464,
+    "seen": 1798065662.5889812,
+    "ast_hash": "8afe12ed0a2ab527b14372281630e66b",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/uz/sozlab/vocab/core/domain/usecase/WordInsightsHelper.kt": {
+    "mtime": 1798065254.4904466,
+    "seen": 1798065662.5889843,
+    "ast_hash": "6d1b66d40a95ef2a2b54a594e2513930",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/uz/sozlab/vocab/core/domain/usecase/FuzzySearchAndInsightsTest.kt": {
+    "mtime": 1798065386.61106,
+    "seen": 1798065662.589007,
+    "ast_hash": "fc5cca12cde6237f680d73f66d1e1e8d",
+    "semantic_hash": ""
+  },
+  "backend/scripts/seed_phrasal_verbs.py": {
+    "mtime": 1798065424.8042371,
+    "seen": 1798065662.5890148,
+    "ast_hash": "b9fd349388059b76d4b4faadce91ab7a",
     "semantic_hash": ""
   }
 }

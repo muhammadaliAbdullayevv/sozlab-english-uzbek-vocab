@@ -20,6 +20,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -462,21 +463,81 @@ fun DictionaryScreen(
         }
 
         if (state.words.isEmpty()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(32.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    text = if (strings.isUzbek) "So'z topilmadi" else "No matching words found",
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text(
-                    text = if (strings.isUzbek) "Boshqa so'z yoki filtrni sinab ko'ring." else "Try a different keyword or clear filters.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            if (state.didYouMean.isNotEmpty()) {
+                Column(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = if (strings.isUzbek) "Balki shuni nazarda tutdingizmi?" else "Did you mean…?",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            state.didYouMean.take(3).forEach { suggestion ->
+                                Surface(
+                                    modifier = Modifier.clickable { viewModel.onQueryChange(suggestion.english) },
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = tokens.surfaceAlt,
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, tokens.border)
+                                ) {
+                                    Text(
+                                        text = suggestion.english,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        items(
+                            items = state.didYouMean,
+                            key = { it.id },
+                            contentType = { "word_suggestion" }
+                        ) { word ->
+                            WordListItem(
+                                word = word,
+                                isUzbekUi = strings.isUzbek,
+                                onWordClick = viewModel::selectWord,
+                                onSpeakText = viewModel::speak,
+                                onBookmarkClick = viewModel::toggleBookmark
+                            )
+                        }
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(32.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = if (strings.isUzbek) "So'z topilmadi" else "No matching words found",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Text(
+                        text = if (strings.isUzbek) "Boshqa so'z yoki filtrni sinab ko'ring." else "Try a different keyword or clear filters.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         } else {
             LazyColumn(

@@ -184,6 +184,57 @@ interface WordDao {
     @Query("SELECT * FROM words ORDER BY frequencyRank ASC LIMIT :limit")
     suspend fun getTopFrequencyWords(limit: Int = 100): List<WordWithProgress>
 
+    @Query(
+        """
+        SELECT w.id, w.english, w.uzbekLatin, COALESCE(p.isBookmarked, 0) AS isBookmarked
+        FROM words w
+        LEFT JOIN user_word_progress p ON w.id = p.wordId
+        WHERE (:cefrLevel IS NULL OR w.cefrLevel = :cefrLevel)
+          AND (
+            LOWER(SUBSTR(w.english, 1, 1)) = :firstEn
+            OR LOWER(SUBSTR(w.uzbekLatin, 1, 1)) = :firstUz
+            OR LENGTH(w.english) BETWEEN :minLen AND :maxLen
+          )
+        ORDER BY w.frequencyRank ASC, w.id ASC
+        LIMIT :limit
+        """
+    )
+    suspend fun getFuzzyCandidates(
+        firstEn: String,
+        firstUz: String,
+        minLen: Int,
+        maxLen: Int,
+        cefrLevel: String?,
+        limit: Int = 280
+    ): List<WordSummaryRow>
+
+    @Transaction
+    @Query(
+        """
+        SELECT w.* FROM words w
+        INNER JOIN user_word_progress p ON w.id = p.wordId
+        WHERE p.lapses > 0 OR (p.reps > 0 AND p.masteryLevel <= 1)
+        ORDER BY p.lapses DESC, p.lastReviewedAtEpochMs DESC
+        """
+    )
+    fun observeWeakWords(): Flow<List<WordWithProgress>>
+
+    @Transaction
+    @Query(
+        """
+        SELECT w.* FROM words w
+        INNER JOIN user_word_progress p ON w.id = p.wordId
+        WHERE p.lapses > 0 OR (p.reps > 0 AND p.masteryLevel <= 1)
+        ORDER BY p.lapses DESC, p.lastReviewedAtEpochMs DESC
+        LIMIT :limit
+        """
+    )
+    suspend fun getWeakWords(limit: Int = 30): List<WordWithProgress>
+
+    @Transaction
+    @Query("SELECT * FROM words WHERE TRIM(exampleEn) != '' ORDER BY frequencyRank ASC LIMIT :limit")
+    suspend fun getWordsWithExamples(limit: Int = 180): List<WordWithProgress>
+
     @Query("SELECT * FROM words WHERE isUserCreated = 1 ORDER BY id ASC")
     suspend fun getUserCreatedWords(): List<WordEntity>
 

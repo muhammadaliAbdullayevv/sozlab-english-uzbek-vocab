@@ -32,6 +32,9 @@ interface ProgressDao {
     @Query("SELECT COUNT(*) FROM user_word_progress WHERE isBookmarked = 1")
     fun observeBookmarkedCount(): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM user_word_progress WHERE lapses > 0 OR (reps > 0 AND masteryLevel <= 1)")
+    fun observeWeakWordsCount(): Flow<Int>
+
     @Query(
         """
         SELECT w.cefrLevel AS cefrLevel,

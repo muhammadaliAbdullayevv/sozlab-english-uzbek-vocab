@@ -37,6 +37,7 @@ data class DictionaryUiState(
     val selectedPos: PartOfSpeech? = null,
     val bookmarkedOnly: Boolean = false,
     val words: List<WordListEntry> = emptyList(),
+    val didYouMean: List<WordListEntry> = emptyList(),
     val currentLimit: Int = INITIAL_PAGE_LIMIT,
     val totalWordCount: Int = 0,
     val syncStatus: SyncStatus = SyncStatus(),
@@ -97,9 +98,23 @@ class DictionaryViewModel @Inject constructor(
         QueryWithLimit(q, c, p, b, l)
     }
 
+    private val didYouMeanFlow = combine(
+        wordsFlow,
+        queryFlow.debounce { if (it.isBlank()) 0L else 140L },
+        cefrFlow,
+        bookmarkedFlow
+    ) { words, q, cefr, bookmarked ->
+        if (words.isEmpty() && !bookmarked && q.trim().length >= 3) {
+            vocabRepository.findFuzzySuggestions(q, cefr)
+        } else {
+            emptyList()
+        }
+    }.distinctUntilChanged()
+
     val uiState: StateFlow<DictionaryUiState> = combine(
         filterStateFlow,
         wordsFlow,
+        didYouMeanFlow,
         selectedWordFlow,
         vocabRepository.observeDecks(),
         selectedWordDeckIdsFlow,
@@ -110,14 +125,16 @@ class DictionaryViewModel @Inject constructor(
         val filters = values[0] as QueryWithLimit
         @Suppress("UNCHECKED_CAST")
         val words = values[1] as List<WordListEntry>
-        val selectedWord = values[2] as Word?
         @Suppress("UNCHECKED_CAST")
-        val decks = values[3] as List<Deck>
+        val didYouMean = values[2] as List<WordListEntry>
+        val selectedWord = values[3] as Word?
         @Suppress("UNCHECKED_CAST")
-        val wordDeckIds = values[4] as List<Long>
-        val prefs = values[5] as UserPreferences
-        val totalWordCount = values[6] as Int
-        val syncStatus = values[7] as SyncStatus
+        val decks = values[4] as List<Deck>
+        @Suppress("UNCHECKED_CAST")
+        val wordDeckIds = values[5] as List<Long>
+        val prefs = values[6] as UserPreferences
+        val totalWordCount = values[7] as Int
+        val syncStatus = values[8] as SyncStatus
 
         DictionaryUiState(
             query = filters.query,
@@ -125,6 +142,7 @@ class DictionaryViewModel @Inject constructor(
             selectedPos = filters.pos,
             bookmarkedOnly = filters.bookmarkedOnly,
             words = words,
+            didYouMean = didYouMean,
             currentLimit = filters.limit,
             totalWordCount = totalWordCount,
             syncStatus = syncStatus,
