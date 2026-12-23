@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
@@ -50,15 +51,15 @@ import uz.sozlab.vocab.core.domain.model.Word
 @Composable
 fun CefrBadge(level: CefrLevel, modifier: Modifier = Modifier) {
     val (bg, fg) = when (level) {
-        CefrLevel.A1 -> Color(0xFFDCFCE7) to Color(0xFF166534)
-        CefrLevel.A2 -> Color(0xFFE0F2FE) to Color(0xFF075985)
-        CefrLevel.B1 -> Color(0xFFE0E7FF) to Color(0xFF3730A3)
-        CefrLevel.B2 -> Color(0xFFF3E8FF) to Color(0xFF6B21A8)
-        CefrLevel.C1 -> Color(0xFFFEF3C7) to Color(0xFF92400E)
+        CefrLevel.A1 -> Color(0xFFDCEDE7) to Color(0xFF065540)
+        CefrLevel.A2 -> Color(0xFFE4EFEA) to Color(0xFF0B5E4E)
+        CefrLevel.B1 -> Color(0xFFF3E4BD) to Color(0xFF6E4D0E)
+        CefrLevel.B2 -> Color(0xFFEFE6D5) to Color(0xFF574931)
+        CefrLevel.C1 -> Color(0xFFF5DFC4) to Color(0xFF7A4414)
     }
     Surface(
         color = bg,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(999.dp),
         modifier = modifier
     ) {
         Text(
@@ -85,61 +86,70 @@ fun WordListItem(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onWordClick(word.id) },
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(22.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 6.dp, top = 11.dp, bottom = 11.dp),
+                .padding(horizontal = 18.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = word.english,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    CefrBadge(level = word.cefrLevel)
-                }
-                Spacer(modifier = Modifier.height(2.dp))
+            // Calm 3-line hierarchy matching reference: Word -> IPA -> Uzbek
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
                 Text(
-                    text = word.uzbekLatin,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Medium,
+                    text = word.english,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                val posLabel = if (isUzbekUi) word.partOfSpeech.labelUz else word.partOfSpeech.labelEn
+                if (word.ipaUs.isNotBlank()) {
+                    Text(
+                        text = word.ipaUs,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
                 Text(
-                    text = if (word.ipaUs.isNotBlank()) "${word.ipaUs} · $posLabel" else posLabel,
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = word.uzbekLatin,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            IconButton(onClick = { onSpeakText(word.english) }) {
+
+            Spacer(modifier = Modifier.width(10.dp))
+
+            // Soft circular speaker button
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = CircleShape,
+                modifier = Modifier
+                    .size(42.dp)
+                    .clickable { onSpeakText(word.english) }
+            ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
                     contentDescription = "Pronounce ${word.english}",
-                    tint = MaterialTheme.colorScheme.secondary
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(10.dp)
                 )
             }
+
             IconButton(onClick = { onBookmarkClick(word.id) }) {
                 Icon(
                     imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
                     contentDescription = "Bookmark ${word.english}",
-                    tint = if (isBookmarked) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = if (isBookmarked) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface
                 )
             }
         }

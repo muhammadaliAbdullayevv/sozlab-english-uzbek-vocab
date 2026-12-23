@@ -242,6 +242,24 @@ fun SettingsScreen(
             }
 
             item {
+                SettingSectionCard(
+                    title = if (strings.isUzbek) "Ilova versiyasi va yangilanish" else "App Version & Updates"
+                ) {
+                    Text(
+                        text = "v${uz.sozlab.vocab.BuildConfig.VERSION_NAME} (${uz.sozlab.vocab.BuildConfig.VERSION_CODE})",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedButton(
+                        onClick = viewModel::checkForAppUpdate,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(if (strings.isUzbek) "Yangilanishni tekshirish" else "Check for Updates")
+                    }
+                }
+            }
+
+            item {
                 SettingSectionCard(title = strings.backupRestoreLabel) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),

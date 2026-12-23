@@ -61,6 +61,17 @@ data class RemoteWordsPageDto(
     val items: List<RemoteWordDto> = emptyList()
 )
 
+@Serializable
+data class RemoteAppVersionDto(
+    val latestVersionCode: Int = 1,
+    val latestVersionName: String = "1.0.0",
+    val minSupportedVersionCode: Int = 1,
+    val forceUpdate: Boolean = false,
+    val apkUrl: String = "",
+    val releaseNotesEn: String = "",
+    val releaseNotesUz: String = ""
+)
+
 @Singleton
 class SozLabApiClient @Inject constructor(
     @IoDispatcher private val ioDispatcher: CoroutineDispatcher
@@ -72,6 +83,8 @@ class SozLabApiClient @Inject constructor(
     }
 
     suspend fun fetchHealth(): Result<RemoteHealthDto> = getJson("$BASE_URL/api/v1/health")
+
+    suspend fun fetchAppVersion(): Result<RemoteAppVersionDto> = getJson("$BASE_URL/api/v1/app/version")
 
     suspend fun fetchDecks(): Result<List<RemoteDeckDto>> = getJson("$BASE_URL/api/v1/decks")
 

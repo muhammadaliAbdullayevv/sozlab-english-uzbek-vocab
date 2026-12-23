@@ -95,8 +95,8 @@ fun PracticeScreen(
                     .background(
                         Brush.linearGradient(
                             colors = listOf(
-                                MaterialTheme.colorScheme.primary,
-                                MaterialTheme.colorScheme.secondary
+                                androidx.compose.ui.graphics.Color(0xFF065540),
+                                androidx.compose.ui.graphics.Color(0xFF0C7458)
                             )
                         )
                     )
@@ -111,12 +111,12 @@ fun PracticeScreen(
                         Text(
                             text = strings.todayGoal,
                             style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onPrimary
+                            color = androidx.compose.ui.graphics.Color.White
                         )
                         Text(
                             text = "${state.streak.todayXp} / ${state.dailyGoalXp} XP",
                             style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onPrimary
+                            color = androidx.compose.ui.graphics.Color.White
                         )
                     }
                     LinearProgressIndicator(
@@ -125,8 +125,8 @@ fun PracticeScreen(
                             .fillMaxWidth()
                             .height(8.dp)
                             .clip(RoundedCornerShape(4.dp)),
-                        color = MaterialTheme.colorScheme.tertiaryContainer,
-                        trackColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.25f)
+                        color = androidx.compose.ui.graphics.Color(0xFFDBA634),
+                        trackColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)
                     )
                     Text(
                         text = if (state.dueCount > 0) {
@@ -135,13 +135,13 @@ fun PracticeScreen(
                             strings.allCaughtUp
                         },
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f)
+                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f)
                     )
                     Button(
                         onClick = onStartFlashcards,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            contentColor = MaterialTheme.colorScheme.primary
+                            containerColor = androidx.compose.ui.graphics.Color.White,
+                            contentColor = androidx.compose.ui.graphics.Color(0xFF065540)
                         ),
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier

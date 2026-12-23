@@ -1,5 +1,8 @@
+import json
+from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from app.config import settings
@@ -55,6 +58,47 @@ class WordsPageDto(BaseModel):
     offset: int
     limit: int
     items: list[WordDto]
+
+
+class AppVersionDto(BaseModel):
+    latestVersionCode: int
+    latestVersionName: str
+    minSupportedVersionCode: int = 1
+    forceUpdate: bool = False
+    apkUrl: str = "https://sozlab.mabdullayev.dev/api/v1/app/download"
+    releaseNotesEn: str = ""
+    releaseNotesUz: str = ""
+
+
+RELEASE_META_PATH = Path("data/app_release.json")
+LATEST_APK_PATH = Path("data/sozlab-latest.apk")
+
+
+@app.get("/api/v1/app/version", response_model=AppVersionDto)
+async def app_version():
+    if RELEASE_META_PATH.exists():
+        data = json.loads(RELEASE_META_PATH.read_text(encoding="utf-8"))
+        return AppVersionDto(**data)
+    return AppVersionDto(
+        latestVersionCode=1,
+        latestVersionName="1.0.0",
+        minSupportedVersionCode=1,
+        forceUpdate=False,
+        apkUrl="https://sozlab.mabdullayev.dev/api/v1/app/download",
+        releaseNotesEn="Latest release with 12,581+ English-Uzbek words.",
+        releaseNotesUz="12,581+ so'zli eng so'nggi versiya.",
+    )
+
+
+@app.get("/api/v1/app/download")
+async def download_apk():
+    if not LATEST_APK_PATH.exists():
+        raise HTTPException(status_code=404, detail="No APK uploaded yet")
+    return FileResponse(
+        path=LATEST_APK_PATH,
+        media_type="application/vnd.android.package-archive",
+        filename="sozlab-latest.apk",
+    )
 
 
 @app.get("/api/v1/health")

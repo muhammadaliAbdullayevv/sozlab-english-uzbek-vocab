@@ -24,15 +24,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/AppViewModel.kt": {
-    "mtime": 1798016352.8926644,
-    "seen": 1798016534.0951438,
-    "ast_hash": "74fe11f8bb89c29dcbcd44f0129fb751",
+    "mtime": 1798036836.019254,
+    "seen": 1798036958.5396473,
+    "ast_hash": "b2bd0320855aea8001ef7ae8802d49e1",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/MainActivity.kt": {
-    "mtime": 1798018644.7402897,
-    "seen": 1798018719.1758466,
-    "ast_hash": "a3a864870d71390f6f5a0839d9f80683",
+    "mtime": 1798036836.1052544,
+    "seen": 1798036958.5396488,
+    "ast_hash": "80bfcb5e43b5a19cd2ee5a59f55a7b68",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/SozLabApp.kt": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/data/local/dao/WordDao.kt": {
-    "mtime": 1798016238.2101886,
-    "seen": 1798016534.0951734,
-    "ast_hash": "95ff5466785b46a539e88aa87c8343dc",
+    "mtime": 1798036735.7097964,
+    "seen": 1798036958.5396612,
+    "ast_hash": "1bc9f407b9e2b4eba69448e8c2c263f4",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/data/local/entity/VocabEntities.kt": {
@@ -168,21 +168,21 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/ui/components/CommonComponents.kt": {
-    "mtime": 1798018549.6153646,
-    "seen": 1798018604.8310862,
-    "ast_hash": "04b363dd332523b762fbb09a7059ce21",
+    "mtime": 1798036735.6587963,
+    "seen": 1798036958.5396752,
+    "ast_hash": "eac75afa4d5222f63ae6b00a9a91d1ad",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/ui/theme/Color.kt": {
-    "mtime": 1798018549.5993645,
-    "seen": 1798018604.8310885,
-    "ast_hash": "0ae3e1553c0917bee01f8c788367f06b",
+    "mtime": 1798036735.5767958,
+    "seen": 1798036958.5396762,
+    "ast_hash": "69641afd0a9744f9a003d1ba5761a92c",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/ui/theme/Theme.kt": {
-    "mtime": 1798018375.004576,
-    "seen": 1798018456.4365647,
-    "ast_hash": "f36631a83eb15f98ed97308754a5f622",
+    "mtime": 1798036735.597796,
+    "seen": 1798036958.5396771,
+    "ast_hash": "a8bc13993d1b6c8f22b041302ff5a222",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/ui/theme/Type.kt": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/dictionary/DictionaryScreen.kt": {
-    "mtime": 1798018549.6403646,
-    "seen": 1798018604.8310947,
-    "ast_hash": "4f073e104ef89c06131b503386ddb4bd",
+    "mtime": 1798036799.4130802,
+    "seen": 1798036958.539679,
+    "ast_hash": "fbfe62d83fd24cf00fce03181d799aa5",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/dictionary/DictionaryViewModel.kt": {
@@ -258,15 +258,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/settings/SettingsScreen.kt": {
-    "mtime": 1798016352.9446647,
-    "seen": 1798016534.0952365,
-    "ast_hash": "b5a23f876c691234f147b7e3a5619033",
+    "mtime": 1798036836.1942546,
+    "seen": 1798036958.5396917,
+    "ast_hash": "64fed40a247a034667254493a4ffb2f6",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/settings/SettingsViewModel.kt": {
-    "mtime": 1798016352.9306648,
-    "seen": 1798016534.0952387,
-    "ast_hash": "133d478e9a21f303d4455c08254ae5f5",
+    "mtime": 1798036836.1712546,
+    "seen": 1798036958.5396955,
+    "ast_hash": "c7df993f8d727a53d78888adcabb830d",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/stats/StatsScreen.kt": {
@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/practice/PracticeScreen.kt": {
-    "mtime": 1798015344.6532483,
-    "seen": 1798015418.471258,
-    "ast_hash": "bb7ddc3c3809ccec62efc37cd465d4fb",
+    "mtime": 1798036735.7337966,
+    "seen": 1798036958.5396879,
+    "ast_hash": "1727e0b0b4aeabd6d253ac393a21df9d",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/practice/PracticeViewModel.kt": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/core/data/remote/SozLabApiClient.kt": {
-    "mtime": 1798016241.7232006,
-    "seen": 1798016534.095178,
-    "ast_hash": "67f874d35dbd32ec5e98143ca856cd59",
+    "mtime": 1798036799.535081,
+    "seen": 1798036958.5396633,
+    "ast_hash": "9b98799c02ec24980451b95496453f25",
     "semantic_hash": ""
   },
   "backend/app/config.py": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "backend/app/main.py": {
-    "mtime": 1798016208.2340105,
-    "seen": 1798016534.0952578,
-    "ast_hash": "4163b999117fe9928781a56db8aec98a",
+    "mtime": 1798036836.2402549,
+    "seen": 1798036958.539705,
+    "ast_hash": "4f05f0b1465e4a0b77f514e9815845a5",
     "semantic_hash": ""
   },
   "backend/deploy/vps_setup_root.sh": {
@@ -384,9 +384,183 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798018703.285072,
-    "seen": 1798018719.1759386,
-    "ast_hash": "37dce01afc15c792ba04c3a14d5d8d89",
+    "mtime": 1798036750.2908607,
+    "seen": 1798036958.5397363,
+    "ast_hash": "d4cb68ff0b73269aedbba28800851d67",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/uz/sozlab/vocab/core/data/update/AppUpdateManager.kt": {
+    "mtime": 1798036799.5620809,
+    "seen": 1798036958.5396667,
+    "ast_hash": "acce7f7b2ea665db1774f2bb0b6501d7",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/uz/sozlab/vocab/core/data/remote/AppUpdateDtoTest.kt": {
+    "mtime": 1798036851.1303256,
+    "seen": 1798036958.5396993,
+    "ast_hash": "58aed43d12c69d6b18f2ca6c05d75fc6",
+    "semantic_hash": ""
+  },
+  "web/metadata.json": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397108,
+    "ast_hash": "d4786dea5ade651bf159c66a0262ff8f",
+    "semantic_hash": ""
+  },
+  "web/package.json": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397117,
+    "ast_hash": "7717d4c08d8037e678e0ab60368fd536",
+    "semantic_hash": ""
+  },
+  "web/src/App.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397124,
+    "ast_hash": "c1d1da9d04ae44fb87fcda505d59f3ac",
+    "semantic_hash": ""
+  },
+  "web/src/components/CommonComponents.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397134,
+    "ast_hash": "6bc6a1d58aeb979114ebffc7b3724cea",
+    "semantic_hash": ""
+  },
+  "web/src/components/TopBar.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397143,
+    "ast_hash": "6d0987ad20d96c4af76f421d0dbd8f89",
+    "semantic_hash": ""
+  },
+  "web/src/data/vocab_seed_v1.json": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.539715,
+    "ast_hash": "36fd46e33ae2e33f3938558d6ab260fd",
+    "semantic_hash": ""
+  },
+  "web/src/domain/fsrs.ts": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397158,
+    "ast_hash": "a38ee7b4f855d2097169ce7c29d6c2ac",
+    "semantic_hash": ""
+  },
+  "web/src/domain/quizGenerator.ts": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397167,
+    "ast_hash": "328ea44aa0a24249c8296056249331e2",
+    "semantic_hash": ""
+  },
+  "web/src/domain/streakCalculator.ts": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397174,
+    "ast_hash": "357461ea5560e1fee2330c4a32fdec47",
+    "semantic_hash": ""
+  },
+  "web/src/i18n/strings.ts": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397182,
+    "ast_hash": "9532b57af866a8d8ad8ab0bfc2d01227",
+    "semantic_hash": ""
+  },
+  "web/src/main.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.539719,
+    "ast_hash": "aa122bdcf833a2c00fdf9ca8e5348675",
+    "semantic_hash": ""
+  },
+  "web/src/screens/DeckDetailScreen.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397198,
+    "ast_hash": "9397f440bcc66cca2c87e5e8039f3ecd",
+    "semantic_hash": ""
+  },
+  "web/src/screens/DecksScreen.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397243,
+    "ast_hash": "ee2ed81997ea4a111a5df0dc27c5dbb0",
+    "semantic_hash": ""
+  },
+  "web/src/screens/DictionaryScreen.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.539725,
+    "ast_hash": "1d9cc00a4436ce67c7955971f5906a99",
+    "semantic_hash": ""
+  },
+  "web/src/screens/FlashcardScreen.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.539726,
+    "ast_hash": "54b76f26fd2124acfcfdf75ac54d7b62",
+    "semantic_hash": ""
+  },
+  "web/src/screens/OnboardingScreen.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397267,
+    "ast_hash": "5c562e92a591f4d7cb900afb1518c940",
+    "semantic_hash": ""
+  },
+  "web/src/screens/PracticeScreen.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397277,
+    "ast_hash": "aab64303fdcdafdfeea8e8054ae1c887",
+    "semantic_hash": ""
+  },
+  "web/src/screens/QuizScreens.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397284,
+    "ast_hash": "f2ee8564f2b6b321b3927bbe95d64bd9",
+    "semantic_hash": ""
+  },
+  "web/src/screens/SettingsScreen.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397289,
+    "ast_hash": "4bd8752f55dc6824f1d0945756a4a010",
+    "semantic_hash": ""
+  },
+  "web/src/screens/StatsScreen.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397305,
+    "ast_hash": "43074454c45dd0b246158a06a5b09e97",
+    "semantic_hash": ""
+  },
+  "web/src/store/SozLabContext.tsx": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397315,
+    "ast_hash": "ef34a3f205ef33c63ac27d34c0449a0c",
+    "semantic_hash": ""
+  },
+  "web/src/types/vocab.ts": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397322,
+    "ast_hash": "af91ec96a203f08381768ad7691eaf8e",
+    "semantic_hash": ""
+  },
+  "web/src/utils/pronunciation.ts": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.539733,
+    "ast_hash": "c1aaf5ba3cea26dcfbb756a302f3daa6",
+    "semantic_hash": ""
+  },
+  "web/tsconfig.json": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397336,
+    "ast_hash": "489be2e78d863075841c6c82c2104ae3",
+    "semantic_hash": ""
+  },
+  "web/vite.config.ts": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397344,
+    "ast_hash": "f7a25e74746c49d863d2a675fafe4e9b",
+    "semantic_hash": ""
+  },
+  "web/README.md": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.5397382,
+    "ast_hash": "377f6eda981b78d2937b8a3503882437",
+    "semantic_hash": ""
+  },
+  "web/index.html": {
+    "mtime": 1798036521.0,
+    "seen": 1798036958.539739,
+    "ast_hash": "e369b30aee62fc7de322cb5f7fdd09bc",
     "semantic_hash": ""
   }
 }

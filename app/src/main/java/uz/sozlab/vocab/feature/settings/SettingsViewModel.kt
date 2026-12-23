@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 import uz.sozlab.vocab.core.data.local.PreferencesDataStore
 import uz.sozlab.vocab.core.data.repository.BackupRepository
 import uz.sozlab.vocab.core.data.repository.VocabRepository
+import uz.sozlab.vocab.core.data.update.AppUpdateManager
 import uz.sozlab.vocab.core.domain.model.AppLanguage
 import uz.sozlab.vocab.core.domain.model.CefrLevel
 import uz.sozlab.vocab.core.domain.model.ThemeMode
@@ -36,7 +37,8 @@ class SettingsViewModel @Inject constructor(
     private val preferencesDataStore: PreferencesDataStore,
     private val vocabRepository: VocabRepository,
     private val backupRepository: BackupRepository,
-    private val reminderScheduler: ReminderScheduler
+    private val reminderScheduler: ReminderScheduler,
+    private val appUpdateManager: AppUpdateManager
 ) : ViewModel() {
 
     private val isSyncingFlow = MutableStateFlow(false)
@@ -58,6 +60,29 @@ class SettingsViewModel @Inject constructor(
 
     fun clearStatusMessage() {
         statusMessageFlow.value = null
+    }
+
+    fun checkForAppUpdate() {
+        viewModelScope.launch {
+            val isUz = uiState.value.preferences.uiLanguage == AppLanguage.UZBEK
+            appUpdateManager.checkForUpdate(manualCheck = true)
+                .onSuccess { hasNewer ->
+                    if (!hasNewer) {
+                        statusMessageFlow.value = if (isUz) {
+                            "Sizda eng so'nggi versiya o'rnatilgan"
+                        } else {
+                            "You are using the latest version"
+                        }
+                    }
+                }
+                .onFailure { err ->
+                    statusMessageFlow.value = if (isUz) {
+                        "Yangilanishni tekshirib bo'lmadi: ${err.message}"
+                    } else {
+                        "Update check failed: ${err.message}"
+                    }
+                }
+        }
     }
 
     fun syncFromServer() {

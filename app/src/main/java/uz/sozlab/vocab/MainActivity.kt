@@ -5,26 +5,43 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.FolderCopy
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,6 +82,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val appViewModel: AppViewModel = hiltViewModel()
             val prefs by appViewModel.preferences.collectAsStateWithLifecycle()
+            val updateState by appViewModel.updateState.collectAsStateWithLifecycle()
 
             val darkTheme = when (prefs?.themeMode ?: ThemeMode.SYSTEM) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -99,6 +117,89 @@ class MainActivity : ComponentActivity() {
                         uiLanguage = loadedPrefs.uiLanguage,
                         onCompleteOnboarding = appViewModel::completeOnboarding
                     )
+
+                    updateState.availableUpdate?.let { update ->
+                        val isUz = loadedPrefs.uiLanguage == AppLanguage.UZBEK
+                        AlertDialog(
+                            onDismissRequest = {
+                                if (!update.forceUpdate && !updateState.isDownloading) {
+                                    appViewModel.dismissUpdate()
+                                }
+                            },
+                            title = {
+                                Text(
+                                    text = if (isUz) {
+                                        "Yangi versiya mavjud (${update.latestVersionName})"
+                                    } else {
+                                        "Update Available (${update.latestVersionName})"
+                                    },
+                                    fontWeight = FontWeight.Bold
+                                )
+                            },
+                            text = {
+                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    val notes = if (isUz) {
+                                        update.releaseNotesUz.ifBlank { update.releaseNotesEn }
+                                    } else {
+                                        update.releaseNotesEn.ifBlank { update.releaseNotesUz }
+                                    }
+                                    Text(
+                                        text = notes.ifBlank {
+                                            if (isUz) "Ilovaning yaxshilangan yangi versiyasini o'rnating."
+                                            else "A newer version of So'zLab is ready to install."
+                                        }
+                                    )
+                                    if (updateState.isDownloading) {
+                                        LinearProgressIndicator(
+                                            progress = { updateState.downloadProgress },
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                        Text(
+                                            text = if (isUz) {
+                                                "Yuklanmoqda: ${(updateState.downloadProgress * 100).toInt()}%"
+                                            } else {
+                                                "Downloading: ${(updateState.downloadProgress * 100).toInt()}%"
+                                            },
+                                            style = MaterialTheme.typography.labelMedium
+                                        )
+                                    }
+                                    if (updateState.needsInstallPermission) {
+                                        Text(
+                                            text = if (isUz) {
+                                                "Davom etish uchun sozlamalardan ilova o'rnatishga ruxsat bering."
+                                            } else {
+                                                "Please allow installing updates from this app in Settings, then tap Update Now again."
+                                            },
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                    updateState.errorMessage?.let { err ->
+                                        Text(
+                                            text = err,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.error
+                                        )
+                                    }
+                                }
+                            },
+                            confirmButton = {
+                                Button(
+                                    onClick = appViewModel::installUpdate,
+                                    enabled = !updateState.isDownloading
+                                ) {
+                                    Text(if (isUz) "Yangilash" else "Update Now")
+                                }
+                            },
+                            dismissButton = if (!update.forceUpdate && !updateState.isDownloading) {
+                                {
+                                    TextButton(onClick = appViewModel::dismissUpdate) {
+                                        Text(if (isUz) "Keyinroq" else "Later")
+                                    }
+                                }
+                            } else null
+                        )
+                    }
                 }
             }
         }
@@ -131,9 +232,9 @@ private fun SozLabRoot(
 
     val tabs = listOf(
         TopLevelTab(SozLabRoute.Home, strings.navSearch, Icons.Rounded.Search),
-        TopLevelTab(SozLabRoute.Practice, strings.navPractice, Icons.Rounded.School),
         TopLevelTab(SozLabRoute.Decks, strings.navDecks, Icons.Rounded.FolderCopy),
-        TopLevelTab(SozLabRoute.Progress, strings.navProgress, Icons.Rounded.BarChart)
+        TopLevelTab(SozLabRoute.Progress, strings.navProgress, Icons.Rounded.BarChart),
+        TopLevelTab(SozLabRoute.Practice, strings.navPractice, Icons.Rounded.School)
     )
 
     val showBottomBar = currentDestination?.let { dest ->
@@ -143,16 +244,27 @@ private fun SozLabRoot(
             dest.hasRoute<SozLabRoute.Progress>()
     } ?: false
 
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val activeTabColor = if (isDark) uz.sozlab.vocab.core.ui.theme.DarkGoldAccent else MaterialTheme.colorScheme.primary
+
     Scaffold(
         bottomBar = {
             if (showBottomBar) {
-                Column {
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
-                    )
-                    NavigationBar(
-                        containerColor = MaterialTheme.colorScheme.surface
+                Surface(
+                    shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    shadowElevation = 6.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                            .height(58.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         tabs.forEach { tab ->
                             val selected = when (tab.route) {
@@ -162,27 +274,46 @@ private fun SozLabRoot(
                                 SozLabRoute.Progress -> currentDestination?.hasRoute<SozLabRoute.Progress>() == true
                                 else -> false
                             }
-                            NavigationBarItem(
-                                selected = selected,
-                                onClick = {
-                                    navController.navigate(tab.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .clickable {
+                                        navController.navigate(tab.route) {
+                                            popUpTo(navController.graph.findStartDestination().id) {
+                                                saveState = true
+                                            }
+                                            launchSingleTop = true
+                                            restoreState = true
                                         }
-                                        launchSingleTop = true
-                                        restoreState = true
                                     }
-                                },
-                                icon = { Icon(tab.icon, contentDescription = tab.label) },
-                                label = { Text(tab.label) },
-                                colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    .padding(top = 6.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Icon(
+                                    imageVector = tab.icon,
+                                    contentDescription = tab.label,
+                                    tint = if (selected) activeTabColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(23.dp)
                                 )
-                            )
+                                Spacer(Modifier.height(3.dp))
+                                Text(
+                                    text = tab.label,
+                                    fontSize = 12.sp,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (selected) activeTabColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .width(if (selected) 48.dp else 0.dp)
+                                        .height(3.5.dp)
+                                        .clip(RoundedCornerShape(50))
+                                        .background(if (selected) activeTabColor else androidx.compose.ui.graphics.Color.Transparent)
+                                )
+                            }
                         }
                     }
                 }

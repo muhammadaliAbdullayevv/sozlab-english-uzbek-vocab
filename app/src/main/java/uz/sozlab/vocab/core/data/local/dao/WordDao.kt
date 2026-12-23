@@ -33,6 +33,8 @@ interface WordDao {
                WHEN :query != '' AND LOWER(w.english) LIKE LOWER(:query) || '%' THEN 2
                WHEN :query != '' AND LOWER(w.uzbekLatin) LIKE LOWER(:query) || '%' THEN 3
                ELSE 4 END,
+          CASE WHEN :query = '' AND w.frequencyRank <= 3000 THEN 0 ELSE 1 END,
+          CASE WHEN :query = '' THEN LOWER(w.english) ELSE '' END ASC,
           w.frequencyRank ASC,
           w.id ASC
         LIMIT :limit
