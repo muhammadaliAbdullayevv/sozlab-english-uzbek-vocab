@@ -94,9 +94,7 @@ fun PracticeScreen(
                 shape = RoundedCornerShape(22.dp),
                 containerColor = MaterialTheme.colorScheme.primary,
                 borderColor = tokens.primaryDark,
-                lipColor = tokens.primaryDark,
-                borderWidth = 2.dp,
-                lipHeight = 4.dp
+                borderWidth = 1.5.dp
             ) {
                 Box(
                     modifier = Modifier
@@ -263,9 +261,7 @@ private fun QuizShortcutCard(
         shape = RoundedCornerShape(18.dp),
         containerColor = MaterialTheme.colorScheme.surface,
         borderColor = tokens.border,
-        lipColor = tokens.borderLip,
         borderWidth = 1.5.dp,
-        lipHeight = 3.dp,
         onClick = onClick
     ) {
         Column(
@@ -311,9 +307,7 @@ private fun PracticeDeckCard(
         shape = RoundedCornerShape(18.dp),
         containerColor = MaterialTheme.colorScheme.surface,
         borderColor = tokens.border,
-        lipColor = tokens.borderLip,
         borderWidth = 1.5.dp,
-        lipHeight = 3.dp,
         onClick = onClick
     ) {
         Column(

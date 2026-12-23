@@ -59,31 +59,6 @@ class DecksViewModel @Inject constructor(
             vocabRepository.deleteCustomDeck(deckId)
         }
     }
-
-    fun createCustomWord(
-        english: String,
-        uzbekLatin: String,
-        partOfSpeech: PartOfSpeech,
-        cefrLevel: CefrLevel,
-        definitionEn: String,
-        exampleEn: String,
-        exampleUz: String,
-        targetDeckId: Long?
-    ) {
-        if (english.isBlank() || uzbekLatin.isBlank()) return
-        viewModelScope.launch {
-            vocabRepository.createCustomWord(
-                english = english,
-                uzbekLatin = uzbekLatin,
-                partOfSpeech = partOfSpeech,
-                cefrLevel = cefrLevel,
-                definitionEn = definitionEn,
-                exampleEn = exampleEn,
-                exampleUz = exampleUz,
-                targetDeckId = targetDeckId
-            )
-        }
-    }
 }
 
 data class DeckDetailUiState(
@@ -143,27 +118,5 @@ class DeckDetailViewModel @Inject constructor(
             accent = uiState.value.ttsAccent,
             speed = if (slow) 0.72f else 1.0f
         )
-    }
-
-    fun createWordInThisDeck(
-        english: String,
-        uzbekLatin: String,
-        partOfSpeech: PartOfSpeech,
-        cefrLevel: CefrLevel,
-        exampleEn: String
-    ) {
-        if (english.isBlank() || uzbekLatin.isBlank()) return
-        viewModelScope.launch {
-            vocabRepository.createCustomWord(
-                english = english,
-                uzbekLatin = uzbekLatin,
-                partOfSpeech = partOfSpeech,
-                cefrLevel = cefrLevel,
-                definitionEn = "",
-                exampleEn = exampleEn,
-                exampleUz = "",
-                targetDeckId = deckId
-            )
-        }
     }
 }

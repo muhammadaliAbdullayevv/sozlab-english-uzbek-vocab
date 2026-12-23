@@ -233,8 +233,8 @@ private fun SozLabRoot(
     val tabs = listOf(
         TopLevelTab(SozLabRoute.Home, strings.navSearch, Icons.Rounded.Search),
         TopLevelTab(SozLabRoute.Decks, strings.navDecks, Icons.Rounded.FolderCopy),
-        TopLevelTab(SozLabRoute.Progress, strings.navProgress, Icons.Rounded.BarChart),
-        TopLevelTab(SozLabRoute.Practice, strings.navPractice, Icons.Rounded.School)
+        TopLevelTab(SozLabRoute.Practice, strings.navPractice, Icons.Rounded.School),
+        TopLevelTab(SozLabRoute.Progress, strings.navProgress, Icons.Rounded.BarChart)
     )
 
     val showBottomBar = currentDestination?.let { dest ->

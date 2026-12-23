@@ -99,9 +99,7 @@ fun StatsScreen(
                 shape = RoundedCornerShape(20.dp),
                 containerColor = MaterialTheme.colorScheme.surface,
                 borderColor = tokens.border,
-                lipColor = tokens.borderLip,
-                borderWidth = 1.5.dp,
-                lipHeight = 3.dp
+                borderWidth = 1.5.dp
             ) {
                 Column(
                     modifier = Modifier
@@ -173,9 +171,7 @@ fun StatsScreen(
                 shape = RoundedCornerShape(20.dp),
                 containerColor = MaterialTheme.colorScheme.surface,
                 borderColor = tokens.border,
-                lipColor = tokens.borderLip,
-                borderWidth = 1.5.dp,
-                lipHeight = 3.dp
+                borderWidth = 1.5.dp
             ) {
                 Column(
                     modifier = Modifier
@@ -235,9 +231,7 @@ private fun StatHighlightCard(
         shape = RoundedCornerShape(18.dp),
         containerColor = MaterialTheme.colorScheme.surface,
         borderColor = tokens.border,
-        lipColor = tokens.borderLip,
-        borderWidth = 1.5.dp,
-        lipHeight = 3.dp
+        borderWidth = 1.5.dp
     ) {
         Column(
             modifier = Modifier.padding(16.dp),

@@ -55,7 +55,7 @@ import uz.sozlab.vocab.core.domain.model.Word
 import uz.sozlab.vocab.core.ui.theme.bentoTokens
 
 /**
- * Tactile 3D Neo-Bento container with crisp border and solid bottom shadow lip.
+ * Clean bordered container with crisp uniform edges across all four sides.
  */
 @Composable
 fun BentoBox(
@@ -65,28 +65,29 @@ fun BentoBox(
     borderColor: Color = MaterialTheme.colorScheme.outline,
     lipColor: Color = bentoTokens().borderLip,
     borderWidth: Dp = 1.5.dp,
-    lipHeight: Dp = 3.dp,
+    lipHeight: Dp = 0.dp,
     fillHeight: Boolean = false,
     onClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val interactiveMod = if (onClick != null) {
+    val surfaceMod = Modifier
+        .fillMaxWidth()
+        .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier)
+
+    val boxMod = if (lipHeight > 0.dp) {
         modifier
             .clip(shape)
-            .clickable(onClick = onClick)
+            .background(lipColor)
+            .padding(bottom = lipHeight)
     } else {
         modifier.clip(shape)
     }
 
-    Box(
-        modifier = interactiveMod
-            .background(lipColor)
-            .padding(bottom = lipHeight)
-    ) {
+    val clickableMod = if (onClick != null) boxMod.clickable(onClick = onClick) else boxMod
+
+    Box(modifier = clickableMod) {
         Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier),
+            modifier = surfaceMod,
             shape = shape,
             color = containerColor,
             border = BorderStroke(borderWidth, borderColor)
@@ -145,9 +146,8 @@ fun WordListItem(
         shape = RoundedCornerShape(14.dp),
         containerColor = MaterialTheme.colorScheme.surface,
         borderColor = tokens.border,
-        lipColor = tokens.borderLip,
         borderWidth = 1.5.dp,
-        lipHeight = 3.dp,
+        lipHeight = 0.dp,
         onClick = { onWordClick(word.id) }
     ) {
         Row(
@@ -183,15 +183,14 @@ fun WordListItem(
 
             Spacer(modifier = Modifier.width(8.dp))
 
-            // Listen pronunciation 3D mini button
+            // Listen pronunciation mini button
             BentoBox(
-                modifier = Modifier.size(width = 34.dp, height = 35.dp),
+                modifier = Modifier.size(34.dp),
                 shape = RoundedCornerShape(10.dp),
                 containerColor = tokens.surfaceAlt,
                 borderColor = tokens.border,
-                lipColor = tokens.borderLip,
                 borderWidth = 1.dp,
-                lipHeight = 2.dp,
+                lipHeight = 0.dp,
                 fillHeight = true,
                 onClick = { onSpeakText(word.english) }
             ) {
@@ -210,15 +209,14 @@ fun WordListItem(
 
             Spacer(modifier = Modifier.width(6.dp))
 
-            // Save bookmark 3D mini button
+            // Save bookmark mini button
             BentoBox(
-                modifier = Modifier.size(width = 34.dp, height = 35.dp),
+                modifier = Modifier.size(34.dp),
                 shape = RoundedCornerShape(10.dp),
                 containerColor = if (isBookmarked) MaterialTheme.colorScheme.secondaryContainer else tokens.surfaceAlt,
                 borderColor = if (isBookmarked) MaterialTheme.colorScheme.secondary else tokens.border,
-                lipColor = if (isBookmarked) tokens.accentDark else tokens.borderLip,
                 borderWidth = 1.dp,
-                lipHeight = 2.dp,
+                lipHeight = 0.dp,
                 fillHeight = true,
                 onClick = { onBookmarkClick(word.id) }
             ) {

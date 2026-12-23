@@ -1,8 +1,12 @@
 package uz.sozlab.vocab.feature.dictionary
 
-import android.app.Activity
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -25,6 +29,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Clear
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
@@ -34,13 +39,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.sozlab.vocab.core.domain.model.CefrLevel
@@ -59,32 +70,116 @@ fun DictionaryScreen(
     val strings = state.uiLanguage.toUiStrings()
     val listState = rememberLazyListState()
     val tokens = bentoTokens()
+    val context = LocalContext.current
 
-    val voiceSearchLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            val spoken = result.data
-                ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-                ?.firstOrNull()
-                ?.trim()
-            if (!spoken.isNullOrBlank()) {
-                viewModel.onQueryChange(spoken)
+    var isListening by remember { mutableStateOf(false) }
+    var voiceStatusHint by remember { mutableStateOf<String?>(null) }
+
+    val speechRecognizer = remember(context) {
+        if (SpeechRecognizer.isRecognitionAvailable(context)) {
+            SpeechRecognizer.createSpeechRecognizer(context)
+        } else {
+            null
+        }
+    }
+
+    DisposableEffect(speechRecognizer) {
+        if (speechRecognizer != null) {
+            speechRecognizer.setRecognitionListener(
+                object : RecognitionListener {
+                    override fun onReadyForSpeech(params: Bundle?) {
+                        isListening = true
+                        voiceStatusHint = null
+                    }
+
+                    override fun onBeginningOfSpeech() {}
+                    override fun onRmsChanged(rmsdB: Float) {}
+                    override fun onBufferReceived(buffer: ByteArray?) {}
+
+                    override fun onEndOfSpeech() {
+                        isListening = false
+                    }
+
+                    override fun onError(error: Int) {
+                        isListening = false
+                        if (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
+                            voiceStatusHint = if (strings.isUzbek) "Ovoz eshitilmadi, qayta bosing" else "Didn't catch that, tap mic again"
+                        } else if (error != SpeechRecognizer.ERROR_CLIENT) {
+                            voiceStatusHint = if (strings.isUzbek) "Ovozli qidiruv mavjud emas" else "Voice recognition unavailable"
+                        }
+                    }
+
+                    override fun onResults(results: Bundle?) {
+                        isListening = false
+                        val spoken = results
+                            ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                            ?.firstOrNull()
+                            ?.trim()
+                        if (!spoken.isNullOrBlank()) {
+                            voiceStatusHint = null
+                            viewModel.onQueryChange(spoken)
+                        }
+                    }
+
+                    override fun onPartialResults(partialResults: Bundle?) {
+                        val partial = partialResults
+                            ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                            ?.firstOrNull()
+                            ?.trim()
+                        if (!partial.isNullOrBlank()) {
+                            viewModel.onQueryChange(partial)
+                        }
+                    }
+
+                    override fun onEvent(eventType: Int, params: Bundle?) {}
+                }
+            )
+        }
+        onDispose {
+            runCatching { speechRecognizer?.destroy() }
+        }
+    }
+
+    val startInlineListening: () -> Unit = {
+        if (speechRecognizer == null) {
+            voiceStatusHint = if (strings.isUzbek) "Qurilmada ovozli qidiruv yo'q" else "Speech service not available on device"
+        } else if (isListening) {
+            runCatching { speechRecognizer.stopListening() }
+            isListening = false
+        } else {
+            voiceStatusHint = null
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")
+                putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+                putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+            }
+            runCatching {
+                isListening = true
+                speechRecognizer.startListening(intent)
+            }.onFailure {
+                isListening = false
+                voiceStatusHint = if (strings.isUzbek) "Mikrofonni ishga tushirib bo'lmadi" else "Could not start microphone"
             }
         }
     }
 
-    val launchVoiceSearch: () -> Unit = {
-        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")
-            putExtra(
-                RecognizerIntent.EXTRA_PROMPT,
-                if (strings.isUzbek) "Inglizcha so'z ayting..." else "Speak an English word..."
-            )
+    val micPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            startInlineListening()
+        } else {
+            voiceStatusHint = if (strings.isUzbek) "Mikrofon ruxsati kerak" else "Microphone permission required"
         }
-        runCatching { voiceSearchLauncher.launch(intent) }
-        Unit
+    }
+
+    val onMicClick: () -> Unit = {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            startInlineListening()
+        } else {
+            micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
     }
 
     Column(
@@ -92,24 +187,23 @@ fun DictionaryScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Neo-Bento Bold Header: 3D Search Box + 6 3D CEFR Filter Pills
+        // Clean Uniform-Border Search Box + Inline Voice Search + 6 CEFR Pills
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 14.dp)
                 .padding(top = 10.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(9.dp)
         ) {
             BentoBox(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(54.dp),
-                shape = RoundedCornerShape(18.dp),
+                    .height(50.dp),
+                shape = RoundedCornerShape(16.dp),
                 containerColor = MaterialTheme.colorScheme.surface,
-                borderColor = tokens.border,
-                lipColor = tokens.borderLip,
-                borderWidth = 2.dp,
-                lipHeight = 3.dp,
+                borderColor = if (isListening) MaterialTheme.colorScheme.secondary else tokens.border,
+                borderWidth = 1.5.dp,
+                lipHeight = 0.dp,
                 fillHeight = true
             ) {
                 Row(
@@ -122,7 +216,7 @@ fun DictionaryScreen(
                     Icon(
                         imageVector = Icons.Rounded.Search,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = if (isListening) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(21.dp)
                     )
 
@@ -132,14 +226,22 @@ fun DictionaryScreen(
                     ) {
                         if (state.query.isEmpty()) {
                             Text(
-                                text = if (strings.isUzbek) "Inglizcha yoki o'zbekcha qidiring..." else "Search 12,581 English words...",
+                                text = when {
+                                    isListening && strings.isUzbek -> "Eshitilmoqda... inglizcha so'z ayting"
+                                    isListening -> "Listening... speak an English word"
+                                    strings.isUzbek -> "Inglizcha yoki o'zbekcha qidiring..."
+                                    else -> "Search 12,581 English words..."
+                                },
                                 fontSize = 15.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = if (isListening) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         BasicTextField(
                             value = state.query,
-                            onValueChange = viewModel::onQueryChange,
+                            onValueChange = {
+                                voiceStatusHint = null
+                                viewModel.onQueryChange(it)
+                            },
                             singleLine = true,
                             textStyle = MaterialTheme.typography.bodyLarge.copy(
                                 fontSize = 15.sp,
@@ -164,34 +266,41 @@ fun DictionaryScreen(
                         }
                     }
 
-                    // Gold 3D Voice Search Button
+                    // Inline Voice Search Button (stays inside search bar, no popup page)
                     BentoBox(
-                        modifier = Modifier.size(width = 38.dp, height = 39.dp),
+                        modifier = Modifier.size(36.dp),
                         shape = CircleShape,
-                        containerColor = MaterialTheme.colorScheme.secondary,
-                        borderColor = tokens.accentDark,
-                        lipColor = tokens.accentDark,
+                        containerColor = if (isListening) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary,
+                        borderColor = if (isListening) MaterialTheme.colorScheme.error else tokens.accentDark,
                         borderWidth = 1.dp,
-                        lipHeight = 2.dp,
+                        lipHeight = 0.dp,
                         fillHeight = true,
-                        onClick = launchVoiceSearch
+                        onClick = onMicClick
                     ) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Mic,
+                                imageVector = if (isListening) Icons.Rounded.GraphicEq else Icons.Rounded.Mic,
                                 contentDescription = if (strings.isUzbek) "Ovozli qidiruv" else "Voice search",
                                 tint = MaterialTheme.colorScheme.onSecondary,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Modifier.size(19.dp)
                             )
                         }
                     }
                 }
             }
 
-            // 6 Tactile 3D CEFR Pills: All | A1 | A2 | B1 | B2 | C1
+            if (voiceStatusHint != null) {
+                Text(
+                    text = voiceStatusHint.orEmpty(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            // 6 Uniform-Border CEFR Pills: All | A1 | A2 | B1 | B2 | C1
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -316,13 +425,12 @@ private fun CefrFilterPill(
 ) {
     val tokens = bentoTokens()
     BentoBox(
-        modifier = modifier.height(34.dp),
-        shape = RoundedCornerShape(11.dp),
+        modifier = modifier.height(33.dp),
+        shape = RoundedCornerShape(10.dp),
         containerColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-        borderColor = if (selected) tokens.primaryDark else tokens.border,
-        lipColor = if (selected) tokens.primaryDark else tokens.borderLip,
+        borderColor = if (selected) MaterialTheme.colorScheme.primary else tokens.border,
         borderWidth = 1.5.dp,
-        lipHeight = 2.dp,
+        lipHeight = 0.dp,
         fillHeight = true,
         onClick = onClick
     ) {

@@ -289,10 +289,13 @@ private fun SettingSectionCard(
     title: String,
     content: @Composable () -> Unit
 ) {
-    Card(
+    val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
+    uz.sozlab.vocab.core.ui.components.BentoBox(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        containerColor = MaterialTheme.colorScheme.surface,
+        borderColor = tokens.border,
+        borderWidth = 1.5.dp
     ) {
         Column(
             modifier = Modifier.padding(16.dp),

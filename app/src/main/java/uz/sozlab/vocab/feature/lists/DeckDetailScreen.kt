@@ -1,5 +1,6 @@
 package uz.sozlab.vocab.feature.lists
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -66,12 +67,13 @@ fun DeckDetailScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
                 .padding(padding)
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Button(
@@ -84,10 +86,15 @@ fun DeckDetailScreen(
                     Spacer(Modifier.width(6.dp))
                     Text(if (strings.isUzbek) "Kartochkalar" else "Flashcards")
                 }
-                FilledTonalButton(
+                Button(
                     onClick = { onQuizDeck(viewModel.deckId) },
                     enabled = state.words.size >= 3,
                     shape = RoundedCornerShape(14.dp),
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.primary
+                    ),
+                    border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(Icons.Rounded.Quiz, contentDescription = null)
@@ -98,7 +105,7 @@ fun DeckDetailScreen(
 
             if (state.words.isEmpty()) {
                 Text(
-                    text = if (strings.isUzbek) "Bu ro'yxatda hali so'z yo'q. Lug'atdan so'z qo'shing." else "No words in this list yet. Add words from the Dictionary.",
+                    text = if (strings.isUzbek) "Bu ro'yxatda hali so'z yo'q. Lug'atdan so'z qo'shing." else "No words in this list yet. Add words from Search.",
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(24.dp)
@@ -106,8 +113,8 @@ fun DeckDetailScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     items(
                         items = state.words,
