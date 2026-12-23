@@ -19,12 +19,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -39,9 +39,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +54,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.sozlab.vocab.core.domain.model.Deck
 import uz.sozlab.vocab.core.ui.components.BentoBox
 import uz.sozlab.vocab.core.ui.components.CefrBadge
+import uz.sozlab.vocab.core.ui.components.WordDetailBottomSheet
+import uz.sozlab.vocab.core.ui.components.WordListItem
 import uz.sozlab.vocab.core.ui.components.toUiStrings
 import uz.sozlab.vocab.core.ui.theme.bentoTokens
 
@@ -67,6 +69,7 @@ fun DecksScreen(
     val strings = state.uiLanguage.toUiStrings()
     val tokens = bentoTokens()
 
+    // Tabs: 0 = Curated, 1 = Bookmarks (next to My Lists, to its left), 2 = My Lists
     var selectedTab by remember { mutableIntStateOf(0) }
     var showCreateListDialog by remember { mutableStateOf(false) }
 
@@ -75,12 +78,11 @@ fun DecksScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Clear header + concise explanation of what Decks are for
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(top = 14.dp, bottom = 10.dp),
+                .padding(horizontal = 14.dp)
+                .padding(top = 12.dp, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
@@ -91,9 +93,9 @@ fun DecksScreen(
             )
             Text(
                 text = if (strings.isUzbek) {
-                    "Darajalar bo'yicha to'plamlar va mashq qilish uchun shaxsiy ro'yxatlaringiz"
+                    "Daraja to'plamlari, saqlangan so'zlar va shaxsiy ro'yxatlaringiz"
                 } else {
-                    "Study words grouped by CEFR level or open your saved word lists for flashcards & quizzes"
+                    "Explore CEFR study packs, saved bookmarks, and custom word lists"
                 },
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
@@ -102,11 +104,11 @@ fun DecksScreen(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            // Modern bordered segmented tab switcher
+            // 3-tab segmented switcher: Curated | Bookmarks | My Lists
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(13.dp),
                 color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.5.dp, tokens.border),
+                border = BorderStroke(1.dp, tokens.border),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -116,163 +118,230 @@ fun DecksScreen(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     DeckTabPill(
-                        title = strings.curatedDecksTab,
+                        title = if (strings.isUzbek) "To'plamlar" else "Curated",
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
                         modifier = Modifier.weight(1f)
                     )
                     DeckTabPill(
-                        title = strings.myListsTab,
+                        title = if (strings.isUzbek) "Saqlangan" else "Bookmarks",
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
+                        modifier = Modifier.weight(1f)
+                    )
+                    DeckTabPill(
+                        title = if (strings.isUzbek) "Ro'yxatlar" else "My Lists",
+                        selected = selectedTab == 2,
+                        onClick = { selectedTab = 2 },
                         modifier = Modifier.weight(1f)
                     )
                 }
             }
         }
 
-        if (selectedTab == 0) {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                items(state.curatedDecks, key = { it.id }) { deck ->
-                    DeckCard(
-                        deck = deck,
-                        isUzbek = strings.isUzbek,
-                        wordsLabel = strings.wordsCount,
-                        masteredLabel = strings.masteredLabel,
-                        onClick = { onOpenDeck(deck.id) }
-                    )
-                }
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                item {
-                    BentoBox(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        borderColor = tokens.border,
-                        borderWidth = 1.5.dp,
-                        onClick = onOpenBookmarksInDictionary
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 14.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.secondaryContainer,
-                                shape = RoundedCornerShape(12.dp),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)),
-                                modifier = Modifier.size(40.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        Icons.Rounded.Bookmark,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.secondary,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                            }
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = strings.bookmarkedFilter,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = if (strings.isUzbek) {
-                                        "${state.bookmarkedCount} ${strings.wordsCount} · lug'atda ochish"
-                                    } else {
-                                        "${state.bookmarkedCount} ${strings.wordsCount} · view in Dictionary"
-                                    },
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Icon(
-                                imageVector = Icons.Rounded.ChevronRight,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-
-                item {
-                    Button(
-                        onClick = { showCreateListDialog = true },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary
-                        )
-                    ) {
-                        Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(20.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = strings.newList,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                }
-
-                if (state.customDecks.isEmpty()) {
-                    item {
-                        BentoBox(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(16.dp),
-                            containerColor = tokens.surfaceAlt.copy(alpha = 0.6f),
-                            borderColor = tokens.border,
-                            borderWidth = 1.dp
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(16.dp),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.MenuBook,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = if (strings.isUzbek) {
-                                        "Ro'yxat yarating va lug'atda istalgan so'z ustiga bosib unga qo'shing."
-                                    } else {
-                                        "Create a list, then tap any word in Search to add it here for focused practice."
-                                    },
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
-                } else {
-                    items(state.customDecks, key = { it.id }) { deck ->
+        when (selectedTab) {
+            0 -> {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    items(state.curatedDecks, key = { it.id }) { deck ->
                         DeckCard(
                             deck = deck,
                             isUzbek = strings.isUzbek,
                             wordsLabel = strings.wordsCount,
                             masteredLabel = strings.masteredLabel,
-                            onClick = { onOpenDeck(deck.id) },
-                            onDelete = { viewModel.deleteCustomDeck(deck.id) }
+                            onClick = { onOpenDeck(deck.id) }
                         )
+                    }
+                }
+            }
+
+            1 -> {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    item {
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, tokens.border),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 4.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.secondaryContainer,
+                                        shape = RoundedCornerShape(10.dp),
+                                        modifier = Modifier.size(34.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(
+                                                imageVector = Icons.Rounded.Bookmark,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.secondary,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    }
+                                    Column {
+                                        Text(
+                                            text = strings.bookmarkedFilter,
+                                            fontSize = 14.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                        Text(
+                                            text = "${state.bookmarkedCount} ${strings.wordsCount}",
+                                            fontSize = 12.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                                TextButton(onClick = onOpenBookmarksInDictionary) {
+                                    Text(
+                                        text = if (strings.isUzbek) "Lug'atda →" else "Search →",
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (state.bookmarkedWords.isEmpty()) {
+                        item {
+                            BentoBox(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                borderColor = tokens.border,
+                                borderWidth = 1.dp
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(16.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Bookmark,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.secondary
+                                    )
+                                    Text(
+                                        text = if (strings.isUzbek) {
+                                            "Hali saqlangan so'z yo'q. Qidiruv bo'limida xatcho'p tugmasini bosing."
+                                        } else {
+                                            "No bookmarked words yet. Tap the bookmark button on any word in Search to save it here."
+                                        },
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        items(
+                            items = state.bookmarkedWords,
+                            key = { it.id },
+                            contentType = { "bookmarked_word" }
+                        ) { word ->
+                            WordListItem(
+                                word = word,
+                                isUzbekUi = strings.isUzbek,
+                                onWordClick = viewModel::selectWord,
+                                onSpeakText = viewModel::speak,
+                                onBookmarkClick = viewModel::toggleBookmark
+                            )
+                        }
+                    }
+                }
+            }
+
+            else -> {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    item {
+                        Button(
+                            onClick = { showCreateListDialog = true },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(46.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            )
+                        ) {
+                            Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(19.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = strings.newList,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+
+                    if (state.customDecks.isEmpty()) {
+                        item {
+                            BentoBox(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                borderColor = tokens.border,
+                                borderWidth = 1.dp
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(16.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                    Text(
+                                        text = if (strings.isUzbek) {
+                                            "Yangi ro'yxat yarating va istalgan so'zni bosib unga qo'shing."
+                                        } else {
+                                            "Create a custom list for IELTS, work, or daily words, then add words from Search."
+                                        },
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        items(state.customDecks, key = { it.id }) { deck ->
+                            DeckCard(
+                                deck = deck,
+                                isUzbek = strings.isUzbek,
+                                wordsLabel = strings.wordsCount,
+                                masteredLabel = strings.masteredLabel,
+                                onClick = { onOpenDeck(deck.id) },
+                                onDelete = { viewModel.deleteCustomDeck(deck.id) }
+                            )
+                        }
                     }
                 }
             }
@@ -289,6 +358,22 @@ fun DecksScreen(
             }
         )
     }
+
+    state.selectedWord?.let { selected ->
+        WordDetailBottomSheet(
+            word = selected,
+            strings = strings,
+            customDecks = state.customDecks,
+            wordDeckIds = state.selectedWordDeckIds,
+            onDismiss = { viewModel.selectWord(null) },
+            onSpeakNormal = { viewModel.speak(selected.english, slow = false) },
+            onSpeakSlow = { viewModel.speak(selected.english, slow = true) },
+            onToggleBookmark = { viewModel.toggleBookmark(selected.id) },
+            onToggleDeckMembership = { deckId, inDeck ->
+                viewModel.toggleDeckMembership(deckId, selected.id, inDeck)
+            }
+        )
+    }
 }
 
 @Composable
@@ -300,8 +385,8 @@ private fun DeckTabPill(
 ) {
     Box(
         modifier = modifier
-            .height(38.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .height(34.dp)
+            .clip(RoundedCornerShape(9.dp))
             .background(
                 if (selected) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent
             )
@@ -310,7 +395,7 @@ private fun DeckTabPill(
     ) {
         Text(
             text = title,
-            fontSize = 13.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -334,7 +419,7 @@ private fun DeckCard(
         shape = RoundedCornerShape(16.dp),
         containerColor = MaterialTheme.colorScheme.surface,
         borderColor = tokens.border,
-        borderWidth = 1.5.dp,
+        borderWidth = 1.dp,
         onClick = onClick
     ) {
         Column(

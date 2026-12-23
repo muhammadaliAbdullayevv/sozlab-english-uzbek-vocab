@@ -221,28 +221,27 @@ fun DictionaryScreen(
         )
 
         val sweepColors = remember(isListening, tokens.isDark) {
-            val base = (if (tokens.isDark) Color(0xFF2B467D) else Color(0xFFBFDBFE)).toArgb()
             if (isListening) {
                 intArrayOf(
-                    base,
                     Color(0xFFF59E0B).toArgb(),
                     Color(0xFFEF4444).toArgb(),
+                    Color(0xFFEC4899).toArgb(),
+                    Color(0xFF3B82F6).toArgb(),
                     Color(0xFFFBBF24).toArgb(),
-                    base,
-                    base
+                    Color(0xFFF59E0B).toArgb()
                 )
             } else {
                 intArrayOf(
-                    base,
                     Color(0xFF2563EB).toArgb(),
-                    Color(0xFF0EA5E9).toArgb(),
+                    Color(0xFF06B6D4).toArgb(),
+                    Color(0xFF10B981).toArgb(),
                     Color(0xFFF59E0B).toArgb(),
-                    base,
-                    base
+                    Color(0xFF6366F1).toArgb(),
+                    Color(0xFF2563EB).toArgb()
                 )
             }
         }
-        val sweepPositions = remember { floatArrayOf(0f, 0.14f, 0.26f, 0.36f, 0.50f, 1f) }
+        val sweepPositions = remember { floatArrayOf(0f, 0.20f, 0.40f, 0.60f, 0.80f, 1f) }
 
         Column(
             modifier = Modifier
@@ -380,10 +379,10 @@ fun DictionaryScreen(
                 )
             }
 
-            // 6 Uniform-Border CEFR Pills: All | A1 | A2 | B1 | B2 | C1
+            // 6 Compact Uniform-Border CEFR Pills: All | A1 | A2 | B1 | B2 | C1
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 CefrFilterPill(
                     label = if (strings.isUzbek) "Barcha" else "All",
@@ -505,11 +504,11 @@ private fun CefrFilterPill(
 ) {
     val tokens = bentoTokens()
     BentoBox(
-        modifier = modifier.height(33.dp),
-        shape = RoundedCornerShape(10.dp),
+        modifier = modifier.height(26.dp),
+        shape = RoundedCornerShape(8.dp),
         containerColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
         borderColor = if (selected) MaterialTheme.colorScheme.primary else tokens.border,
-        borderWidth = 1.5.dp,
+        borderWidth = 1.dp,
         lipHeight = 0.dp,
         fillHeight = true,
         onClick = onClick
@@ -520,8 +519,8 @@ private fun CefrFilterPill(
         ) {
             Text(
                 text = label,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
                 color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1
             )

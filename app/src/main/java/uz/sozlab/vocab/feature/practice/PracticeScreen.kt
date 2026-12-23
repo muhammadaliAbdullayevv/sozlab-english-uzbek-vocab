@@ -1,6 +1,7 @@
 package uz.sozlab.vocab.feature.practice
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,24 +14,25 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.Keyboard
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,17 +42,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.sozlab.vocab.core.domain.model.Deck
 import uz.sozlab.vocab.core.domain.usecase.QuizMode
 import uz.sozlab.vocab.core.ui.components.CefrBadge
 import uz.sozlab.vocab.core.ui.components.toUiStrings
+import uz.sozlab.vocab.core.ui.theme.bentoTokens
 
 @Composable
 fun PracticeScreen(
@@ -62,110 +68,81 @@ fun PracticeScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val strings = state.uiLanguage.toUiStrings()
+    val tokens = bentoTokens()
     val goalProgress = (state.streak.todayXp.toFloat() / state.dailyGoalXp.coerceAtLeast(1)).coerceIn(0f, 1f)
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        // Header with Streak Capsule + Settings button
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = strings.navPractice,
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold
-                )
-                IconButton(onClick = onOpenSettings) {
-                    Icon(Icons.Rounded.Settings, contentDescription = strings.settingsTitle)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = strings.navPractice,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                    Text(
+                        text = if (strings.isUzbek) "FSRS algoritmi bilan mustahkam yodlash" else "Smart spaced repetition & active recall",
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
-            }
-        }
 
-        // Flashcards & Daily Goal Card (Neo-Bento Cobalt 3D)
-        item {
-            val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
-            uz.sozlab.vocab.core.ui.components.BentoBox(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(22.dp),
-                containerColor = MaterialTheme.colorScheme.primary,
-                borderColor = tokens.primaryDark,
-                borderWidth = 1.5.dp
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(
-                                    androidx.compose.ui.graphics.Color(0xFF2563EB),
-                                    androidx.compose.ui.graphics.Color(0xFF1D4ED8)
-                                )
-                            )
-                        )
-                        .padding(18.dp)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Surface(
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f))
+                    ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text(
-                                text = strings.todayGoal,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = androidx.compose.ui.graphics.Color.White
+                            Icon(
+                                imageVector = Icons.Rounded.LocalFireDepartment,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.secondary,
+                                modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = "${state.streak.todayXp} / ${state.dailyGoalXp} XP",
-                                style = MaterialTheme.typography.labelLarge,
+                                text = "${state.streak.currentStreakDays}d",
+                                fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = androidx.compose.ui.graphics.Color.White
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
                         }
-                        LinearProgressIndicator(
-                            progress = { goalProgress },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(8.dp)
-                                .clip(RoundedCornerShape(4.dp)),
-                            color = androidx.compose.ui.graphics.Color(0xFFFBBF24),
-                            trackColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)
-                        )
-                        Text(
-                            text = if (state.dueCount > 0) {
-                                "${state.dueCount} ${strings.dueNow}"
-                            } else {
-                                strings.allCaughtUp
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.92f)
-                        )
-                        Button(
-                            onClick = onStartFlashcards,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = androidx.compose.ui.graphics.Color.White,
-                                contentColor = androidx.compose.ui.graphics.Color(0xFF1D4ED8)
-                            ),
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(46.dp)
-                        ) {
-                            Icon(Icons.Rounded.PlayArrow, contentDescription = null)
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                text = if (state.dueCount > 0) {
-                                    "${strings.reviewDueCards} (${state.dueCount})"
-                                } else {
-                                    strings.learnNewWords
-                                },
-                                fontWeight = FontWeight.Bold
+                    }
+
+                    Surface(
+                        color = MaterialTheme.colorScheme.surface,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, tokens.border),
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable(onClick = onOpenSettings)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Rounded.Settings,
+                                contentDescription = strings.settingsTitle,
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                     }
@@ -173,50 +150,189 @@ fun PracticeScreen(
             }
         }
 
+        // Hero Review Card with subtle ambient circles + crisp white CTA
         item {
-            Text(
-                text = strings.quickQuiz,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(
+                        Brush.linearGradient(
+                            colors = listOf(
+                                Color(0xFF2563EB),
+                                Color(0xFF1D4ED8),
+                                Color(0xFF3730A3)
+                            )
+                        )
+                    )
+            ) {
+                Canvas(modifier = Modifier.matchParentSize()) {
+                    drawCircle(
+                        color = Color.White.copy(alpha = 0.08f),
+                        radius = size.height * 0.65f,
+                        center = Offset(size.width * 0.92f, size.height * 0.15f)
+                    )
+                    drawCircle(
+                        color = Color.White.copy(alpha = 0.06f),
+                        radius = size.height * 0.42f,
+                        center = Offset(size.width * 0.72f, size.height * 0.95f)
+                    )
+                }
+
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(
+                            color = Color.White.copy(alpha = 0.18f),
+                            shape = RoundedCornerShape(8.dp)
+                        ) {
+                            Text(
+                                text = strings.todayGoal.uppercase(),
+                                fontSize = 11.sp,
+                                letterSpacing = 0.8.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+                        Surface(
+                            color = Color.Black.copy(alpha = 0.22f),
+                            shape = RoundedCornerShape(8.dp)
+                        ) {
+                            Text(
+                                text = "${state.streak.todayXp} / ${state.dailyGoalXp} XP",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFFDE68A),
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+
+                    Text(
+                        text = if (state.dueCount > 0) {
+                            "${state.dueCount} ${strings.dueNow}"
+                        } else {
+                            strings.allCaughtUp
+                        },
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+
+                    LinearProgressIndicator(
+                        progress = { goalProgress },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(8.dp)
+                            .clip(RoundedCornerShape(4.dp)),
+                        color = Color(0xFFFBBF24),
+                        trackColor = Color.White.copy(alpha = 0.22f)
+                    )
+
+                    Button(
+                        onClick = onStartFlashcards,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = Color(0xFF1D4ED8)
+                        ),
+                        shape = RoundedCornerShape(13.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(46.dp)
+                    ) {
+                        Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = if (state.dueCount > 0) {
+                                "${strings.reviewDueCards} (${state.dueCount})"
+                            } else {
+                                strings.learnNewWords
+                            },
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
         }
 
+        // Section: Interactive Quiz Modes (color-coded mode cards)
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = strings.quickQuiz,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                val blueTint = if (tokens.isDark) Color(0xFF1E3A8A) else Color(0xFFDBEAFE)
+                val blueInk = if (tokens.isDark) Color(0xFF93C5FD) else Color(0xFF1D4ED8)
+                val violetTint = if (tokens.isDark) Color(0xFF3B1D6E) else Color(0xFFEDE9FE)
+                val violetInk = if (tokens.isDark) Color(0xFFC4B5FD) else Color(0xFF6D28D9)
+                val emeraldTint = if (tokens.isDark) Color(0xFF064E3B) else Color(0xFFD1FAE5)
+                val emeraldInk = if (tokens.isDark) Color(0xFF6EE7B7) else Color(0xFF047857)
+                val amberTint = if (tokens.isDark) Color(0xFF451A03) else Color(0xFFFEF3C7)
+                val amberInk = if (tokens.isDark) Color(0xFFFCD34D) else Color(0xFFB45309)
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    QuizShortcutCard(
+                    QuizModeCard(
                         title = if (strings.isUzbek) "Ko'p tanlov" else "Multiple Choice",
-                        subtitle = "EN ↔ UZ",
-                        icon = Icons.Rounded.Quiz,
+                        subtitle = if (strings.isUzbek) "4 variantdan toping" else "4-option recall",
+                        badgeText = "EN ↔ UZ",
+                        icon = Icons.Rounded.Checklist,
+                        iconBg = blueTint,
+                        iconTint = blueInk,
+                        borderColor = tokens.border,
                         onClick = { onStartQuizMode(QuizMode.MULTIPLE_CHOICE) },
                         modifier = Modifier.weight(1f)
                     )
-                    QuizShortcutCard(
+                    QuizModeCard(
                         title = if (strings.isUzbek) "Yozma mashq" else "Typing",
-                        subtitle = if (strings.isUzbek) "Imlo testi" else "Spelling",
-                        icon = Icons.Rounded.Keyboard,
+                        subtitle = if (strings.isUzbek) "Imlo va tarjima" else "Active spelling",
+                        badgeText = if (strings.isUzbek) "Imlo" else "Write",
+                        icon = Icons.Rounded.EditNote,
+                        iconBg = violetTint,
+                        iconTint = violetInk,
+                        borderColor = tokens.border,
                         onClick = { onStartQuizMode(QuizMode.TYPING) },
                         modifier = Modifier.weight(1f)
                     )
                 }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    QuizShortcutCard(
+                    QuizModeCard(
                         title = if (strings.isUzbek) "Juftlash" else "Matching",
-                        subtitle = if (strings.isUzbek) "So'zlarni ulang" else "Pair words",
-                        icon = Icons.Rounded.GridView,
+                        subtitle = if (strings.isUzbek) "Tezkor juftliklar" else "Speed pairs",
+                        badgeText = if (strings.isUzbek) "Tezkor" else "Pairs",
+                        icon = Icons.Rounded.Extension,
+                        iconBg = emeraldTint,
+                        iconTint = emeraldInk,
+                        borderColor = tokens.border,
                         onClick = { onStartQuizMode(QuizMode.MATCHING) },
                         modifier = Modifier.weight(1f)
                     )
-                    QuizShortcutCard(
+                    QuizModeCard(
                         title = if (strings.isUzbek) "Tinglash" else "Listening",
-                        subtitle = if (strings.isUzbek) "Talaffuz testi" else "Audio quiz",
+                        subtitle = if (strings.isUzbek) "Ovozli tanish" else "Audio recall",
+                        badgeText = "TTS",
                         icon = Icons.Rounded.Headphones,
+                        iconBg = amberTint,
+                        iconTint = amberInk,
+                        borderColor = tokens.border,
                         onClick = { onStartQuizMode(QuizMode.LISTENING) },
                         modifier = Modifier.weight(1f)
                     )
@@ -224,23 +340,25 @@ fun PracticeScreen(
             }
         }
 
+        // Section: Recommended Study Packs
         item {
-            Text(
-                text = strings.recommendedDecks,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
-        }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = strings.recommendedDecks,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
 
-        item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                items(state.recommendedDecks, key = { it.id }) { deck ->
-                    PracticeDeckCard(
-                        deck = deck,
-                        isUzbek = strings.isUzbek,
-                        wordsLabel = strings.wordsCount,
-                        onClick = { onOpenDeck(deck.id) }
-                    )
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(state.recommendedDecks, key = { it.id }) { deck ->
+                        PracticeDeckCard(
+                            deck = deck,
+                            isUzbek = strings.isUzbek,
+                            wordsLabel = strings.wordsCount,
+                            onClick = { onOpenDeck(deck.id) }
+                        )
+                    }
                 }
             }
         }
@@ -248,48 +366,87 @@ fun PracticeScreen(
 }
 
 @Composable
-private fun QuizShortcutCard(
+private fun QuizModeCard(
     title: String,
     subtitle: String,
+    badgeText: String,
     icon: ImageVector,
+    iconBg: Color,
+    iconTint: Color,
+    borderColor: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
-    uz.sozlab.vocab.core.ui.components.BentoBox(
-        modifier = modifier,
+    Surface(
+        modifier = modifier
+            .clip(RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick),
         shape = RoundedCornerShape(18.dp),
-        containerColor = MaterialTheme.colorScheme.surface,
-        borderColor = tokens.border,
-        borderWidth = 1.5.dp,
-        onClick = onClick
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, borderColor)
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Surface(
-                color = MaterialTheme.colorScheme.primaryContainer,
-                shape = RoundedCornerShape(12.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top
             ) {
+                Surface(
+                    color = iconBg,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.size(40.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = iconTint,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                }
+
                 Icon(
-                    imageVector = icon,
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(8.dp)
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    modifier = Modifier.size(16.dp)
                 )
             }
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = title,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = subtitle,
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Surface(
+                color = iconBg.copy(alpha = 0.55f),
+                shape = RoundedCornerShape(6.dp)
+            ) {
+                Text(
+                    text = badgeText,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = iconTint,
+                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                )
+            }
         }
     }
 }
@@ -301,30 +458,44 @@ private fun PracticeDeckCard(
     wordsLabel: String,
     onClick: () -> Unit
 ) {
-    val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
-    uz.sozlab.vocab.core.ui.components.BentoBox(
-        modifier = Modifier.width(196.dp),
-        shape = RoundedCornerShape(18.dp),
-        containerColor = MaterialTheme.colorScheme.surface,
-        borderColor = tokens.border,
-        borderWidth = 1.5.dp,
-        onClick = onClick
+    val tokens = bentoTokens()
+    Surface(
+        modifier = Modifier
+            .width(204.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, tokens.border)
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            deck.cefrLevel?.let { CefrBadge(it) }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                deck.cefrLevel?.let { CefrBadge(it) } ?: Icon(
+                    Icons.AutoMirrored.Rounded.MenuBook,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    text = "${deck.wordCount} $wordsLabel",
+                    fontSize = 11.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             Text(
                 text = if (isUzbek) deck.titleUz else deck.titleEn,
-                style = MaterialTheme.typography.titleMedium,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = "${deck.wordCount} $wordsLabel · ${deck.masteredCount}/${deck.wordCount}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             val progress = if (deck.wordCount > 0) deck.masteredCount.toFloat() / deck.wordCount else 0f
             LinearProgressIndicator(
@@ -332,8 +503,27 @@ private fun PracticeDeckCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(6.dp)
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(3.dp)),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = tokens.surfaceAlt
             )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "${deck.masteredCount}/${deck.wordCount}",
+                    fontSize = 11.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    text = if (isUzbek) "Boshlash →" else "Practice →",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         }
     }
 }
