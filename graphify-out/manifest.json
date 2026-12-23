@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/dictionary/DictionaryScreen.kt": {
-    "mtime": 1798052064.223793,
-    "seen": 1798052162.5163627,
-    "ast_hash": "4c167e029f498f911905570083912b1f",
+    "mtime": 1798052404.7372227,
+    "seen": 1798052451.8937516,
+    "ast_hash": "a21a53d5ccdf019c34015515f8a77cd3",
     "semantic_hash": ""
   },
   "app/src/main/java/uz/sozlab/vocab/feature/dictionary/DictionaryViewModel.kt": {

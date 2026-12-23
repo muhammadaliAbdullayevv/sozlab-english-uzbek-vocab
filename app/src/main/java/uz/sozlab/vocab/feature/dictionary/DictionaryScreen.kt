@@ -3,12 +3,21 @@ package uz.sozlab.vocab.feature.dictionary
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Matrix
+import android.graphics.Shader
+import android.graphics.SweepGradient
 import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,6 +45,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -46,7 +56,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -187,7 +205,45 @@ fun DictionaryScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Clean Uniform-Border Search Box + Inline Voice Search + 6 CEFR Pills
+        // Clean Uniform-Border Search Box + Live Rotating Border Animation + Inline Voice Search
+        val borderTransition = rememberInfiniteTransition(label = "search_border_loop")
+        val sweepAngle by borderTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(
+                    durationMillis = if (isListening) 1600 else 3200,
+                    easing = LinearEasing
+                ),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "search_border_angle"
+        )
+
+        val sweepColors = remember(isListening, tokens.isDark) {
+            val base = (if (tokens.isDark) Color(0xFF2B467D) else Color(0xFFBFDBFE)).toArgb()
+            if (isListening) {
+                intArrayOf(
+                    base,
+                    Color(0xFFF59E0B).toArgb(),
+                    Color(0xFFEF4444).toArgb(),
+                    Color(0xFFFBBF24).toArgb(),
+                    base,
+                    base
+                )
+            } else {
+                intArrayOf(
+                    base,
+                    Color(0xFF2563EB).toArgb(),
+                    Color(0xFF0EA5E9).toArgb(),
+                    Color(0xFFF59E0B).toArgb(),
+                    base,
+                    base
+                )
+            }
+        }
+        val sweepPositions = remember { floatArrayOf(0f, 0.14f, 0.26f, 0.36f, 0.50f, 1f) }
+
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -195,16 +251,40 @@ fun DictionaryScreen(
                 .padding(top = 10.dp, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(9.dp)
         ) {
-            BentoBox(
+            Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp),
+                    .height(50.dp)
+                    .drawWithContent {
+                        drawContent()
+                        val strokePx = (if (isListening) 2.5.dp else 2.dp).toPx()
+                        val halfStroke = strokePx / 2f
+                        val radiusPx = 16.dp.toPx()
+                        val angle = sweepAngle
+                        val brush = object : ShaderBrush() {
+                            override fun createShader(size: Size): Shader {
+                                val cx = size.width / 2f
+                                val cy = size.height / 2f
+                                return SweepGradient(cx, cy, sweepColors, sweepPositions).apply {
+                                    val matrix = Matrix()
+                                    matrix.setRotate(angle, cx, cy)
+                                    setLocalMatrix(matrix)
+                                }
+                            }
+                        }
+                        drawRoundRect(
+                            brush = brush,
+                            topLeft = Offset(halfStroke, halfStroke),
+                            size = Size(size.width - strokePx, size.height - strokePx),
+                            cornerRadius = CornerRadius(
+                                (radiusPx - halfStroke).coerceAtLeast(0f),
+                                (radiusPx - halfStroke).coerceAtLeast(0f)
+                            ),
+                            style = Stroke(width = strokePx)
+                        )
+                    },
                 shape = RoundedCornerShape(16.dp),
-                containerColor = MaterialTheme.colorScheme.surface,
-                borderColor = if (isListening) MaterialTheme.colorScheme.secondary else tokens.border,
-                borderWidth = 1.5.dp,
-                lipHeight = 0.dp,
-                fillHeight = true
+                color = MaterialTheme.colorScheme.surface
             ) {
                 Row(
                     modifier = Modifier
