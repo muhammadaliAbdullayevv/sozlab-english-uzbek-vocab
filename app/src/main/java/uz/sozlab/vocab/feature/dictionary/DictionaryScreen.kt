@@ -5,14 +5,13 @@ import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,33 +31,24 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.sozlab.vocab.core.domain.model.CefrLevel
+import uz.sozlab.vocab.core.ui.components.BentoBox
 import uz.sozlab.vocab.core.ui.components.WordDetailBottomSheet
 import uz.sozlab.vocab.core.ui.components.WordListItem
 import uz.sozlab.vocab.core.ui.components.toUiStrings
-import uz.sozlab.vocab.core.ui.theme.DarkGoldAccent
-import uz.sozlab.vocab.core.ui.theme.DarkGoldOnAccent
-import uz.sozlab.vocab.core.ui.theme.DarkSurfaceSubtle
-import uz.sozlab.vocab.core.ui.theme.GoldAccentDark
-import uz.sozlab.vocab.core.ui.theme.GoldAccentLight
-import uz.sozlab.vocab.core.ui.theme.GoldOnAccent
-import uz.sozlab.vocab.core.ui.theme.LightSurfaceSubtle
-import uz.sozlab.vocab.core.ui.theme.TealPrimary
+import uz.sozlab.vocab.core.ui.theme.bentoTokens
 
 @Composable
 fun DictionaryScreen(
@@ -68,7 +58,7 @@ fun DictionaryScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val strings = state.uiLanguage.toUiStrings()
     val listState = rememberLazyListState()
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val tokens = bentoTokens()
 
     val voiceSearchLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -102,35 +92,38 @@ fun DictionaryScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Pure reference-matched header: Search Pill with Antique Gold Mic + 6 CEFR Pills
+        // Neo-Bento Bold Header: 3D Search Box + 6 3D CEFR Filter Pills
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(top = 14.dp, bottom = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+                .padding(horizontal = 14.dp)
+                .padding(top = 10.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Surface(
+            BentoBox(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(58.dp),
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                shadowElevation = 2.dp
+                    .height(54.dp),
+                shape = RoundedCornerShape(18.dp),
+                containerColor = MaterialTheme.colorScheme.surface,
+                borderColor = tokens.border,
+                lipColor = tokens.borderLip,
+                borderWidth = 2.dp,
+                lipHeight = 3.dp,
+                fillHeight = true
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = 18.dp, end = 7.dp),
+                        .padding(start = 14.dp, end = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Search,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(22.dp)
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(21.dp)
                     )
 
                     Box(
@@ -139,8 +132,8 @@ fun DictionaryScreen(
                     ) {
                         if (state.query.isEmpty()) {
                             Text(
-                                text = if (strings.isUzbek) "Inglizcha yoki o'zbekcha qidiring..." else "Search for an English word...",
-                                style = MaterialTheme.typography.bodyLarge,
+                                text = if (strings.isUzbek) "Inglizcha yoki o'zbekcha qidiring..." else "Search 12,581 English words...",
+                                fontSize = 15.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -149,6 +142,7 @@ fun DictionaryScreen(
                             onValueChange = viewModel::onQueryChange,
                             singleLine = true,
                             textStyle = MaterialTheme.typography.bodyLarge.copy(
+                                fontSize = 15.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             ),
                             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
@@ -159,7 +153,7 @@ fun DictionaryScreen(
                     if (state.query.isNotEmpty()) {
                         IconButton(
                             onClick = { viewModel.onQueryChange("") },
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier.size(32.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Clear,
@@ -170,44 +164,41 @@ fun DictionaryScreen(
                         }
                     }
 
-                    // Circular Antique Gold Voice Search Button
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clip(CircleShape)
-                            .background(
-                                Brush.verticalGradient(
-                                    colors = listOf(GoldAccentLight, GoldAccentDark)
-                                )
-                            )
-                            .clickable(onClick = launchVoiceSearch),
-                        contentAlignment = Alignment.Center
+                    // Gold 3D Voice Search Button
+                    BentoBox(
+                        modifier = Modifier.size(width = 38.dp, height = 39.dp),
+                        shape = CircleShape,
+                        containerColor = MaterialTheme.colorScheme.secondary,
+                        borderColor = tokens.accentDark,
+                        lipColor = tokens.accentDark,
+                        borderWidth = 1.dp,
+                        lipHeight = 2.dp,
+                        fillHeight = true,
+                        onClick = launchVoiceSearch
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Mic,
-                            contentDescription = if (strings.isUzbek) "Ovozli qidiruv" else "Voice search",
-                            tint = GoldOnAccent,
-                            modifier = Modifier.size(22.dp)
-                        )
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Mic,
+                                contentDescription = if (strings.isUzbek) "Ovozli qidiruv" else "Voice search",
+                                tint = MaterialTheme.colorScheme.onSecondary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
                     }
                 }
             }
 
-            // 6 Individual Rounded CEFR Pills: All | A1 | A2 | B1 | B2 | C1
-            val inactiveChipBg = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle
-            val activeChipBg = if (isDark) DarkGoldAccent else TealPrimary
-            val activeChipFg = if (isDark) DarkGoldOnAccent else MaterialTheme.colorScheme.onPrimary
-
+            // 6 Tactile 3D CEFR Pills: All | A1 | A2 | B1 | B2 | C1
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 CefrFilterPill(
                     label = if (strings.isUzbek) "Barcha" else "All",
                     selected = state.selectedCefr == null,
-                    activeBg = activeChipBg,
-                    activeFg = activeChipFg,
-                    inactiveBg = inactiveChipBg,
                     onClick = { viewModel.toggleCefrFilter(null) },
                     modifier = Modifier.weight(1f)
                 )
@@ -215,9 +206,6 @@ fun DictionaryScreen(
                     CefrFilterPill(
                         label = level.label,
                         selected = state.selectedCefr == level,
-                        activeBg = activeChipBg,
-                        activeFg = activeChipFg,
-                        inactiveBg = inactiveChipBg,
                         onClick = { viewModel.toggleCefrFilter(level) },
                         modifier = Modifier.weight(1f)
                     )
@@ -282,8 +270,8 @@ fun DictionaryScreen(
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 items(
                     items = state.words,
@@ -323,27 +311,30 @@ fun DictionaryScreen(
 private fun CefrFilterPill(
     label: String,
     selected: Boolean,
-    activeBg: androidx.compose.ui.graphics.Color,
-    activeFg: androidx.compose.ui.graphics.Color,
-    inactiveBg: androidx.compose.ui.graphics.Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        modifier = modifier
-            .height(40.dp)
-            .clip(RoundedCornerShape(50))
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(50),
-        color = if (selected) activeBg else inactiveBg,
-        border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+    val tokens = bentoTokens()
+    BentoBox(
+        modifier = modifier.height(34.dp),
+        shape = RoundedCornerShape(11.dp),
+        containerColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+        borderColor = if (selected) tokens.primaryDark else tokens.border,
+        lipColor = if (selected) tokens.primaryDark else tokens.borderLip,
+        borderWidth = 1.5.dp,
+        lipHeight = 2.dp,
+        fillHeight = true,
+        onClick = onClick
     ) {
-        Box(contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier.fillMaxHeight().fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = if (selected) activeFg else MaterialTheme.colorScheme.onSurface,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1
             )
         }

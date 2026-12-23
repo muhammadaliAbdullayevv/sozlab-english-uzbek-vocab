@@ -86,78 +86,90 @@ fun PracticeScreen(
             }
         }
 
-        // Flashcards & Daily Goal Card
+        // Flashcards & Daily Goal Card (Neo-Bento Cobalt 3D)
         item {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(
-                                androidx.compose.ui.graphics.Color(0xFF065540),
-                                androidx.compose.ui.graphics.Color(0xFF0C7458)
+            val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
+            uz.sozlab.vocab.core.ui.components.BentoBox(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(22.dp),
+                containerColor = MaterialTheme.colorScheme.primary,
+                borderColor = tokens.primaryDark,
+                lipColor = tokens.primaryDark,
+                borderWidth = 2.dp,
+                lipHeight = 4.dp
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(
+                                    androidx.compose.ui.graphics.Color(0xFF2563EB),
+                                    androidx.compose.ui.graphics.Color(0xFF1D4ED8)
+                                )
                             )
                         )
-                    )
-                    .padding(20.dp)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = strings.todayGoal,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = androidx.compose.ui.graphics.Color.White
+                        .padding(18.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = strings.todayGoal,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = androidx.compose.ui.graphics.Color.White
+                            )
+                            Text(
+                                text = "${state.streak.todayXp} / ${state.dailyGoalXp} XP",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = androidx.compose.ui.graphics.Color.White
+                            )
+                        }
+                        LinearProgressIndicator(
+                            progress = { goalProgress },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(4.dp)),
+                            color = androidx.compose.ui.graphics.Color(0xFFFBBF24),
+                            trackColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)
                         )
-                        Text(
-                            text = "${state.streak.todayXp} / ${state.dailyGoalXp} XP",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = androidx.compose.ui.graphics.Color.White
-                        )
-                    }
-                    LinearProgressIndicator(
-                        progress = { goalProgress },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(8.dp)
-                            .clip(RoundedCornerShape(4.dp)),
-                        color = androidx.compose.ui.graphics.Color(0xFFDBA634),
-                        trackColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)
-                    )
-                    Text(
-                        text = if (state.dueCount > 0) {
-                            "${state.dueCount} ${strings.dueNow}"
-                        } else {
-                            strings.allCaughtUp
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f)
-                    )
-                    Button(
-                        onClick = onStartFlashcards,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = androidx.compose.ui.graphics.Color.White,
-                            contentColor = androidx.compose.ui.graphics.Color(0xFF065540)
-                        ),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp)
-                    ) {
-                        Icon(Icons.Rounded.PlayArrow, contentDescription = null)
-                        Spacer(Modifier.width(6.dp))
                         Text(
                             text = if (state.dueCount > 0) {
-                                "${strings.reviewDueCards} (${state.dueCount})"
+                                "${state.dueCount} ${strings.dueNow}"
                             } else {
-                                strings.learnNewWords
+                                strings.allCaughtUp
                             },
-                            fontWeight = FontWeight.Bold
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.92f)
                         )
+                        Button(
+                            onClick = onStartFlashcards,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = androidx.compose.ui.graphics.Color.White,
+                                contentColor = androidx.compose.ui.graphics.Color(0xFF1D4ED8)
+                            ),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(46.dp)
+                        ) {
+                            Icon(Icons.Rounded.PlayArrow, contentDescription = null)
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = if (state.dueCount > 0) {
+                                    "${strings.reviewDueCards} (${state.dueCount})"
+                                } else {
+                                    strings.learnNewWords
+                                },
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
                 }
             }
@@ -245,11 +257,16 @@ private fun QuizShortcutCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier.clickable(onClick = onClick),
+    val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
+    uz.sozlab.vocab.core.ui.components.BentoBox(
+        modifier = modifier,
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+        containerColor = MaterialTheme.colorScheme.surface,
+        borderColor = tokens.border,
+        lipColor = tokens.borderLip,
+        borderWidth = 1.5.dp,
+        lipHeight = 3.dp,
+        onClick = onClick
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -288,13 +305,16 @@ private fun PracticeDeckCard(
     wordsLabel: String,
     onClick: () -> Unit
 ) {
-    Card(
-        modifier = Modifier
-            .width(196.dp)
-            .clickable(onClick = onClick),
+    val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
+    uz.sozlab.vocab.core.ui.components.BentoBox(
+        modifier = Modifier.width(196.dp),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+        containerColor = MaterialTheme.colorScheme.surface,
+        borderColor = tokens.border,
+        lipColor = tokens.borderLip,
+        borderWidth = 1.5.dp,
+        lipHeight = 3.dp,
+        onClick = onClick
     ) {
         Column(
             modifier = Modifier.padding(14.dp),

@@ -1,17 +1,17 @@
 # Graph Report - englishvocabapp  (2026-12-23)
 
 ## Corpus Check
-- 92 files · ~65,532 words
+- 92 files · ~66,040 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 20 file(s) not represented in the graph (top: .xml 9, (none) 2, .properties 2)
 
 ## Summary
-- 1174 nodes · 2868 edges · 63 communities (32 shown, 31 thin omitted)
+- 1173 nodes · 2882 edges · 66 communities (33 shown, 33 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fc5c2f9a`
+- Built from commit: `783a0b4e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -26,15 +26,15 @@
 - WordDao
 - PreferencesDataStore
 - DeckDao
-- CefrLevel
+- PartOfSpeech
 - VocabRepository
 - ProgressDao
-- DeckDetailViewModel
+- DecksViewModel.kt
 - AppUpdateManager.kt
-- DeckDetailScreen.kt
+- BentoBox
 - MainActivity.kt
 - main.py
-- DecksViewModel.kt
+- AppLanguage
 - QuizViewModel
 - SettingsViewModel.kt
 - DispatcherModule.kt
@@ -42,14 +42,15 @@
 - QuizScreens.kt
 - Theme.kt
 - vps_setup_root.sh
-- PracticeScreen.kt
+- DictionaryUiState
 - SozLabDatabase
 - SozLabDatabaseTest.kt
 - Build & Run
 - CLAUDE.md
+- SrsState
 - App.tsx
 - package.json
-- toUiStrings
+- QuizGeneratorTest.kt
 - ThemeMode
 - toDomain
 - SozLabContext.tsx
@@ -61,14 +62,16 @@
 - compilerOptions
 - DecksScreen.kt
 - DecksScreen.tsx
-- PronunciationPlayer
-- StatsScreen.kt
-- FlashcardViewModel
+- FlashcardScreen
+- FsrsSchedulerTest
+- CefrLevel
 - StatsViewModel.kt
 - PracticeViewModel.kt
-- SozLabApp
+- DailyActivity
 - StreakCalculator
 - So'zLab — Modern English–Uzbek Vocabulary Web App
+- QuizGeneratorTest
+- TtsAccent
 
 ## God Nodes (most connected - your core abstractions)
 1. `VocabRepository` - 56 edges
@@ -97,15 +100,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (63 total, 31 thin omitted)
+## Communities (66 total, 33 thin omitted)
 
 ### Community 0 - "WordEntity"
-Cohesion: 0.23
-Nodes (7): CefrStatProjection, DeckWithStats, DeckEntity, DeckWordCrossRef, UserWordProgressEntity, WordEntity, WordFtsEntity
-
-### Community 1 - "DictionaryViewModel.kt"
-Cohesion: 0.09
-Nodes (3): DictionaryUiState, DictionaryViewModel, FilterParams
+Cohesion: 0.19
+Nodes (10): CefrStatProjection, DeckWithStats, DailyActivityEntity, DeckEntity, DeckWordCrossRef, UserWordProgressEntity, WordEntity, WordFtsEntity (+2 more)
 
 ### Community 2 - "QuizGenerator"
 Cohesion: 0.16
@@ -119,37 +118,33 @@ Nodes (10): BackupCustomDeck, BackupCustomWord, BackupDailyActivity, BackupDeckR
 Cohesion: 0.20
 Nodes (3): FsrsScheduler, ReviewScheduleResult, ScheduleStep
 
-### Community 10 - "CefrLevel"
+### Community 10 - "PartOfSpeech"
+Cohesion: 0.22
+Nodes (8): PartOfSpeech, ADJECTIVE, ADVERB, CONJUNCTION, NOUN, PHRASE, PREPOSITION, VERB
+
+### Community 13 - "DecksViewModel.kt"
 Cohesion: 0.06
-Nodes (24): CefrLevel, A1, A2, B1, B2, C1, PartOfSpeech, ADJECTIVE (+16 more)
-
-### Community 12 - "ProgressDao"
-Cohesion: 0.21
-Nodes (3): ActivityDao, ProgressDao, DailyActivityEntity
-
-### Community 13 - "DeckDetailViewModel"
-Cohesion: 0.13
-Nodes (4): DeckDetailUiState, DeckDetailViewModel, DecksUiState, DecksViewModel
+Nodes (7): PronunciationPlayer, FlashcardUiState, FlashcardViewModel, DeckDetailUiState, DeckDetailViewModel, DecksUiState, DecksViewModel
 
 ### Community 14 - "AppUpdateManager.kt"
-Cohesion: 0.08
-Nodes (9): AppViewModel, RemoteAppVersionDto, RemoteDeckDto, RemoteHealthDto, RemoteWordDto, RemoteWordsPageDto, SozLabApiClient, AppUpdateManager (+1 more)
+Cohesion: 0.06
+Nodes (10): AppViewModel, RemoteAppVersionDto, RemoteDeckDto, RemoteHealthDto, RemoteWordDto, RemoteWordsPageDto, SozLabApiClient, AppUpdateManager (+2 more)
 
-### Community 15 - "DeckDetailScreen.kt"
-Cohesion: 0.12
-Nodes (4): CefrBadge(), WordDetailBottomSheet(), WordListItem(), DeckDetailScreen()
+### Community 15 - "BentoBox"
+Cohesion: 0.10
+Nodes (10): BentoBox(), CefrBadge(), WordDetailBottomSheet(), WordListItem(), DeckDetailScreen(), PracticeDeckCard(), PracticeScreen(), QuizShortcutCard() (+2 more)
 
 ### Community 16 - "MainActivity.kt"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (4): OnboardingScreen(), MainActivity, SozLabRoot(), TopLevelTab
 
 ### Community 17 - "main.py"
 Cohesion: 0.10
 Nodes (18): Settings, close_pool(), get_pool(), init_pool(), lifespan(), app_version(), AppVersionDto, DeckDto (+10 more)
 
-### Community 18 - "DecksViewModel.kt"
-Cohesion: 0.19
-Nodes (6): AppLanguage, ENGLISH, UZBEK, TtsAccent, UK, US
+### Community 18 - "AppLanguage"
+Cohesion: 0.33
+Nodes (4): AppLanguage, ENGLISH, UZBEK, UiStrings
 
 ### Community 19 - "QuizViewModel"
 Cohesion: 0.09
@@ -159,17 +154,17 @@ Nodes (13): ListeningQuestionView(), MatchingRoundView(), MatchTile(), MultipleC
 Cohesion: 0.28
 Nodes (11): DeckDetail, Decks, Flashcards, Home, Onboarding, Practice, Progress, QuizSession (+3 more)
 
-### Community 23 - "QuizScreens.kt"
-Cohesion: 0.08
-Nodes (4): FlashcardScreen(), FlashcardSummaryView(), RatingButton(), SummaryStat()
-
-### Community 26 - "PracticeScreen.kt"
-Cohesion: 0.15
-Nodes (3): PracticeDeckCard(), PracticeScreen(), QuizShortcutCard()
+### Community 27 - "DictionaryUiState"
+Cohesion: 0.18
+Nodes (3): SyncStatus, DictionaryUiState, FilterParams
 
 ### Community 31 - "Build & Run"
 Cohesion: 0.25
 Nodes (7): Android (`app/`), Backend (`backend/`), Build & Run, Features, Repository Structure, So'zLab — Modern English–Uzbek Vocabulary Platform, Web (`web/`)
+
+### Community 36 - "SrsState"
+Cohesion: 0.17
+Nodes (10): SrsState, LEARNING, NEW, RELEARNING, REVIEW, StudyRating, AGAIN, EASY (+2 more)
 
 ### Community 37 - "App.tsx"
 Cohesion: 0.18
@@ -184,8 +179,8 @@ Cohesion: 0.40
 Nodes (4): ThemeMode, DARK, LIGHT, SYSTEM
 
 ### Community 41 - "toDomain"
-Cohesion: 0.10
-Nodes (11): toDomain(), SrsState, LEARNING, NEW, RELEARNING, REVIEW, CefrMasteryStat, Deck (+3 more)
+Cohesion: 0.14
+Nodes (6): toDomain(), CefrMasteryStat, Deck, UserPreferences, Word, WordProgress
 
 ### Community 42 - "SozLabContext.tsx"
 Cohesion: 0.13
@@ -204,20 +199,28 @@ Cohesion: 0.11
 Nodes (23): CEFR_BADGE_CLASSES, formatNextReview(), WordDetailViewProps, UiStrings, SozLabContextValue, StoredDeck, StoredWord, CefrLevel (+15 more)
 
 ### Community 47 - "VocabRepository.kt"
-Cohesion: 0.18
-Nodes (6): SeedDataLoader, SeedDeck, SeedPayload, SeedWord, toEntity(), SyncStatus
+Cohesion: 0.15
+Nodes (4): SeedDataLoader, SeedDeck, SeedPayload, SeedWord
 
 ### Community 48 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowImportingTsExtensions, isolatedModules, jsx, lib, module, moduleDetection, moduleResolution (+10 more)
 
 ### Community 49 - "DecksScreen.kt"
-Cohesion: 0.16
+Cohesion: 0.19
 Nodes (4): AddCustomWordDialog(), CreateListDialog(), DeckCard(), DecksScreen()
 
 ### Community 50 - "DecksScreen.tsx"
 Cohesion: 0.29
 Nodes (14): WordDetailBottomSheet(), WordInspectorPanel(), WordListItem(), DeckDetailScreen(), AddCustomWordDialog(), CreateListDialog(), DeckCard(), DecksScreen() (+6 more)
+
+### Community 51 - "FlashcardScreen"
+Cohesion: 0.36
+Nodes (4): FlashcardScreen(), FlashcardSummaryView(), RatingButton(), SummaryStat()
+
+### Community 53 - "CefrLevel"
+Cohesion: 0.29
+Nodes (6): CefrLevel, A1, A2, B1, B2, C1
 
 ### Community 54 - "StatsViewModel.kt"
 Cohesion: 0.26
@@ -227,25 +230,29 @@ Nodes (3): DayBarPoint, StatsUiState, StatsViewModel
 Cohesion: 0.40
 Nodes (4): Build, Features, Run Locally, So'zLab — Modern English–Uzbek Vocabulary Web App
 
+### Community 64 - "TtsAccent"
+Cohesion: 0.50
+Nodes (3): TtsAccent, UK, US
+
 ## Knowledge Gaps
 - **66 isolated node(s):** `A1`, `A2`, `B1`, `B2`, `C1` (+61 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 337 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 330 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `VocabRepository` connect `VocabRepository` to `WordEntity`, `DictionaryViewModel.kt`, `FsrsScheduler`, `WordDao`, `PreferencesDataStore`, `DeckDao`, `ProgressDao`, `DeckDetailViewModel`, `AppUpdateManager.kt`, `VocabRepository.kt`, `DecksViewModel.kt`, `QuizViewModel`, `SettingsViewModel.kt`, `FlashcardViewModel`, `StatsViewModel.kt`, `PracticeViewModel.kt`, `StreakCalculator`, `SozLabDatabase`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
+- **Why does `VocabRepository` connect `VocabRepository` to `WordEntity`, `DictionaryViewModel.kt`, `FsrsScheduler`, `WordDao`, `PreferencesDataStore`, `DeckDao`, `ProgressDao`, `DecksViewModel.kt`, `AppUpdateManager.kt`, `VocabRepository.kt`, `QuizViewModel`, `SettingsViewModel.kt`, `StatsViewModel.kt`, `PracticeViewModel.kt`, `StreakCalculator`, `DictionaryUiState`?**
+  _High betweenness centrality (0.110) - this node is a cross-community bridge._
 - **What connects `A1`, `A2`, `B1` to the rest of the system?**
   _66 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `DictionaryViewModel.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.08817204301075268 - nodes in this community are weakly interconnected._
-- **Why does `CefrLevel` connect `CefrLevel` to `DictionaryViewModel.kt`, `BackupRepository.kt`, `SettingsScreen.kt`, `PreferencesDataStore`, `toDomain`, `DictionaryScreen.kt`, `AppUpdateManager.kt`, `VocabRepository.kt`, `DecksScreen.kt`, `DecksViewModel.kt`, `SettingsViewModel.kt`, `QuizScreens.kt`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
+  _Cohesion score 0.12631578947368421 - nodes in this community are weakly interconnected._
+- **Why does `CefrLevel` connect `CefrLevel` to `WordEntity`, `DictionaryViewModel.kt`, `BackupRepository.kt`, `SrsState`, `SettingsScreen.kt`, `QuizGeneratorTest.kt`, `DictionaryScreen.kt`, `AppUpdateManager.kt`, `VocabRepository.kt`, `DecksViewModel.kt`, `DecksScreen.kt`, `SettingsViewModel.kt`, `QuizScreens.kt`, `PreferencesDataStore.kt`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Should `SettingsScreen.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.10574712643678161 - nodes in this community are weakly interconnected._
-- **Why does `AppLanguage` connect `DecksViewModel.kt` to `DictionaryViewModel.kt`, `BackupRepository.kt`, `SettingsScreen.kt`, `StudyReminderWorker.kt`, `toUiStrings`, `PreferencesDataStore`, `CefrLevel`, `AppUpdateManager.kt`, `MainActivity.kt`, `SettingsViewModel.kt`, `StatsViewModel.kt`, `PracticeViewModel.kt`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+  _Cohesion score 0.11724137931034483 - nodes in this community are weakly interconnected._
+- **Why does `AppLanguage` connect `AppLanguage` to `DictionaryViewModel.kt`, `BackupRepository.kt`, `SrsState`, `SettingsScreen.kt`, `StudyReminderWorker.kt`, `DecksViewModel.kt`, `AppUpdateManager.kt`, `MainActivity.kt`, `QuizViewModel`, `SettingsViewModel.kt`, `StatsViewModel.kt`, `PracticeViewModel.kt`, `PreferencesDataStore.kt`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Should `StudyReminderWorker.kt` be split into smaller, more focused modules?**
   _Cohesion score 0.08602150537634409 - nodes in this community are weakly interconnected._

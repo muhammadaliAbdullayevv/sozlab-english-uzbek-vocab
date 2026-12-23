@@ -93,10 +93,15 @@ fun StatsScreen(
 
         // 7-day XP Bar Chart
         item {
-            Card(
+            val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
+            uz.sozlab.vocab.core.ui.components.BentoBox(
+                modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                containerColor = MaterialTheme.colorScheme.surface,
+                borderColor = tokens.border,
+                lipColor = tokens.borderLip,
+                borderWidth = 1.5.dp,
+                lipHeight = 3.dp
             ) {
                 Column(
                     modifier = Modifier
@@ -162,10 +167,15 @@ fun StatsScreen(
 
         // CEFR Mastery Breakdown
         item {
-            Card(
+            val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
+            uz.sozlab.vocab.core.ui.components.BentoBox(
+                modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                containerColor = MaterialTheme.colorScheme.surface,
+                borderColor = tokens.border,
+                lipColor = tokens.borderLip,
+                borderWidth = 1.5.dp,
+                lipHeight = 3.dp
             ) {
                 Column(
                     modifier = Modifier
@@ -219,11 +229,15 @@ private fun StatHighlightCard(
     showFire: Boolean,
     modifier: Modifier = Modifier
 ) {
-    Card(
+    val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
+    uz.sozlab.vocab.core.ui.components.BentoBox(
         modifier = modifier,
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+        containerColor = MaterialTheme.colorScheme.surface,
+        borderColor = tokens.border,
+        lipColor = tokens.borderLip,
+        borderWidth = 1.5.dp,
+        lipHeight = 3.dp
     ) {
         Column(
             modifier = Modifier.padding(16.dp),

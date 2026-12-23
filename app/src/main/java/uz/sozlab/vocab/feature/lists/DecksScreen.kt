@@ -218,13 +218,16 @@ private fun DeckCard(
     onClick: () -> Unit,
     onDelete: (() -> Unit)? = null
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
+    val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
+    uz.sozlab.vocab.core.ui.components.BentoBox(
+        modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+        containerColor = MaterialTheme.colorScheme.surface,
+        borderColor = tokens.border,
+        lipColor = tokens.borderLip,
+        borderWidth = 1.5.dp,
+        lipHeight = 3.dp,
+        onClick = onClick
     ) {
         Column(
             modifier = Modifier.padding(16.dp),

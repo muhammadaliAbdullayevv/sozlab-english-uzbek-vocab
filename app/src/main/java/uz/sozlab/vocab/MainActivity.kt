@@ -244,75 +244,71 @@ private fun SozLabRoot(
             dest.hasRoute<SozLabRoute.Progress>()
     } ?: false
 
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val activeTabColor = if (isDark) uz.sozlab.vocab.core.ui.theme.DarkGoldAccent else MaterialTheme.colorScheme.primary
+    val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
+    val activeTabColor = MaterialTheme.colorScheme.primary
 
     Scaffold(
         bottomBar = {
             if (showBottomBar) {
                 Surface(
-                    shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                    shadowElevation = 6.dp,
+                    color = tokens.navBg,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .navigationBarsPadding()
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
-                            .height(58.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        tabs.forEach { tab ->
-                            val selected = when (tab.route) {
-                                SozLabRoute.Home -> currentDestination?.hasRoute<SozLabRoute.Home>() == true
-                                SozLabRoute.Practice -> currentDestination?.hasRoute<SozLabRoute.Practice>() == true
-                                SozLabRoute.Decks -> currentDestination?.hasRoute<SozLabRoute.Decks>() == true
-                                SozLabRoute.Progress -> currentDestination?.hasRoute<SozLabRoute.Progress>() == true
-                                else -> false
-                            }
-                            Column(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .clickable {
-                                        navController.navigate(tab.route) {
-                                            popUpTo(navController.graph.findStartDestination().id) {
-                                                saveState = true
-                                            }
-                                            launchSingleTop = true
-                                            restoreState = true
-                                        }
-                                    }
-                                    .padding(top = 6.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Icon(
-                                    imageVector = tab.icon,
-                                    contentDescription = tab.label,
-                                    tint = if (selected) activeTabColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(23.dp)
-                                )
-                                Spacer(Modifier.height(3.dp))
-                                Text(
-                                    text = tab.label,
-                                    fontSize = 12.sp,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (selected) activeTabColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Box(
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        androidx.compose.material3.HorizontalDivider(
+                            thickness = 2.dp,
+                            color = tokens.border
+                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .navigationBarsPadding()
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                                .height(54.dp),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            tabs.forEach { tab ->
+                                val selected = when (tab.route) {
+                                    SozLabRoute.Home -> currentDestination?.hasRoute<SozLabRoute.Home>() == true
+                                    SozLabRoute.Practice -> currentDestination?.hasRoute<SozLabRoute.Practice>() == true
+                                    SozLabRoute.Decks -> currentDestination?.hasRoute<SozLabRoute.Decks>() == true
+                                    SozLabRoute.Progress -> currentDestination?.hasRoute<SozLabRoute.Progress>() == true
+                                    else -> false
+                                }
+                                Column(
                                     modifier = Modifier
-                                        .width(if (selected) 48.dp else 0.dp)
-                                        .height(3.5.dp)
-                                        .clip(RoundedCornerShape(50))
-                                        .background(if (selected) activeTabColor else androidx.compose.ui.graphics.Color.Transparent)
-                                )
+                                        .weight(1f)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(if (selected) tokens.surfaceAlt else androidx.compose.ui.graphics.Color.Transparent)
+                                        .clickable {
+                                            navController.navigate(tab.route) {
+                                                popUpTo(navController.graph.findStartDestination().id) {
+                                                    saveState = true
+                                                }
+                                                launchSingleTop = true
+                                                restoreState = true
+                                            }
+                                        }
+                                        .padding(vertical = 6.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    Icon(
+                                        imageVector = tab.icon,
+                                        contentDescription = tab.label,
+                                        tint = if (selected) activeTabColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(21.dp)
+                                    )
+                                    Spacer(Modifier.height(2.dp))
+                                    Text(
+                                        text = tab.label,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = if (selected) activeTabColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1
+                                    )
+                                }
                             }
                         }
                     }

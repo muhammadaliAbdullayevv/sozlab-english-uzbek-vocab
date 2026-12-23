@@ -8,21 +8,23 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 
 private val LightColorScheme = lightColorScheme(
-    primary = TealPrimary,
-    onPrimary = TealOnPrimary,
-    primaryContainer = TealPrimaryContainer,
-    onPrimaryContainer = TealOnPrimaryContainer,
-    secondary = GoldAccent,
-    onSecondary = GoldOnAccent,
-    secondaryContainer = GoldSoftContainer,
-    onSecondaryContainer = GoldOnSoftContainer,
-    tertiary = GoldAccent,
-    onTertiary = GoldOnAccent,
-    tertiaryContainer = GoldSoftContainer,
-    onTertiaryContainer = GoldOnSoftContainer,
+    primary = BentoBluePrimary,
+    onPrimary = BentoOnPrimary,
+    primaryContainer = BentoBlueContainer,
+    onPrimaryContainer = BentoOnBlueContainer,
+    secondary = BentoGoldAccent,
+    onSecondary = BentoOnAccent,
+    secondaryContainer = BentoGoldContainer,
+    onSecondaryContainer = BentoOnGoldContainer,
+    tertiary = BentoEmerald,
+    onTertiary = BentoOnAccent,
+    tertiaryContainer = BentoEmeraldContainer,
+    onTertiaryContainer = BentoOnEmeraldContainer,
     error = ErrorRed,
     errorContainer = ErrorContainer,
     onErrorContainer = OnErrorContainer,
@@ -32,30 +34,74 @@ private val LightColorScheme = lightColorScheme(
     onSurface = LightOnSurface,
     surfaceVariant = LightSurfaceVariant,
     onSurfaceVariant = LightOnSurfaceVariant,
-    outline = LightOutline
+    outline = LightOutline,
+    outlineVariant = LightOutlineStrong
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = DarkPrimary,
+    primary = DarkBluePrimary,
     onPrimary = DarkOnPrimary,
-    primaryContainer = DarkPrimaryContainer,
-    onPrimaryContainer = DarkOnPrimaryContainer,
+    primaryContainer = DarkBlueContainer,
+    onPrimaryContainer = DarkOnBlueContainer,
     secondary = DarkGoldAccent,
-    onSecondary = DarkGoldOnAccent,
-    secondaryContainer = DarkGoldSoftContainer,
-    onSecondaryContainer = DarkGoldOnSoftContainer,
-    tertiary = DarkGoldAccent,
-    onTertiary = DarkGoldOnAccent,
-    tertiaryContainer = DarkGoldSoftContainer,
-    onTertiaryContainer = DarkGoldOnSoftContainer,
+    onSecondary = DarkOnAccent,
+    secondaryContainer = DarkGoldContainer,
+    onSecondaryContainer = DarkOnGoldContainer,
+    tertiary = DarkEmerald,
+    onTertiary = DarkOnAccent,
+    tertiaryContainer = DarkEmeraldContainer,
+    onTertiaryContainer = DarkOnEmeraldContainer,
     background = DarkBackground,
     onBackground = DarkOnSurface,
     surface = DarkSurface,
     onSurface = DarkOnSurface,
     surfaceVariant = DarkSurfaceVariant,
     onSurfaceVariant = DarkOnSurfaceVariant,
-    outline = DarkOutline
+    outline = DarkOutline,
+    outlineVariant = DarkOutlineStrong
 )
+
+data class BentoTokens(
+    val isDark: Boolean,
+    val surfaceAlt: Color,
+    val border: Color,
+    val borderLip: Color,
+    val primaryDark: Color,
+    val accentDark: Color,
+    val emerald: Color,
+    val emeraldDark: Color,
+    val navBg: Color
+)
+
+@Composable
+fun bentoTokens(): BentoTokens {
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    return if (isDark) {
+        BentoTokens(
+            isDark = true,
+            surfaceAlt = DarkSurfaceSubtle,
+            border = DarkOutline,
+            borderLip = DarkOutlineStrong,
+            primaryDark = DarkBluePrimaryDark,
+            accentDark = DarkGoldAccentDark,
+            emerald = DarkEmerald,
+            emeraldDark = BentoEmeraldDark,
+            navBg = Color(0xFF0E192E)
+        )
+    } else {
+        BentoTokens(
+            isDark = false,
+            surfaceAlt = LightSurfaceSubtle,
+            border = LightOutline,
+            borderLip = LightOutlineStrong,
+            primaryDark = BentoBluePrimaryDark,
+            accentDark = BentoGoldAccentDark,
+            emerald = BentoEmerald,
+            emeraldDark = BentoEmeraldDark,
+            navBg = Color(0xFFFFFFFF)
+        )
+    }
+}
 
 @Composable
 fun SozLabTheme(
