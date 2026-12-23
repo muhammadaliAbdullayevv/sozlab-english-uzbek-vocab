@@ -27,8 +27,7 @@ import uz.sozlab.vocab.core.domain.model.PartOfSpeech
 import uz.sozlab.vocab.core.domain.model.TtsAccent
 import uz.sozlab.vocab.core.domain.model.UserPreferences
 import uz.sozlab.vocab.core.domain.model.Word
-import uz.sozlab.vocab.core.domain.usecase.StreakSummary
-import java.time.LocalDate
+import uz.sozlab.vocab.core.domain.model.WordListEntry
 import javax.inject.Inject
 
 @Immutable
@@ -37,17 +36,20 @@ data class DictionaryUiState(
     val selectedCefr: CefrLevel? = null,
     val selectedPos: PartOfSpeech? = null,
     val bookmarkedOnly: Boolean = false,
-    val words: List<Word> = emptyList(),
+    val words: List<WordListEntry> = emptyList(),
+    val currentLimit: Int = INITIAL_PAGE_LIMIT,
     val totalWordCount: Int = 0,
     val syncStatus: SyncStatus = SyncStatus(),
-    val wordOfTheDay: Word? = null,
     val selectedWord: Word? = null,
     val customDecks: List<Deck> = emptyList(),
     val selectedWordDeckIds: Set<Long> = emptySet(),
-    val currentStreakDays: Int = 0,
     val uiLanguage: AppLanguage = AppLanguage.ENGLISH,
     val ttsAccent: TtsAccent = TtsAccent.US
-)
+) {
+    companion object {
+        const val INITIAL_PAGE_LIMIT = 400
+    }
+}
 
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 @HiltViewModel
@@ -61,26 +63,27 @@ class DictionaryViewModel @Inject constructor(
     private val cefrFlow = MutableStateFlow<CefrLevel?>(null)
     private val posFlow = MutableStateFlow<PartOfSpeech?>(null)
     private val bookmarkedFlow = MutableStateFlow(false)
+    private val limitFlow = MutableStateFlow(DictionaryUiState.INITIAL_PAGE_LIMIT)
     private val selectedWordIdFlow = MutableStateFlow<Long?>(null)
 
     private val wordsFlow = combine(
         queryFlow.debounce { if (it.isBlank()) 0L else 120L },
         cefrFlow,
         posFlow,
-        bookmarkedFlow
-    ) { q, c, p, b ->
-        FilterParams(q, c, p, b)
+        bookmarkedFlow,
+        limitFlow
+    ) { q, c, p, b, limit ->
+        QueryWithLimit(q, c, p, b, limit)
     }.distinctUntilChanged()
         .flatMapLatest { params ->
-            vocabRepository.observeDictionary(
+            vocabRepository.observeDictionarySummaries(
                 query = params.query,
                 cefrLevel = params.cefr,
                 partOfSpeech = params.pos,
-                bookmarkedOnly = params.bookmarkedOnly
+                bookmarkedOnly = params.bookmarkedOnly,
+                limit = params.limit
             )
         }.distinctUntilChanged()
-
-    private val allWordsForWotdFlow = vocabRepository.observeDictionary("", null, null, false)
 
     private val selectedWordFlow = selectedWordIdFlow.flatMapLatest { id ->
         if (id == null) flowOf(null) else vocabRepository.observeWord(id)
@@ -90,41 +93,31 @@ class DictionaryViewModel @Inject constructor(
         if (id == null) flowOf(emptyList()) else vocabRepository.observeDeckIdsForWord(id)
     }
 
-    private val filterStateFlow = combine(queryFlow, cefrFlow, posFlow, bookmarkedFlow) { q, c, p, b ->
-        FilterParams(q, c, p, b)
+    private val filterStateFlow = combine(queryFlow, cefrFlow, posFlow, bookmarkedFlow, limitFlow) { q, c, p, b, l ->
+        QueryWithLimit(q, c, p, b, l)
     }
 
     val uiState: StateFlow<DictionaryUiState> = combine(
         filterStateFlow,
         wordsFlow,
-        allWordsForWotdFlow,
         selectedWordFlow,
         vocabRepository.observeDecks(),
         selectedWordDeckIdsFlow,
-        vocabRepository.observeStreakSummary(),
         preferencesDataStore.preferences,
         vocabRepository.observeTotalWordCount(),
         vocabRepository.syncStatus
     ) { values ->
-        val filters = values[0] as FilterParams
+        val filters = values[0] as QueryWithLimit
         @Suppress("UNCHECKED_CAST")
-        val words = values[1] as List<Word>
+        val words = values[1] as List<WordListEntry>
+        val selectedWord = values[2] as Word?
         @Suppress("UNCHECKED_CAST")
-        val allWords = values[2] as List<Word>
-        val selectedWord = values[3] as Word?
+        val decks = values[3] as List<Deck>
         @Suppress("UNCHECKED_CAST")
-        val decks = values[4] as List<Deck>
-        @Suppress("UNCHECKED_CAST")
-        val wordDeckIds = values[5] as List<Long>
-        val streak = values[6] as StreakSummary
-        val prefs = values[7] as UserPreferences
-        val totalWordCount = values[8] as Int
-        val syncStatus = values[9] as SyncStatus
-
-        val wotd = if (allWords.isNotEmpty()) {
-            val idx = ((LocalDate.now().toEpochDay() % allWords.size) + allWords.size) % allWords.size
-            allWords[idx.toInt()]
-        } else null
+        val wordDeckIds = values[4] as List<Long>
+        val prefs = values[5] as UserPreferences
+        val totalWordCount = values[6] as Int
+        val syncStatus = values[7] as SyncStatus
 
         DictionaryUiState(
             query = filters.query,
@@ -132,17 +125,24 @@ class DictionaryViewModel @Inject constructor(
             selectedPos = filters.pos,
             bookmarkedOnly = filters.bookmarkedOnly,
             words = words,
+            currentLimit = filters.limit,
             totalWordCount = totalWordCount,
             syncStatus = syncStatus,
-            wordOfTheDay = wotd,
             selectedWord = selectedWord,
             customDecks = decks.filter { it.isCustom },
             selectedWordDeckIds = wordDeckIds.toSet(),
-            currentStreakDays = streak.currentStreakDays,
             uiLanguage = prefs.uiLanguage,
             ttsAccent = prefs.ttsAccent
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DictionaryUiState())
+
+    fun loadMoreIfNeeded() {
+        val currentWordsCount = uiState.value.words.size
+        val limit = limitFlow.value
+        if (currentWordsCount >= limit && limit < 20_000) {
+            limitFlow.value = (limit + 800).coerceAtMost(20_000)
+        }
+    }
 
     fun retrySync() {
         viewModelScope.launch {
@@ -151,23 +151,38 @@ class DictionaryViewModel @Inject constructor(
     }
 
     fun onQueryChange(newQuery: String) {
-        queryFlow.value = newQuery
+        if (queryFlow.value != newQuery) {
+            limitFlow.value = DictionaryUiState.INITIAL_PAGE_LIMIT
+            queryFlow.value = newQuery
+        }
     }
 
     fun toggleCefrFilter(level: CefrLevel?) {
+        limitFlow.value = DictionaryUiState.INITIAL_PAGE_LIMIT
         cefrFlow.value = if (cefrFlow.value == level) null else level
     }
 
     fun togglePosFilter(pos: PartOfSpeech?) {
+        limitFlow.value = DictionaryUiState.INITIAL_PAGE_LIMIT
         posFlow.value = if (posFlow.value == pos) null else pos
     }
 
     fun toggleBookmarkedOnly() {
+        limitFlow.value = DictionaryUiState.INITIAL_PAGE_LIMIT
         bookmarkedFlow.value = !bookmarkedFlow.value
     }
 
     fun setBookmarkedOnly(enabled: Boolean) {
+        limitFlow.value = DictionaryUiState.INITIAL_PAGE_LIMIT
         bookmarkedFlow.value = enabled
+    }
+
+    fun clearAllFilters() {
+        limitFlow.value = DictionaryUiState.INITIAL_PAGE_LIMIT
+        queryFlow.value = ""
+        cefrFlow.value = null
+        posFlow.value = null
+        bookmarkedFlow.value = false
     }
 
     fun selectWord(wordId: Long?) {
@@ -194,10 +209,11 @@ class DictionaryViewModel @Inject constructor(
         )
     }
 
-    private data class FilterParams(
+    private data class QueryWithLimit(
         val query: String,
         val cefr: CefrLevel?,
         val pos: PartOfSpeech?,
-        val bookmarkedOnly: Boolean
+        val bookmarkedOnly: Boolean,
+        val limit: Int
     )
 }

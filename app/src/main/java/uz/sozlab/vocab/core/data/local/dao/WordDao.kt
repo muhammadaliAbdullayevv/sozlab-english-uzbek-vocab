@@ -9,8 +9,48 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 import uz.sozlab.vocab.core.data.local.entity.WordEntity
 
+data class WordSummaryRow(
+    val id: Long,
+    val english: String,
+    val uzbekLatin: String,
+    val isBookmarked: Boolean
+)
+
 @Dao
 interface WordDao {
+
+    @Query(
+        """
+        SELECT w.id, w.english, w.uzbekLatin, COALESCE(p.isBookmarked, 0) AS isBookmarked
+        FROM words w
+        LEFT JOIN user_word_progress p ON w.id = p.wordId
+        WHERE (:cefrLevel IS NULL OR w.cefrLevel = :cefrLevel)
+          AND (:partOfSpeech IS NULL OR w.partOfSpeech = :partOfSpeech)
+          AND (:bookmarkedOnly = 0 OR p.isBookmarked = 1)
+          AND (
+            :query = '' OR
+            w.english LIKE '%' || :query || '%' OR
+            w.uzbekLatin LIKE '%' || :query || '%'
+          )
+        ORDER BY
+          CASE WHEN :query != '' AND LOWER(w.english) = LOWER(:query) THEN 0
+               WHEN :query != '' AND LOWER(w.uzbekLatin) = LOWER(:query) THEN 1
+               WHEN :query != '' AND LOWER(w.english) LIKE LOWER(:query) || '%' THEN 2
+               WHEN :query != '' AND LOWER(w.uzbekLatin) LIKE LOWER(:query) || '%' THEN 3
+               ELSE 4 END,
+          CASE WHEN :query = '' AND w.frequencyRank <= 3000 THEN 0 ELSE 1 END,
+          LOWER(w.english) ASC,
+          w.id ASC
+        LIMIT :limit
+        """
+    )
+    fun observeDictionarySummaries(
+        query: String,
+        cefrLevel: String?,
+        partOfSpeech: String?,
+        bookmarkedOnly: Boolean,
+        limit: Int
+    ): Flow<List<WordSummaryRow>>
 
     @Transaction
     @Query(

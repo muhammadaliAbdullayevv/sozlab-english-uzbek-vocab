@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import uz.sozlab.vocab.core.domain.model.CefrLevel
 import uz.sozlab.vocab.core.domain.model.Deck
 import uz.sozlab.vocab.core.domain.model.Word
+import uz.sozlab.vocab.core.domain.model.WordListEntry
 import uz.sozlab.vocab.core.ui.theme.bentoTokens
 
 /**
@@ -141,17 +142,40 @@ fun WordListItem(
     onBookmarkClick: (Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isBookmarked = word.progress?.isBookmarked == true
+    WordListItem(
+        word = WordListEntry(
+            id = word.id,
+            english = word.english,
+            uzbekLatin = word.uzbekLatin,
+            isBookmarked = word.progress?.isBookmarked == true
+        ),
+        isUzbekUi = isUzbekUi,
+        onWordClick = onWordClick,
+        onSpeakText = onSpeakText,
+        onBookmarkClick = onBookmarkClick,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun WordListItem(
+    word: WordListEntry,
+    isUzbekUi: Boolean,
+    onWordClick: (Long) -> Unit,
+    onSpeakText: (String) -> Unit,
+    onBookmarkClick: (Long) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val tokens = bentoTokens()
 
-    BentoBox(
-        modifier = modifier.fillMaxWidth(),
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable { onWordClick(word.id) },
         shape = RoundedCornerShape(14.dp),
-        containerColor = MaterialTheme.colorScheme.surface,
-        borderColor = tokens.border,
-        borderWidth = 1.5.dp,
-        lipHeight = 0.dp,
-        onClick = { onWordClick(word.id) }
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, tokens.border)
     ) {
         Row(
             modifier = Modifier
@@ -159,7 +183,6 @@ fun WordListItem(
                 .padding(horizontal = 12.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Compact 2-line layout: English word + Uzbek translation only
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(1.dp)
@@ -186,21 +209,17 @@ fun WordListItem(
 
             Spacer(modifier = Modifier.width(8.dp))
 
-            // Listen pronunciation mini button
-            BentoBox(
-                modifier = Modifier.size(34.dp),
+            // Lightweight rounded Listen button
+            Surface(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .clickable { onSpeakText(word.english) },
                 shape = RoundedCornerShape(10.dp),
-                containerColor = tokens.surfaceAlt,
-                borderColor = tokens.border,
-                borderWidth = 1.dp,
-                lipHeight = 0.dp,
-                fillHeight = true,
-                onClick = { onSpeakText(word.english) }
+                color = tokens.surfaceAlt,
+                border = BorderStroke(1.dp, tokens.border)
             ) {
-                Box(
-                    modifier = Modifier.fillMaxHeight().fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                ) {
+                Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
                         contentDescription = "Pronounce ${word.english}",
@@ -212,25 +231,24 @@ fun WordListItem(
 
             Spacer(modifier = Modifier.width(6.dp))
 
-            // Save bookmark mini button
-            BentoBox(
-                modifier = Modifier.size(34.dp),
+            // Lightweight rounded Bookmark button
+            Surface(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .clickable { onBookmarkClick(word.id) },
                 shape = RoundedCornerShape(10.dp),
-                containerColor = if (isBookmarked) MaterialTheme.colorScheme.secondaryContainer else tokens.surfaceAlt,
-                borderColor = if (isBookmarked) MaterialTheme.colorScheme.secondary else tokens.border,
-                borderWidth = 1.dp,
-                lipHeight = 0.dp,
-                fillHeight = true,
-                onClick = { onBookmarkClick(word.id) }
+                color = if (word.isBookmarked) MaterialTheme.colorScheme.secondaryContainer else tokens.surfaceAlt,
+                border = BorderStroke(
+                    1.dp,
+                    if (word.isBookmarked) MaterialTheme.colorScheme.secondary else tokens.border
+                )
             ) {
-                Box(
-                    modifier = Modifier.fillMaxHeight().fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                ) {
+                Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                        imageVector = if (word.isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
                         contentDescription = "Bookmark ${word.english}",
-                        tint = if (isBookmarked) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = if (word.isBookmarked) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(17.dp)
                     )
                 }
@@ -259,318 +277,282 @@ fun WordDetailBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = MaterialTheme.colorScheme.surface
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 28.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(bottom = 28.dp)
         ) {
-            // Card 1: Word Headword, Level, Part of Speech, IPA & Audio Controls
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, tokens.border),
-                modifier = Modifier.fillMaxWidth()
+            // 1. Clean Hero Typography Zone (no surrounding card box)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 18.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            CefrBadge(word.cefrLevel)
-                            Surface(
-                                color = tokens.surfaceAlt,
-                                shape = RoundedCornerShape(8.dp),
-                                border = BorderStroke(1.dp, tokens.border)
-                            ) {
-                                Text(
-                                    text = (if (strings.isUzbek) word.partOfSpeech.labelUz else word.partOfSpeech.labelEn).uppercase(),
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                )
-                            }
-                        }
-
-                        Surface(
-                            shape = RoundedCornerShape(11.dp),
-                            color = if (isBookmarked) MaterialTheme.colorScheme.secondaryContainer else tokens.surfaceAlt,
-                            border = BorderStroke(
-                                1.dp,
-                                if (isBookmarked) MaterialTheme.colorScheme.secondary else tokens.border
-                            ),
-                            modifier = Modifier
-                                .size(38.dp)
-                                .clip(RoundedCornerShape(11.dp))
-                                .clickable(onClick = onToggleBookmark)
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                                    contentDescription = "Bookmark",
-                                    tint = if (isBookmarked) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        }
-                    }
-
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        CefrBadge(word.cefrLevel)
                         Text(
-                            text = word.english,
-                            fontSize = 26.sp,
-                            lineHeight = 30.sp,
+                            text = (if (strings.isUzbek) word.partOfSpeech.labelUz else word.partOfSpeech.labelEn).uppercase(),
+                            fontSize = 11.sp,
+                            letterSpacing = 0.8.sp,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = word.uzbekLatin,
-                            fontSize = 18.sp,
-                            lineHeight = 24.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
+                    Surface(
+                        shape = RoundedCornerShape(11.dp),
+                        color = if (isBookmarked) MaterialTheme.colorScheme.secondaryContainer else tokens.surfaceAlt,
+                        border = BorderStroke(
+                            1.dp,
+                            if (isBookmarked) MaterialTheme.colorScheme.secondary else tokens.border
+                        ),
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(RoundedCornerShape(11.dp))
+                            .clickable(onClick = onToggleBookmark)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                                contentDescription = "Bookmark",
+                                tint = if (isBookmarked) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                        text = word.english,
+                        fontSize = 30.sp,
+                        lineHeight = 34.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = word.uzbekLatin,
+                        fontSize = 20.sp,
+                        lineHeight = 25.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
                     val ipaText = buildList {
                         if (word.ipaUs.isNotBlank()) add("US ${word.ipaUs}")
                         if (word.ipaUk.isNotBlank()) add("UK ${word.ipaUk}")
-                    }.joinToString("  ·  ")
-
+                    }.joinToString("   ·   ")
                     if (ipaText.isNotBlank()) {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = tokens.surfaceAlt.copy(alpha = 0.65f),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = ipaText,
-                                fontSize = 13.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
-                            )
-                        }
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = ipaText,
+                            fontSize = 13.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Button(
+                        onClick = onSpeakNormal,
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(vertical = 10.dp, horizontal = 14.dp),
+                        modifier = Modifier
+                            .weight(1.25f)
+                            .height(42.dp)
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(strings.listenNormal, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                    Button(
+                        onClick = onSpeakSlow,
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = tokens.surfaceAlt,
+                            contentColor = MaterialTheme.colorScheme.primary
+                        ),
+                        contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(42.dp)
+                    ) {
+                        Icon(Icons.Rounded.SlowMotionVideo, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(strings.slowAudio, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+
+            // 2. Soft Tonal Definition Band (subtle full-width background color, no card border)
+            if (word.definitionEn.isNotBlank() || word.definitionUz.isNotBlank()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(tokens.surfaceAlt.copy(alpha = if (tokens.isDark) 0.55f else 0.45f))
+                        .padding(horizontal = 20.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(15.dp)
+                        )
+                        Text(
+                            text = strings.definitionLabel.uppercase(),
+                            fontSize = 11.sp,
+                            letterSpacing = 1.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    if (word.definitionEn.isNotBlank()) {
+                        Text(
+                            text = word.definitionEn,
+                            fontSize = 16.sp,
+                            lineHeight = 22.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    if (word.definitionUz.isNotBlank() && word.definitionUz != word.uzbekLatin) {
+                        Text(
+                            text = word.definitionUz,
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
+                            fontWeight = FontWeight.Normal,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
+            // 3. Editorial Example Section (clean surface + left accent line, no enclosing box)
+            if (word.exampleEn.isNotBlank() || word.exampleUz.isNotBlank()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.FormatQuote,
+                            contentDescription = null,
+                            tint = tokens.emerald,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = strings.exampleLabel.uppercase(),
+                            fontSize = 11.sp,
+                            letterSpacing = 1.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = tokens.emerald
+                        )
                     }
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalAlignment = Alignment.Top
                     ) {
-                        Button(
-                            onClick = onSpeakNormal,
-                            shape = RoundedCornerShape(12.dp),
-                            contentPadding = PaddingValues(vertical = 10.dp, horizontal = 14.dp),
+                        Box(
                             modifier = Modifier
-                                .weight(1.25f)
-                                .height(42.dp)
-                        ) {
-                            Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text(strings.listenNormal, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                        }
-                        Button(
-                            onClick = onSpeakSlow,
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = tokens.surfaceAlt,
-                                contentColor = MaterialTheme.colorScheme.primary
-                            ),
-                            border = BorderStroke(1.dp, tokens.border),
-                            contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(42.dp)
-                        ) {
-                            Icon(Icons.Rounded.SlowMotionVideo, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text(strings.slowAudio, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                        }
-                    }
-                }
-            }
-
-            // Card 2: Definition Section
-            if (word.definitionEn.isNotBlank() || word.definitionUz.isNotBlank()) {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, tokens.border),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.MenuBook,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Text(
-                                text = strings.definitionLabel.uppercase(),
-                                fontSize = 11.sp,
-                                letterSpacing = 0.8.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                        if (word.definitionEn.isNotBlank()) {
-                            Text(
-                                text = word.definitionEn,
-                                fontSize = 15.sp,
-                                lineHeight = 21.sp,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
-                        if (word.definitionUz.isNotBlank() && word.definitionUz != word.uzbekLatin) {
-                            HorizontalDivider(color = tokens.border.copy(alpha = 0.6f))
-                            Text(
-                                text = word.definitionUz,
-                                fontSize = 14.sp,
-                                lineHeight = 19.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Card 3: Example in Context
-            if (word.exampleEn.isNotBlank() || word.exampleUz.isNotBlank()) {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, tokens.border),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.FormatQuote,
-                                contentDescription = null,
-                                tint = tokens.emerald,
-                                modifier = Modifier.size(17.dp)
-                            )
-                            Text(
-                                text = strings.exampleLabel.uppercase(),
-                                fontSize = 11.sp,
-                                letterSpacing = 0.8.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = tokens.emerald
-                            )
-                        }
-
-                        Surface(
-                            color = tokens.surfaceAlt.copy(alpha = 0.55f),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Row(modifier = Modifier.fillMaxWidth()) {
-                                Box(
-                                    modifier = Modifier
-                                        .width(4.dp)
-                                        .height(if (word.exampleUz.isNotBlank()) 64.dp else 40.dp)
-                                        .background(MaterialTheme.colorScheme.primary)
+                                .padding(top = 3.dp)
+                                .width(3.dp)
+                                .height(if (word.exampleUz.isNotBlank()) 44.dp else 22.dp)
+                                .background(tokens.emerald, RoundedCornerShape(2.dp))
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            if (word.exampleEn.isNotBlank()) {
+                                Text(
+                                    text = word.exampleEn,
+                                    fontSize = 16.sp,
+                                    lineHeight = 22.sp,
+                                    fontWeight = FontWeight.Normal,
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
-                                Column(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    if (word.exampleEn.isNotBlank()) {
-                                        Text(
-                                            text = word.exampleEn,
-                                            fontSize = 15.sp,
-                                            lineHeight = 20.sp,
-                                            fontWeight = FontWeight.Medium,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                    }
-                                    if (word.exampleUz.isNotBlank()) {
-                                        Text(
-                                            text = word.exampleUz,
-                                            fontSize = 13.5.sp,
-                                            lineHeight = 18.sp,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                }
+                            }
+                            if (word.exampleUz.isNotBlank()) {
+                                Text(
+                                    text = word.exampleUz,
+                                    fontSize = 14.sp,
+                                    lineHeight = 19.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
                         }
                     }
                 }
             }
 
-            // Card 4: Add to Custom Lists
+            // 4. Custom Lists Section
             if (customDecks.isNotEmpty()) {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, tokens.border),
-                    modifier = Modifier.fillMaxWidth()
+                HorizontalDivider(
+                    color = tokens.border.copy(alpha = 0.6f),
+                    modifier = Modifier.padding(horizontal = 20.dp)
+                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                Icons.AutoMirrored.Rounded.PlaylistAdd,
-                                contentDescription = null,
-                                modifier = Modifier.size(17.dp),
-                                tint = MaterialTheme.colorScheme.primary
+                        Icon(
+                            Icons.AutoMirrored.Rounded.PlaylistAdd,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = strings.addToList.uppercase(),
+                            fontSize = 11.sp,
+                            letterSpacing = 1.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        customDecks.forEach { deck ->
+                            val selected = wordDeckIds.contains(deck.id)
+                            FilterChip(
+                                selected = selected,
+                                onClick = { onToggleDeckMembership(deck.id, selected) },
+                                label = { Text(deck.titleEn) },
+                                leadingIcon = if (selected) {
+                                    { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                                } else null
                             )
-                            Text(
-                                text = strings.addToList.uppercase(),
-                                fontSize = 11.sp,
-                                letterSpacing = 0.8.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            customDecks.forEach { deck ->
-                                val selected = wordDeckIds.contains(deck.id)
-                                FilterChip(
-                                    selected = selected,
-                                    onClick = { onToggleDeckMembership(deck.id, selected) },
-                                    label = { Text(deck.titleEn) },
-                                    leadingIcon = if (selected) {
-                                        { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
-                                    } else null
-                                )
-                            }
                         }
                     }
                 }

@@ -3,6 +3,14 @@ package uz.sozlab.vocab.core.domain.model
 import androidx.compose.runtime.Immutable
 
 @Immutable
+data class WordListEntry(
+    val id: Long,
+    val english: String,
+    val uzbekLatin: String,
+    val isBookmarked: Boolean
+)
+
+@Immutable
 data class Word(
     val id: Long,
     val english: String,

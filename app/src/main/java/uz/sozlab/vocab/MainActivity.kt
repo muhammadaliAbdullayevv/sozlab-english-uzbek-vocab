@@ -3,6 +3,7 @@ package uz.sozlab.vocab
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
@@ -98,9 +99,9 @@ class MainActivity : ComponentActivity() {
                         SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
                     },
                     navigationBarStyle = if (darkTheme) {
-                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                        SystemBarStyle.dark(0xFF091121.toInt())
                     } else {
-                        SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                        SystemBarStyle.light(0xFFEAF1FF.toInt(), 0xFFEAF1FF.toInt())
                     }
                 )
             }
@@ -209,7 +210,8 @@ class MainActivity : ComponentActivity() {
 private data class TopLevelTab(
     val route: SozLabRoute,
     val label: String,
-    val icon: ImageVector
+    val icon: ImageVector,
+    val accentColor: androidx.compose.ui.graphics.Color
 )
 
 @Composable
@@ -231,10 +233,10 @@ private fun SozLabRoot(
     val currentDestination = navBackStackEntry?.destination
 
     val tabs = listOf(
-        TopLevelTab(SozLabRoute.Home, strings.navSearch, Icons.Rounded.Search),
-        TopLevelTab(SozLabRoute.Decks, strings.navDecks, Icons.Rounded.FolderCopy),
-        TopLevelTab(SozLabRoute.Practice, strings.navPractice, Icons.Rounded.School),
-        TopLevelTab(SozLabRoute.Progress, strings.navProgress, Icons.Rounded.BarChart)
+        TopLevelTab(SozLabRoute.Home, strings.navSearch, Icons.Rounded.Search, androidx.compose.ui.graphics.Color(0xFF2563EB)),
+        TopLevelTab(SozLabRoute.Decks, strings.navDecks, Icons.Rounded.FolderCopy, androidx.compose.ui.graphics.Color(0xFF059669)),
+        TopLevelTab(SozLabRoute.Practice, strings.navPractice, Icons.Rounded.School, androidx.compose.ui.graphics.Color(0xFFD97706)),
+        TopLevelTab(SozLabRoute.Progress, strings.navProgress, Icons.Rounded.BarChart, androidx.compose.ui.graphics.Color(0xFF7C3AED))
     )
 
     val showBottomBar = currentDestination?.let { dest ->
@@ -244,28 +246,42 @@ private fun SozLabRoot(
             dest.hasRoute<SozLabRoute.Progress>()
     } ?: false
 
+    val isOnHome = currentDestination?.hasRoute<SozLabRoute.Home>() == true
+    BackHandler(enabled = showBottomBar && !isOnHome) {
+        navController.navigate(SozLabRoute.Home) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
     val tokens = uz.sozlab.vocab.core.ui.theme.bentoTokens()
-    val activeTabColor = MaterialTheme.colorScheme.primary
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             if (showBottomBar) {
-                Surface(
-                    color = tokens.navBg,
-                    modifier = Modifier.fillMaxWidth()
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.background)
+                        .navigationBarsPadding()
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        androidx.compose.material3.HorizontalDivider(
-                            thickness = 2.dp,
-                            color = tokens.border
-                        )
+                    Surface(
+                        shape = RoundedCornerShape(22.dp),
+                        color = tokens.navBg,
+                        border = BorderStroke(1.dp, tokens.border),
+                        shadowElevation = 4.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .navigationBarsPadding()
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                                .height(54.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
+                                .padding(6.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             tabs.forEach { tab ->
@@ -276,11 +292,10 @@ private fun SozLabRoot(
                                     SozLabRoute.Progress -> currentDestination?.hasRoute<SozLabRoute.Progress>() == true
                                     else -> false
                                 }
-                                Column(
+                                Surface(
                                     modifier = Modifier
                                         .weight(1f)
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .background(if (selected) tokens.surfaceAlt else androidx.compose.ui.graphics.Color.Transparent)
+                                        .clip(RoundedCornerShape(16.dp))
                                         .clickable {
                                             navController.navigate(tab.route) {
                                                 popUpTo(navController.graph.findStartDestination().id) {
@@ -289,25 +304,42 @@ private fun SozLabRoot(
                                                 launchSingleTop = true
                                                 restoreState = true
                                             }
+                                        },
+                                    shape = RoundedCornerShape(16.dp),
+                                    color = if (selected) {
+                                        tab.accentColor
+                                    } else {
+                                        tab.accentColor.copy(alpha = if (tokens.isDark) 0.14f else 0.08f)
+                                    },
+                                    border = BorderStroke(
+                                        width = 1.dp,
+                                        color = if (selected) {
+                                            tab.accentColor
+                                        } else {
+                                            tab.accentColor.copy(alpha = if (tokens.isDark) 0.28f else 0.20f)
                                         }
-                                        .padding(vertical = 6.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.Center
+                                    )
                                 ) {
-                                    Icon(
-                                        imageVector = tab.icon,
-                                        contentDescription = tab.label,
-                                        tint = if (selected) activeTabColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(21.dp)
-                                    )
-                                    Spacer(Modifier.height(2.dp))
-                                    Text(
-                                        text = tab.label,
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (selected) activeTabColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 1
-                                    )
+                                    Column(
+                                        modifier = Modifier.padding(vertical = 7.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = tab.icon,
+                                            contentDescription = tab.label,
+                                            tint = if (selected) androidx.compose.ui.graphics.Color.White else tab.accentColor,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                        Spacer(Modifier.height(2.dp))
+                                        Text(
+                                            text = tab.label,
+                                            fontSize = 11.sp,
+                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                                            color = if (selected) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1
+                                        )
+                                    }
                                 }
                             }
                         }

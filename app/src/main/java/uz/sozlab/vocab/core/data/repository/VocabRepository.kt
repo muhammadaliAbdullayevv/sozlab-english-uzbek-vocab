@@ -175,6 +175,32 @@ class VocabRepository @Inject constructor(
         }
     }
 
+    fun observeDictionarySummaries(
+        query: String,
+        cefrLevel: CefrLevel?,
+        partOfSpeech: PartOfSpeech?,
+        bookmarkedOnly: Boolean,
+        limit: Int
+    ): Flow<List<uz.sozlab.vocab.core.domain.model.WordListEntry>> {
+        val trimmed = query.trim()
+        return wordDao.observeDictionarySummaries(
+            query = trimmed,
+            cefrLevel = cefrLevel?.name,
+            partOfSpeech = partOfSpeech?.name,
+            bookmarkedOnly = bookmarkedOnly,
+            limit = limit
+        ).map { rows ->
+            rows.map { row ->
+                uz.sozlab.vocab.core.domain.model.WordListEntry(
+                    id = row.id,
+                    english = row.english,
+                    uzbekLatin = row.uzbekLatin,
+                    isBookmarked = row.isBookmarked
+                )
+            }
+        }
+    }
+
     fun observeDictionary(
         query: String,
         cefrLevel: CefrLevel?,
