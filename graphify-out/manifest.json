@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "app/build.gradle.kts": {
-    "mtime": 1798054676.9948556,
-    "seen": 1798054873.0490692,
-    "ast_hash": "fb92accfbaa7d0c79ab244a6b8faa3d2",
+    "mtime": 1798055175.3622947,
+    "seen": 1798055302.2624228,
+    "ast_hash": "b05f5dcfabef6906790ad98b56d24eaa",
     "semantic_hash": ""
   },
   "app/schemas/uz.sozlab.vocab.core.data.local.SozLabDatabase/1.json": {
