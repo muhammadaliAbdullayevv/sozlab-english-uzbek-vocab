@@ -1,32 +1,25 @@
-# So'zLab — Modern English–Uzbek Vocabulary App
+# So'zLab — Modern English–Uzbek Vocabulary Web App
 
-Offline-first native Android vocabulary & dictionary app for **English ↔ Uzbek (Latin)** learners, backed by a **PostgreSQL + FastAPI** vocabulary server.
+Offline-first React + TypeScript + Vite vocabulary & dictionary web application for **English ↔ Uzbek (Latin)** learners, ported from the native Android So'zLab app.
 
 ## Features
 
-- **Search-First Dictionary**: Instant bilingual English/Uzbek search over `12,500+` synced words (or `156` bundled starter words offline) with CEFR (`A1`–`C1`), part-of-speech, and bookmark filters.
-- **Rich Word Details & Audio**: US/UK IPA phonetics, Android `TextToSpeech` (`1.0x` and `0.75x` slow speed), English & Uzbek definitions, and contextual example sentences.
-- **FSRS Spaced Repetition Flashcards**: Deterministic FSRS-inspired scheduler with `Again`, `Hard`, `Good`, `Easy` interval previews and 3D flip-card study sessions.
-- **4 Interactive Quiz Modes**: Multiple Choice (`EN ↔ UZ`), Typing (with Uzbek apostrophe normalization & typo tolerance), Matching Pairs, and Listening Quiz.
+- **Search-First Dictionary**: Instant bilingual English/Uzbek search over the bundled starter dictionary (`156` words) with CEFR (`A1`–`C1`), part-of-speech, and bookmark filters, plus Word of the Day.
+- **Rich Word Details & Audio**: US/UK IPA phonetics, Web Speech API pronunciation (`1.0x` and `0.72x` slow speed, US/UK accents), English & Uzbek definitions, and contextual example sentences.
+- **FSRS Spaced Repetition Flashcards**: Deterministic FSRS scheduler with `Again`, `Hard`, `Good`, `Easy` interval previews and 3D flip-card study sessions.
+- **4 Interactive Quiz Modes**: Multiple Choice (`EN ↔ UZ`), Typing (with Uzbek apostrophe normalization & typo tolerance + letter hints), Matching Pairs, and Listening Quiz.
 - **Curated Decks & Custom Lists**: CEFR & topic decks, bookmarks, custom word lists, and custom user words.
-- **Streaks, Analytics, Reminders & Backup**: Daily XP goals, 7-day activity chart, CEFR mastery breakdown, WorkManager study reminders, bilingual UI (`English` / `O'zbekcha`), Light/Dark themes, and local JSON export/import.
+- **Streaks, Analytics, Themes & Backup**: Daily XP goals, 7-day activity chart, CEFR mastery breakdown, bilingual UI (`English` / `O'zbekcha`), Light/Dark/System themes, and JSON backup export/restore persisted in `localStorage`.
 
-## Project Structure
-
-- `app/` — Native Android app (Kotlin, Jetpack Compose, Material 3, Hilt, Room + FTS4, DataStore, WorkManager)
-- `backend/` — FastAPI + PostgreSQL (`pg_trgm`) API server and bulk import scripts
-
-## Build & Run (Android)
+## Run Locally
 
 ```bash
-./gradlew testDebugUnitTest lintDebug assembleDebug
+npm install
+npm run dev
 ```
 
-## Run Backend Locally
+## Build
 
 ```bash
-cd backend
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --host 127.0.0.1 --port 8125
+npm run build
 ```
