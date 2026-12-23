@@ -1,0 +1,2951 @@
+{
+  "version": 1,
+  "decks": [
+    {
+      "id": 1,
+      "titleEn": "A1 Foundations",
+      "titleUz": "A1 Asosiy so'zlar",
+      "descriptionEn": "Essential everyday English words for beginners.",
+      "descriptionUz": "Boshlang'ich daraja uchun eng zarur kundalik so'zlar.",
+      "category": "CEFR",
+      "cefrLevel": "A1",
+      "iconKey": "foundation",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "titleEn": "A2 Elementary",
+      "titleUz": "A2 Boshlang'ich suhbat",
+      "descriptionEn": "Common verbs, adjectives, and nouns for daily situations.",
+      "descriptionUz": "Kundalik vaziyatlar uchun ko'p qo'llaniladigan so'zlar.",
+      "category": "CEFR",
+      "cefrLevel": "A2",
+      "iconKey": "chat",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "titleEn": "B1 Intermediate",
+      "titleUz": "B1 O'rta daraja",
+      "descriptionEn": "Express opinions, plans, and detailed stories naturally.",
+      "descriptionUz": "Fikr bildirish, reja tuzish va hikoya qilish uchun so'zlar.",
+      "category": "CEFR",
+      "cefrLevel": "B1",
+      "iconKey": "trending",
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "titleEn": "B2 Upper-Intermediate",
+      "titleUz": "B2 Yuqori o'rta daraja",
+      "descriptionEn": "Nuanced vocabulary for IELTS, debates, and fluent reading.",
+      "descriptionUz": "IELTS, bahslar va erkin mutolaa uchun boy lug'at.",
+      "category": "CEFR",
+      "cefrLevel": "B2",
+      "iconKey": "school",
+      "sortOrder": 4
+    },
+    {
+      "id": 5,
+      "titleEn": "C1 Academic & Advanced",
+      "titleUz": "C1 Akademik va ilg'or",
+      "descriptionEn": "High-level academic and formal vocabulary.",
+      "descriptionUz": "Akademik yozuv va rasmiy nutq uchun yuqori darajali so'zlar.",
+      "category": "CEFR",
+      "cefrLevel": "C1",
+      "iconKey": "workspace",
+      "sortOrder": 5
+    },
+    {
+      "id": 6,
+      "titleEn": "Travel & City",
+      "titleUz": "Sayohat va shahar",
+      "descriptionEn": "Airports, directions, hotels, and getting around.",
+      "descriptionUz": "Aeroport, yo'nalishlar, mehmonxona va transport so'zlari.",
+      "category": "TOPIC",
+      "cefrLevel": "A2",
+      "iconKey": "flight",
+      "sortOrder": 6
+    },
+    {
+      "id": 7,
+      "titleEn": "Work & Technology",
+      "titleUz": "Ish va texnologiya",
+      "descriptionEn": "Modern workplace, software, and career vocabulary.",
+      "descriptionUz": "Zamonaviy ish joyi, dasturlash va karyera lug'ati.",
+      "category": "TOPIC",
+      "cefrLevel": "B1",
+      "iconKey": "computer",
+      "sortOrder": 7
+    },
+    {
+      "id": 8,
+      "titleEn": "Phrasal Verbs & Idioms",
+      "titleUz": "Frazali fe'llar va iboralar",
+      "descriptionEn": "Natural spoken expressions native speakers use daily.",
+      "descriptionUz": "Jonli nutqda har kuni ishlatiladigan tabiiy iboralar.",
+      "category": "TOPIC",
+      "cefrLevel": "B1",
+      "iconKey": "bolt",
+      "sortOrder": 8
+    }
+  ],
+  "words": [
+    {
+      "id": 1,
+      "english": "book",
+      "uzbekLatin": "kitob",
+      "uzbekCyrillic": "",
+      "ipaUs": "/bʊk/",
+      "ipaUk": "/bʊk/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 1,
+      "definitionEn": "A written or printed work of pages.",
+      "definitionUz": "O'qish uchun sahifalardan iborat bosma yoki elektron asar.",
+      "exampleEn": "I read a new book every month.",
+      "exampleUz": "Men har oy yangi kitob o'qiyman.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "english": "water",
+      "uzbekLatin": "suv",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈwɔːtər/",
+      "ipaUk": "/ˈwɔːtə/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 2,
+      "definitionEn": "A clear liquid essential for life.",
+      "definitionUz": "Hayot uchun zarur bo'lgan tiniq suyuqlik.",
+      "exampleEn": "Please drink plenty of water.",
+      "exampleUz": "Iltimos, ko'proq suv iching.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "english": "home",
+      "uzbekLatin": "uy",
+      "uzbekCyrillic": "",
+      "ipaUs": "/hoʊm/",
+      "ipaUk": "/həʊm/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 3,
+      "definitionEn": "The place where one lives.",
+      "definitionUz": "Inson yashaydigan joy, xonadon.",
+      "exampleEn": "She arrives home at six o'clock.",
+      "exampleUz": "U soat oltida uyga yetib keladi.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 4,
+      "english": "friend",
+      "uzbekLatin": "do'st",
+      "uzbekCyrillic": "",
+      "ipaUs": "/frend/",
+      "ipaUk": "/frend/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 4,
+      "definitionEn": "A person whom one knows and likes well.",
+      "definitionUz": "Yaqin va ishonchli tanish inson.",
+      "exampleEn": "My best friend lives in Tashkent.",
+      "exampleUz": "Mening eng yaqin do'stim Toshkentda yashaydi.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 5,
+      "english": "family",
+      "uzbekLatin": "oila",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈfæməli/",
+      "ipaUk": "/ˈfæməli/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 5,
+      "definitionEn": "A group of parents and children.",
+      "definitionUz": "Ota-ona va farzandlardan iborat jamoa.",
+      "exampleEn": "We have dinner with our family.",
+      "exampleUz": "Biz oilamiz bilan kechki ovqat qilamiz.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "english": "school",
+      "uzbekLatin": "maktab",
+      "uzbekCyrillic": "",
+      "ipaUs": "/skuːl/",
+      "ipaUk": "/skuːl/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 6,
+      "definitionEn": "An institution for educating children.",
+      "definitionUz": "Bolalar ta'lim oladigan muassasa.",
+      "exampleEn": "The children walk to school together.",
+      "exampleUz": "Bolalar maktabga birga piyoda borishadi.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "english": "time",
+      "uzbekLatin": "vaqt",
+      "uzbekCyrillic": "",
+      "ipaUs": "/taɪm/",
+      "ipaUk": "/taɪm/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 7,
+      "definitionEn": "The measured period during which events happen.",
+      "definitionUz": "Voqealar sodir bo'ladigan davr, fursat.",
+      "exampleEn": "Do you have time for a coffee?",
+      "exampleUz": "Qahva ichishga vaqtingiz bormi?",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 8,
+      "english": "day",
+      "uzbekLatin": "kun",
+      "uzbekCyrillic": "",
+      "ipaUs": "/deɪ/",
+      "ipaUk": "/deɪ/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 8,
+      "definitionEn": "A period of 24 hours.",
+      "definitionUz": "Yigirma to'rt soatlik sutka davri.",
+      "exampleEn": "Today is a sunny day.",
+      "exampleUz": "Bugun quyoshli kun.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 9,
+      "english": "morning",
+      "uzbekLatin": "ertalab",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈmɔːrnɪŋ/",
+      "ipaUk": "/ˈmɔːnɪŋ/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 9,
+      "definitionEn": "The early part of the day before noon.",
+      "definitionUz": "Kunning tushgacha bo'lgan dastlabki qismi.",
+      "exampleEn": "I study English every morning.",
+      "exampleUz": "Men har kuni ertalab ingliz tilini o'rganaman.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 10,
+      "english": "night",
+      "uzbekLatin": "tun",
+      "uzbekCyrillic": "",
+      "ipaUs": "/naɪt/",
+      "ipaUk": "/naɪt/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 10,
+      "definitionEn": "The dark part of the day between sunset and sunrise.",
+      "definitionUz": "Quyosh botishidan chiqishigacha bo'lgan qorong'i vaqt.",
+      "exampleEn": "The stars shine brightly at night.",
+      "exampleUz": "Tunda yulduzlar yorqin porlaydi.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 11,
+      "english": "food",
+      "uzbekLatin": "ovqat",
+      "uzbekCyrillic": "",
+      "ipaUs": "/fuːd/",
+      "ipaUk": "/fuːd/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 11,
+      "definitionEn": "Something people and animals eat to stay alive.",
+      "definitionUz": "Odamlar va hayvonlar iste'mol qiladigan taom.",
+      "exampleEn": "Uzbek traditional food is delicious.",
+      "exampleUz": "O'zbek milliy taomlari juda mazali.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 12,
+      "english": "bread",
+      "uzbekLatin": "non",
+      "uzbekCyrillic": "",
+      "ipaUs": "/bred/",
+      "ipaUk": "/bred/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 12,
+      "definitionEn": "A baked food made from flour and water.",
+      "definitionUz": "Un va suvdan pishiriladigan asosiy oziq-ovqat.",
+      "exampleEn": "Fresh bread smells wonderful.",
+      "exampleUz": "Yangi nonning hidi juda yoqimli.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 13,
+      "english": "tea",
+      "uzbekLatin": "choy",
+      "uzbekCyrillic": "",
+      "ipaUs": "/tiː/",
+      "ipaUk": "/tiː/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 13,
+      "definitionEn": "A hot drink made by infusing dried leaves.",
+      "definitionUz": "Quritilgan barglardan damlanadigan issiq ichimlik.",
+      "exampleEn": "Would you like green tea?",
+      "exampleUz": "Ko'k choy ichishni xohlaysizmi?",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 14,
+      "english": "money",
+      "uzbekLatin": "pul",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈmʌni/",
+      "ipaUk": "/ˈmʌni/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 14,
+      "definitionEn": "Coins or banknotes used to buy goods.",
+      "definitionUz": "Tovar va xizmatlar sotib olish vositasi.",
+      "exampleEn": "Save some money for your trip.",
+      "exampleUz": "Sayohatingiz uchun biroz pul jamg'aring.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 15,
+      "english": "name",
+      "uzbekLatin": "ism",
+      "uzbekCyrillic": "",
+      "ipaUs": "/neɪm/",
+      "ipaUk": "/neɪm/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 15,
+      "definitionEn": "A word by which a person or thing is known.",
+      "definitionUz": "Shaxs yoki narsani atash uchun so'z.",
+      "exampleEn": "What is your first name?",
+      "exampleUz": "Ismingiz nima?",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 16,
+      "english": "learn",
+      "uzbekLatin": "o'rganmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/lɜːrn/",
+      "ipaUk": "/lɜːn/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 16,
+      "definitionEn": "To gain knowledge or skill through study.",
+      "definitionUz": "O'qish yoki tajriba orqali bilim olmoq.",
+      "exampleEn": "I want to learn twenty new words today.",
+      "exampleUz": "Men bugun yigirmata yangi so'z o'rganmoqchiman.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 17,
+      "english": "speak",
+      "uzbekLatin": "gapirmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/spiːk/",
+      "ipaUk": "/spiːk/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 17,
+      "definitionEn": "To say words in order to communicate.",
+      "definitionUz": "Muloqot qilish uchun so'z aytmoq.",
+      "exampleEn": "Can you speak a little slower?",
+      "exampleUz": "Biroz sekinroq gapira olasizmi?",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 18,
+      "english": "listen",
+      "uzbekLatin": "tinglamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈlɪsən/",
+      "ipaUk": "/ˈlɪsən/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 18,
+      "definitionEn": "To give attention to a sound.",
+      "definitionUz": "Tovush yoki nutqqa diqqat qaratmoq.",
+      "exampleEn": "Listen carefully to the pronunciation.",
+      "exampleUz": "Talaffuzni diqqat bilan tinglang.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 19,
+      "english": "write",
+      "uzbekLatin": "yozmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/raɪt/",
+      "ipaUk": "/raɪt/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 19,
+      "definitionEn": "To mark letters or words on a surface.",
+      "definitionUz": "Harf yoki so'zlarni qog'ozga yoki ekranga tushirmoq.",
+      "exampleEn": "Write the sentence in your notebook.",
+      "exampleUz": "Gapni daftaringizga yozing.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 20,
+      "english": "read",
+      "uzbekLatin": "o'qimoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/riːd/",
+      "ipaUk": "/riːd/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 20,
+      "definitionEn": "To look at and understand written words.",
+      "definitionUz": "Yozilgan matnni ko'zdan kechirib tushunmoq.",
+      "exampleEn": "Read the example aloud.",
+      "exampleUz": "Misolni ovoz chiqarib o'qing.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 21,
+      "english": "work",
+      "uzbekLatin": "ishlamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/wɜːrk/",
+      "ipaUk": "/wɜːk/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 21,
+      "definitionEn": "To do a job or effort to achieve something.",
+      "definitionUz": "Biror natijaga erishish uchun mehnat qilmoq.",
+      "exampleEn": "He works in a modern office.",
+      "exampleUz": "U zamonaviy ofisda ishlaydi.",
+      "deckIds": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": 22,
+      "english": "live",
+      "uzbekLatin": "yashamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/lɪv/",
+      "ipaUk": "/lɪv/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 22,
+      "definitionEn": "To have one's home in a place.",
+      "definitionUz": "Biror joyda istiqomat qilmoq.",
+      "exampleEn": "They live near the city center.",
+      "exampleUz": "Ular shahar markaziga yaqin yashaydilar.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 23,
+      "english": "help",
+      "uzbekLatin": "yordam bermoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/help/",
+      "ipaUk": "/help/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 23,
+      "definitionEn": "To make it easier for someone to do something.",
+      "definitionUz": "Boshqa birovning ishini yengillashtirmoq.",
+      "exampleEn": "Thank you for helping me.",
+      "exampleUz": "Menga yordam berganingiz uchun rahmat.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 24,
+      "english": "good",
+      "uzbekLatin": "yaxshi",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɡʊd/",
+      "ipaUk": "/ɡʊd/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A1",
+      "frequencyRank": 24,
+      "definitionEn": "Of high quality or pleasant.",
+      "definitionUz": "Sifatli, ma'qul yoki yoqimli.",
+      "exampleEn": "That is a very good idea.",
+      "exampleUz": "Bu juda yaxshi g'oya.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 25,
+      "english": "new",
+      "uzbekLatin": "yangi",
+      "uzbekCyrillic": "",
+      "ipaUs": "/nuː/",
+      "ipaUk": "/njuː/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A1",
+      "frequencyRank": 25,
+      "definitionEn": "Recently made or discovered.",
+      "definitionUz": "Yaqinda yaratilgan yoki o'zlashtirilgan.",
+      "exampleEn": "I bought a new phone yesterday.",
+      "exampleUz": "Kecha men yangi telefon sotib oldim.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 26,
+      "english": "big",
+      "uzbekLatin": "katta",
+      "uzbekCyrillic": "",
+      "ipaUs": "/bɪɡ/",
+      "ipaUk": "/bɪɡ/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A1",
+      "frequencyRank": 26,
+      "definitionEn": "Large in size or amount.",
+      "definitionUz": "O'lchami yoki hajmi jihatidan yirik.",
+      "exampleEn": "Samarkand has a big historical square.",
+      "exampleUz": "Samarqandda katta tarixiy maydon bor.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 27,
+      "english": "small",
+      "uzbekLatin": "kichik",
+      "uzbekCyrillic": "",
+      "ipaUs": "/smɔːl/",
+      "ipaUk": "/smɔːl/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A1",
+      "frequencyRank": 27,
+      "definitionEn": "Little in size or amount.",
+      "definitionUz": "O'lchami yoki miqdori oz.",
+      "exampleEn": "This dictionary fits in a small pocket.",
+      "exampleUz": "Bu lug'at kichik cho'ntakka sig'adi.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 28,
+      "english": "happy",
+      "uzbekLatin": "baxtli",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈhæpi/",
+      "ipaUk": "/ˈhæpi/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A1",
+      "frequencyRank": 28,
+      "definitionEn": "Feeling pleasure or contentment.",
+      "definitionUz": "Xursandchilik va mamnunlik his qiluvchi.",
+      "exampleEn": "She feels happy with her progress.",
+      "exampleUz": "U o'z natijasidan mamnun.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 29,
+      "english": "easy",
+      "uzbekLatin": "oson",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈiːzi/",
+      "ipaUk": "/ˈiːzi/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A1",
+      "frequencyRank": 29,
+      "definitionEn": "Not difficult to do or understand.",
+      "definitionUz": "Bajarish yoki tushunish qiyin bo'lmagan.",
+      "exampleEn": "Daily practice makes English easy.",
+      "exampleUz": "Har kungi mashq ingliz tilini osonlashtiradi.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 30,
+      "english": "always",
+      "uzbekLatin": "doim",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈɔːlweɪz/",
+      "ipaUk": "/ˈɔːlweɪz/",
+      "partOfSpeech": "ADVERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 30,
+      "definitionEn": "At all times; on every occasion.",
+      "definitionUz": "Har vaqt, hamma payt.",
+      "exampleEn": "He always reviews his flashcards.",
+      "exampleUz": "U doim kartochkalarini takrorlaydi.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 31,
+      "english": "today",
+      "uzbekLatin": "bugun",
+      "uzbekCyrillic": "",
+      "ipaUs": "/təˈdeɪ/",
+      "ipaUk": "/təˈdeɪ/",
+      "partOfSpeech": "ADVERB",
+      "cefrLevel": "A1",
+      "frequencyRank": 31,
+      "definitionEn": "On this present day.",
+      "definitionUz": "Hozirgi o'tayotgan kunda.",
+      "exampleEn": "We are starting a new lesson today.",
+      "exampleUz": "Biz bugun yangi dars boshlayapmiz.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 32,
+      "english": "thank you",
+      "uzbekLatin": "rahmat",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈθæŋk juː/",
+      "ipaUk": "/ˈθæŋk juː/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "A1",
+      "frequencyRank": 32,
+      "definitionEn": "A polite expression of gratitude.",
+      "definitionUz": "Minnatdorchilik bildirish iborasi.",
+      "exampleEn": "Thank you for your kind support.",
+      "exampleUz": "Samimiy qo'llab-quvvatlaganingiz uchun rahmat.",
+      "deckIds": [
+        1
+      ]
+    },
+    {
+      "id": 33,
+      "english": "weather",
+      "uzbekLatin": "ob-havo",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈweðər/",
+      "ipaUk": "/ˈweðə/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 33,
+      "definitionEn": "The state of the atmosphere at a place and time.",
+      "definitionUz": "Ma'lum joy va vaqtdagi atmosfera holati.",
+      "exampleEn": "The weather is warm in spring.",
+      "exampleUz": "Bahorda ob-havo iliq bo'ladi.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 34,
+      "english": "health",
+      "uzbekLatin": "sog'liq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/helθ/",
+      "ipaUk": "/helθ/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 34,
+      "definitionEn": "The condition of one's body and mind.",
+      "definitionUz": "Tana va ruhning umumiy holati.",
+      "exampleEn": "Good sleep is important for your health.",
+      "exampleUz": "Yaxshi uyqu sog'lig'ingiz uchun muhim.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 35,
+      "english": "advice",
+      "uzbekLatin": "maslahat",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ədˈvaɪs/",
+      "ipaUk": "/ədˈvaɪs/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 35,
+      "definitionEn": "Helpful suggestions about what someone should do.",
+      "definitionUz": "Nima qilish kerakligi haqidagi foydali yo'l-yo'riq.",
+      "exampleEn": "My teacher gave me useful advice.",
+      "exampleUz": "O'qituvchim menga foydali maslahat berdi.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 36,
+      "english": "mistake",
+      "uzbekLatin": "xato",
+      "uzbekCyrillic": "",
+      "ipaUs": "/mɪˈsteɪk/",
+      "ipaUk": "/mɪˈsteɪk/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 36,
+      "definitionEn": "An action or judgment that is wrong.",
+      "definitionUz": "Noto'g'ri bajarilgan harakat yoki fikr.",
+      "exampleEn": "Do not be afraid to make a mistake.",
+      "exampleUz": "Xato qilishdan qo'rqmang.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 37,
+      "english": "habit",
+      "uzbekLatin": "odat",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈhæbɪt/",
+      "ipaUk": "/ˈhæbɪt/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 37,
+      "definitionEn": "Something you do regularly, often automatically.",
+      "definitionUz": "Muntazam takrorlanadigan xatti-harakat.",
+      "exampleEn": "Reading before sleep is a great habit.",
+      "exampleUz": "Uxlashdan oldin o'qish — ajoyib odat.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 38,
+      "english": "memory",
+      "uzbekLatin": "xotira",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈmeməri/",
+      "ipaUk": "/ˈmeməri/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 38,
+      "definitionEn": "The ability to remember information.",
+      "definitionUz": "Ma'lumotni eslab qolish qobiliyati.",
+      "exampleEn": "Spaced repetition improves your memory.",
+      "exampleUz": "Oraliq takrorlash xotirangizni kuchaytiradi.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 39,
+      "english": "answer",
+      "uzbekLatin": "javob",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈænsər/",
+      "ipaUk": "/ˈɑːnsə/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 39,
+      "definitionEn": "A response to a question.",
+      "definitionUz": "Berilgan savolga bildirilgan fikr.",
+      "exampleEn": "Check the correct answer below.",
+      "exampleUz": "Quyidagi to'g'ri javobni tekshiring.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 40,
+      "english": "question",
+      "uzbekLatin": "savol",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkwestʃən/",
+      "ipaUk": "/ˈkwestʃən/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 40,
+      "definitionEn": "A sentence asked to get information.",
+      "definitionUz": "Ma'lumot olish uchun beriladigan so'rov.",
+      "exampleEn": "May I ask you one question?",
+      "exampleUz": "Sizga bitta savol bersam maylimi?",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 41,
+      "english": "remember",
+      "uzbekLatin": "eslamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/rɪˈmembər/",
+      "ipaUk": "/rɪˈmembə/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 41,
+      "definitionEn": "To keep information in your mind.",
+      "definitionUz": "Ma'lumotni xotirada saqlamoq yoki yodga tushirmoq.",
+      "exampleEn": "I remember this word from yesterday.",
+      "exampleUz": "Men bu so'zni kechagi darsdan eslayman.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 42,
+      "english": "forget",
+      "uzbekLatin": "unutmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/fərˈɡet/",
+      "ipaUk": "/fəˈɡet/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 42,
+      "definitionEn": "To fail to remember something.",
+      "definitionUz": "Biror narsani xotiradan chiqarmoq.",
+      "exampleEn": "Don't forget to practice tonight.",
+      "exampleUz": "Bugun kechqurun mashq qilishni unutmang.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 43,
+      "english": "choose",
+      "uzbekLatin": "tanlamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/tʃuːz/",
+      "ipaUk": "/tʃuːz/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 43,
+      "definitionEn": "To pick one option from several.",
+      "definitionUz": "Bir nechta variant orasidan birini ajratib olmoq.",
+      "exampleEn": "Choose the word that fits best.",
+      "exampleUz": "Eng mos keladigan so'zni tanlang.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 44,
+      "english": "explain",
+      "uzbekLatin": "tushuntirmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪkˈspleɪn/",
+      "ipaUk": "/ɪkˈspleɪn/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 44,
+      "definitionEn": "To make an idea clear to someone.",
+      "definitionUz": "Fikr yoki qoidani aniq bayon qilib bermoq.",
+      "exampleEn": "Please explain the grammar rule again.",
+      "exampleUz": "Iltimos, grammatika qoidasini yana tushuntirib bering.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 45,
+      "english": "understand",
+      "uzbekLatin": "tushunmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˌʌndərˈstænd/",
+      "ipaUk": "/ˌʌndəˈstænd/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 45,
+      "definitionEn": "To know the meaning of something.",
+      "definitionUz": "Biror narsa yoki gapning ma'nosini anglamoq.",
+      "exampleEn": "Now I understand how it works.",
+      "exampleUz": "Endi bu qanday ishlashini tushundim.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 46,
+      "english": "practice",
+      "uzbekLatin": "mashq qilmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈpræktɪs/",
+      "ipaUk": "/ˈpræktɪs/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 46,
+      "definitionEn": "To do something repeatedly to improve.",
+      "definitionUz": "Ko'nikmani oshirish uchun muntazam takrorlamoq.",
+      "exampleEn": "Practice speaking for ten minutes daily.",
+      "exampleUz": "Har kuni o'n daqiqa gapirishni mashq qiling.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 47,
+      "english": "improve",
+      "uzbekLatin": "yaxshilamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪmˈpruːv/",
+      "ipaUk": "/ɪmˈpruːv/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 47,
+      "definitionEn": "To make or become better.",
+      "definitionUz": "Sifat yoki darajani ko'tarmoq.",
+      "exampleEn": "Listening to podcasts helps improve fluency.",
+      "exampleUz": "Podkast tinglash ravonlikni yaxshilashga yordam beradi.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 48,
+      "english": "prepare",
+      "uzbekLatin": "tayyorlamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/prɪˈper/",
+      "ipaUk": "/prɪˈpeə/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 48,
+      "definitionEn": "To make something ready beforehand.",
+      "definitionUz": "Oldindan shay holatga keltirmoq.",
+      "exampleEn": "She is preparing for her English exam.",
+      "exampleUz": "U ingliz tili imtihoniga tayyorlanmoqda.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 49,
+      "english": "important",
+      "uzbekLatin": "muhim",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪmˈpɔːrtənt/",
+      "ipaUk": "/ɪmˈpɔːtənt/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A2",
+      "frequencyRank": 49,
+      "definitionEn": "Having great value or influence.",
+      "definitionUz": "Katta ahamiyatga ega bo'lgan.",
+      "exampleEn": "Pronunciation is an important skill.",
+      "exampleUz": "Talaffuz — muhim ko'nikma.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 50,
+      "english": "useful",
+      "uzbekLatin": "foydali",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈjuːsfəl/",
+      "ipaUk": "/ˈjuːsfəl/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A2",
+      "frequencyRank": 50,
+      "definitionEn": "Helpful for doing or achieving something.",
+      "definitionUz": "Amaliy natija beradigan, naf keltiradigan.",
+      "exampleEn": "Example sentences are very useful.",
+      "exampleUz": "Misol gaplar juda foydali.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 51,
+      "english": "busy",
+      "uzbekLatin": "band",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈbɪzi/",
+      "ipaUk": "/ˈbɪzi/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A2",
+      "frequencyRank": 51,
+      "definitionEn": "Having a lot of things to do.",
+      "definitionUz": "Ko'p ishlari bor, bo'sh vaqti yo'q.",
+      "exampleEn": "Even on busy days, review five cards.",
+      "exampleUz": "Band kunlarda ham beshta kartochkani takrorlang.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 52,
+      "english": "quiet",
+      "uzbekLatin": "tinch",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkwaɪət/",
+      "ipaUk": "/ˈkwaɪət/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A2",
+      "frequencyRank": 52,
+      "definitionEn": "Making little or no noise.",
+      "definitionUz": "Shovqinsiz, osuda.",
+      "exampleEn": "The library is a quiet place to study.",
+      "exampleUz": "Kutubxona o'qish uchun tinch joy.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 53,
+      "english": "different",
+      "uzbekLatin": "har xil",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈdɪfrənt/",
+      "ipaUk": "/ˈdɪfrənt/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A2",
+      "frequencyRank": 53,
+      "definitionEn": "Not the same as another.",
+      "definitionUz": "Boshqasidan farq qiladigan.",
+      "exampleEn": "Words can have different meanings in context.",
+      "exampleUz": "So'zlar kontekstda har xil ma'noga ega bo'lishi mumkin.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 54,
+      "english": "similar",
+      "uzbekLatin": "o'xshash",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈsɪmələr/",
+      "ipaUk": "/ˈsɪmɪlə/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "A2",
+      "frequencyRank": 54,
+      "definitionEn": "Almost the same, sharing qualities.",
+      "definitionUz": "Bir-biriga yaqin belgilarga ega.",
+      "exampleEn": "These two expressions have similar meanings.",
+      "exampleUz": "Bu ikki ibora o'xshash ma'noga ega.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 55,
+      "english": "usually",
+      "uzbekLatin": "odatda",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈjuːʒuəli/",
+      "ipaUk": "/ˈjuːʒuəli/",
+      "partOfSpeech": "ADVERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 55,
+      "definitionEn": "In the way that most often happens.",
+      "definitionUz": "Ko'pincha, odatiy tarzda.",
+      "exampleEn": "I usually study after dinner.",
+      "exampleUz": "Men odatda kechki ovqatdan keyin o'qiyman.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 56,
+      "english": "quickly",
+      "uzbekLatin": "tez",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkwɪkli/",
+      "ipaUk": "/ˈkwɪkli/",
+      "partOfSpeech": "ADVERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 56,
+      "definitionEn": "At a fast speed; in a short time.",
+      "definitionUz": "Qisqa vaqt ichida, jadal sur'atda.",
+      "exampleEn": "You will quickly notice your progress.",
+      "exampleUz": "Tez orada o'sishingizni sezasiz.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 57,
+      "english": "carefully",
+      "uzbekLatin": "diqqat bilan",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkerfəli/",
+      "ipaUk": "/ˈkeəfəli/",
+      "partOfSpeech": "ADVERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 57,
+      "definitionEn": "With great attention to avoid errors.",
+      "definitionUz": "Xatolarga yo'l qo'ymaslik uchun e'tibor bilan.",
+      "exampleEn": "Read each question carefully.",
+      "exampleUz": "Har bir savolni diqqat bilan o'qing.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 58,
+      "english": "together",
+      "uzbekLatin": "birga",
+      "uzbekCyrillic": "",
+      "ipaUs": "/təˈɡeðər/",
+      "ipaUk": "/təˈɡeðə/",
+      "partOfSpeech": "ADVERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 58,
+      "definitionEn": "With each other in one group.",
+      "definitionUz": "Hamkorlikda, birgalikda.",
+      "exampleEn": "Let's learn English together.",
+      "exampleUz": "Keling, ingliz tilini birga o'rganamiz.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 59,
+      "english": "enough",
+      "uzbekLatin": "yetarli",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪˈnʌf/",
+      "ipaUk": "/ɪˈnʌf/",
+      "partOfSpeech": "ADVERB",
+      "cefrLevel": "A2",
+      "frequencyRank": 59,
+      "definitionEn": "As much or as many as needed.",
+      "definitionUz": "Kerakli miqdorda.",
+      "exampleEn": "Fifteen minutes a day is enough to start.",
+      "exampleUz": "Boshlash uchun kuniga o'n besh daqiqa yetarli.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 60,
+      "english": "between",
+      "uzbekLatin": "orasida",
+      "uzbekCyrillic": "",
+      "ipaUs": "/bɪˈtwiːn/",
+      "ipaUk": "/bɪˈtwiːn/",
+      "partOfSpeech": "PREPOSITION",
+      "cefrLevel": "A2",
+      "frequencyRank": 60,
+      "definitionEn": "In the space separating two things.",
+      "definitionUz": "Ikki narsa yoki nuqta o'rtasida.",
+      "exampleEn": "Choose the right word between the two options.",
+      "exampleUz": "Ikki variant orasidan to'g'ri so'zni tanlang.",
+      "deckIds": [
+        2
+      ]
+    },
+    {
+      "id": 61,
+      "english": "opportunity",
+      "uzbekLatin": "imkoniyat",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˌɑːpərˈtuːnəti/",
+      "ipaUk": "/ˌɒpəˈtjuːnəti/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 61,
+      "definitionEn": "A favorable time or chance to do something.",
+      "definitionUz": "Biror ishni amalga oshirish uchun qulay fursat.",
+      "exampleEn": "Learning English opens many career opportunities.",
+      "exampleUz": "Ingliz tilini bilish ko'plab karyera imkoniyatlarini ochadi.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 62,
+      "english": "experience",
+      "uzbekLatin": "tajriba",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪkˈspɪriəns/",
+      "ipaUk": "/ɪkˈspɪəriəns/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 62,
+      "definitionEn": "Knowledge or skill gained from doing something.",
+      "definitionUz": "Amaliyot davomida orttirilgan bilim va ko'nikma.",
+      "exampleEn": "Work experience helps in interviews.",
+      "exampleUz": "Ish tajribasi suhbatlarda yordam beradi.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 63,
+      "english": "goal",
+      "uzbekLatin": "maqsad",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɡoʊl/",
+      "ipaUk": "/ɡəʊl/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 63,
+      "definitionEn": "Something that you hope to achieve.",
+      "definitionUz": "Erishish ko'zlangan natija.",
+      "exampleEn": "Set a clear daily learning goal.",
+      "exampleUz": "Aniq kunlik o'qish maqsadini belgilang.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 64,
+      "english": "progress",
+      "uzbekLatin": "taraqqiyot",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈprɑːɡres/",
+      "ipaUk": "/ˈprəʊɡres/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 64,
+      "definitionEn": "Forward movement toward improvement.",
+      "definitionUz": "Oldinga siljish, rivojlanish.",
+      "exampleEn": "Track your weekly progress on the chart.",
+      "exampleUz": "Haftalik taraqqiyotingizni grafikda kuzating.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 65,
+      "english": "confidence",
+      "uzbekLatin": "ishonch",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkɑːnfɪdəns/",
+      "ipaUk": "/ˈkɒnfɪdəns/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 65,
+      "definitionEn": "A feeling of trust in your own abilities.",
+      "definitionUz": "O'z kuchiga va bilimiga bo'lgan qat'iy ishonch.",
+      "exampleEn": "Speaking daily builds real confidence.",
+      "exampleUz": "Har kuni gapirish haqiqiy ishonchni shakllantiradi.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 66,
+      "english": "environment",
+      "uzbekLatin": "atrof-muhit",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪnˈvaɪrənmənt/",
+      "ipaUk": "/ɪnˈvaɪrənmənt/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 66,
+      "definitionEn": "The natural world or surroundings around us.",
+      "definitionUz": "Bizni o'rab turgan tabiiy va ijtimoiy muhit.",
+      "exampleEn": "We must protect the natural environment.",
+      "exampleUz": "Biz tabiiy atrof-muhitni asrashimiz kerak.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 67,
+      "english": "decision",
+      "uzbekLatin": "qaror",
+      "uzbekCyrillic": "",
+      "ipaUs": "/dɪˈsɪʒən/",
+      "ipaUk": "/dɪˈsɪʒən/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 67,
+      "definitionEn": "A choice made after thinking carefully.",
+      "definitionUz": "Mulohaza qilib qabul qilingan xulosa.",
+      "exampleEn": "Making the right decision takes patience.",
+      "exampleUz": "To'g'ri qaror qabul qilish sabr talab qiladi.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 68,
+      "english": "opinion",
+      "uzbekLatin": "fikr",
+      "uzbekCyrillic": "",
+      "ipaUs": "/əˈpɪnjən/",
+      "ipaUk": "/əˈpɪnjən/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 68,
+      "definitionEn": "A personal belief or judgment about something.",
+      "definitionUz": "Biror masala yuzasidan shaxsiy qarash.",
+      "exampleEn": "In my opinion, consistency beats intensity.",
+      "exampleUz": "Mening fikrimcha, muntazamlik shiddatdan ustun.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 69,
+      "english": "solution",
+      "uzbekLatin": "yechim",
+      "uzbekCyrillic": "",
+      "ipaUs": "/səˈluːʃən/",
+      "ipaUk": "/səˈluːʃən/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 69,
+      "definitionEn": "A way of solving a problem or difficulty.",
+      "definitionUz": "Muammoni hal qilish yo'li.",
+      "exampleEn": "We found a simple solution to the bug.",
+      "exampleUz": "Biz xatolikning oddiy yechimini topdik.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 70,
+      "english": "challenge",
+      "uzbekLatin": "qiyinchilik",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈtʃælɪndʒ/",
+      "ipaUk": "/ˈtʃælɪndʒ/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 70,
+      "definitionEn": "A difficult task that tests ability.",
+      "definitionUz": "Qobiliyatni sinaydigan murakkab vazifa.",
+      "exampleEn": "Every challenge makes you stronger.",
+      "exampleUz": "Har bir qiyinchilik sizni kuchliroq qiladi.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 71,
+      "english": "achieve",
+      "uzbekLatin": "erishmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/əˈtʃiːv/",
+      "ipaUk": "/əˈtʃiːv/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B1",
+      "frequencyRank": 71,
+      "definitionEn": "To successfully reach a goal through effort.",
+      "definitionUz": "Harakat orqali ko'zlangan natijaga yetmoq.",
+      "exampleEn": "You can achieve fluency with daily review.",
+      "exampleUz": "Kunlik takrorlash bilan ravonlikka erishishingiz mumkin.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 72,
+      "english": "compare",
+      "uzbekLatin": "taqqoslamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/kəmˈper/",
+      "ipaUk": "/kəmˈpeə/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B1",
+      "frequencyRank": 72,
+      "definitionEn": "To look at similarities and differences.",
+      "definitionUz": "Ikki narsaning o'xshash va farqli tomonlarini ko'rmoq.",
+      "exampleEn": "Compare English and Uzbek sentence order.",
+      "exampleUz": "Ingliz va o'zbek gap tuzilishini taqqoslang.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 73,
+      "english": "describe",
+      "uzbekLatin": "tasvirlamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/dɪˈskraɪb/",
+      "ipaUk": "/dɪˈskraɪb/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B1",
+      "frequencyRank": 73,
+      "definitionEn": "To say or write what something is like.",
+      "definitionUz": "Biror narsa yoki hodisani batafsil bayon qilmoq.",
+      "exampleEn": "Describe your hometown in five sentences.",
+      "exampleUz": "Shahringizni beshta gapda tasvirlab bering.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 74,
+      "english": "encourage",
+      "uzbekLatin": "ruhlantirmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪnˈkɜːrɪdʒ/",
+      "ipaUk": "/ɪnˈkʌrɪdʒ/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B1",
+      "frequencyRank": 74,
+      "definitionEn": "To give someone support and confidence.",
+      "definitionUz": "Birovga dalda va ishonch bermoq.",
+      "exampleEn": "Good mentors encourage students to keep going.",
+      "exampleUz": "Yaxshi ustozlar o'quvchilarni davom etishga ruhlantiradi.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 75,
+      "english": "concentrate",
+      "uzbekLatin": "diqqat jamlamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkɑːnsəntreɪt/",
+      "ipaUk": "/ˈkɒnsəntreɪt/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B1",
+      "frequencyRank": 75,
+      "definitionEn": "To focus all your attention on one task.",
+      "definitionUz": "Butun e'tiborni bitta ishga qaratmoq.",
+      "exampleEn": "Turn off distractions so you can concentrate.",
+      "exampleUz": "Diqqatni jamlash uchun chalg'ituvchi narsalarni o'chiring.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 76,
+      "english": "recommend",
+      "uzbekLatin": "tavsiya qilmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˌrekəˈmend/",
+      "ipaUk": "/ˌrekəˈmend/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B1",
+      "frequencyRank": 76,
+      "definitionEn": "To suggest something as good or suitable.",
+      "definitionUz": "Biror narsani foydali deb maslahat bermoq.",
+      "exampleEn": "I recommend reviewing overdue words first.",
+      "exampleUz": "Avval muddati kelgan so'zlarni takrorlashni tavsiya qilaman.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 77,
+      "english": "avoid",
+      "uzbekLatin": "oldini olmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/əˈvɔɪd/",
+      "ipaUk": "/əˈvɔɪd/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B1",
+      "frequencyRank": 77,
+      "definitionEn": "To keep away from or prevent something.",
+      "definitionUz": "Biror narsadan chetlanmoq yoki uni bartaraf etmoq.",
+      "exampleEn": "Avoid translating word-for-word every time.",
+      "exampleUz": "Har safar so'zma-so'z tarjima qilishdan saqlaning.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 78,
+      "english": "essential",
+      "uzbekLatin": "juda zarur",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪˈsenʃəl/",
+      "ipaUk": "/ɪˈsenʃəl/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B1",
+      "frequencyRank": 78,
+      "definitionEn": "Completely necessary and fundamental.",
+      "definitionUz": "Mutlaqo kerakli va asosiy.",
+      "exampleEn": "Vocabulary is essential for clear communication.",
+      "exampleUz": "So'z boyligi aniq muloqot uchun juda zarur.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 79,
+      "english": "reliable",
+      "uzbekLatin": "ishonchli",
+      "uzbekCyrillic": "",
+      "ipaUs": "/rɪˈlaɪəbəl/",
+      "ipaUk": "/rɪˈlaɪəbəl/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B1",
+      "frequencyRank": 79,
+      "definitionEn": "Consistently good and trustworthy.",
+      "definitionUz": "Sifatli va suyanish mumkin bo'lgan.",
+      "exampleEn": "An offline dictionary is always reliable.",
+      "exampleUz": "Oflayn lug'at har doim ishonchli.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 80,
+      "english": "efficient",
+      "uzbekLatin": "samarali",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪˈfɪʃənt/",
+      "ipaUk": "/ɪˈfɪʃənt/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B1",
+      "frequencyRank": 80,
+      "definitionEn": "Working well without wasting time or effort.",
+      "definitionUz": "Vaqt va kuchni bekorga sarflamay natija beruvchi.",
+      "exampleEn": "Spaced repetition is an efficient study method.",
+      "exampleUz": "Oraliq takrorlash — samarali o'rganish usuli.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 81,
+      "english": "curious",
+      "uzbekLatin": "qiziquvchan",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkjʊriəs/",
+      "ipaUk": "/ˈkjʊəriəs/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B1",
+      "frequencyRank": 81,
+      "definitionEn": "Eager to know or learn more.",
+      "definitionUz": "Bilishga va o'rganishga intiluvchan.",
+      "exampleEn": "Stay curious about new words you hear.",
+      "exampleUz": "Eshitgan yangi so'zlaringizga nisbatan qiziquvchan bo'ling.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 82,
+      "english": "fluent",
+      "uzbekLatin": "ravon",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈfluːənt/",
+      "ipaUk": "/ˈfluːənt/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B1",
+      "frequencyRank": 82,
+      "definitionEn": "Able to speak or write a language easily.",
+      "definitionUz": "Tilni erkin va to'siqsiz qo'llay oladigan.",
+      "exampleEn": "She became fluent in English within two years.",
+      "exampleUz": "U ikki yil ichida ingliz tilida ravon gapiradigan bo'ldi.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 83,
+      "english": "gradually",
+      "uzbekLatin": "asta-sekin",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈɡrædʒuəli/",
+      "ipaUk": "/ˈɡrædʒuəli/",
+      "partOfSpeech": "ADVERB",
+      "cefrLevel": "B1",
+      "frequencyRank": 83,
+      "definitionEn": "Happening slowly step by step.",
+      "definitionUz": "Bosqichma-bosqich, sekin-asta.",
+      "exampleEn": "Your vocabulary grows gradually every week.",
+      "exampleUz": "So'z boyligingiz har hafta asta-sekin ortib boradi.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 84,
+      "english": "although",
+      "uzbekLatin": "garchi",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɔːlˈðoʊ/",
+      "ipaUk": "/ɔːlˈðəʊ/",
+      "partOfSpeech": "CONJUNCTION",
+      "cefrLevel": "B1",
+      "frequencyRank": 84,
+      "definitionEn": "Despite the fact that; even though.",
+      "definitionUz": "...bo'lishiga qaramay.",
+      "exampleEn": "Although it was hard at first, he succeeded.",
+      "exampleUz": "Boshida qiyin bo'lishiga qaramay, u muvaffaqiyatga erishdi.",
+      "deckIds": [
+        3
+      ]
+    },
+    {
+      "id": 85,
+      "english": "perspective",
+      "uzbekLatin": "nuqtayi nazar",
+      "uzbekCyrillic": "",
+      "ipaUs": "/pərˈspektɪv/",
+      "ipaUk": "/pəˈspektɪv/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B2",
+      "frequencyRank": 85,
+      "definitionEn": "A particular attitude or way of viewing things.",
+      "definitionUz": "Voqealarga qarash burchagi, yondashuv.",
+      "exampleEn": "Reading international news gives a broader perspective.",
+      "exampleUz": "Xalqaro yangiliklarni o'qish kengroq nuqtayi nazar beradi.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 86,
+      "english": "strategy",
+      "uzbekLatin": "strategiya",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈstrætədʒi/",
+      "ipaUk": "/ˈstrætədʒi/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B2",
+      "frequencyRank": 86,
+      "definitionEn": "A careful plan for achieving a long-term goal.",
+      "definitionUz": "Uzoq muddatli maqsadga erishish rejasi.",
+      "exampleEn": "Active recall is a proven learning strategy.",
+      "exampleUz": "Faol eslab qolish — sinalgan o'qish strategiyasi.",
+      "deckIds": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 87,
+      "english": "consequence",
+      "uzbekLatin": "oqibat",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkɑːnsɪkwəns/",
+      "ipaUk": "/ˈkɒnsɪkwəns/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B2",
+      "frequencyRank": 87,
+      "definitionEn": "A result or effect of an action.",
+      "definitionUz": "Biror harakat yoki qarorning natijasi.",
+      "exampleEn": "Consider the long-term consequences carefully.",
+      "exampleUz": "Uzoq muddatli oqibatlarni diqqat bilan o'ylab ko'ring.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 88,
+      "english": "evidence",
+      "uzbekLatin": "dalil",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈevɪdəns/",
+      "ipaUk": "/ˈevɪdəns/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B2",
+      "frequencyRank": 88,
+      "definitionEn": "Facts or signs showing something is true.",
+      "definitionUz": "Biror narsaning haqiqatligini tasdiqlovchi fakt.",
+      "exampleEn": "Research provides strong evidence for spaced review.",
+      "exampleUz": "Tadqiqotlar oraliq takrorlash foydasiga kuchli dalil beradi.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 89,
+      "english": "phenomenon",
+      "uzbekLatin": "hodisa",
+      "uzbekCyrillic": "",
+      "ipaUs": "/fəˈnɑːmɪnən/",
+      "ipaUk": "/fəˈnɒmɪnən/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B2",
+      "frequencyRank": 89,
+      "definitionEn": "An observable event or notable fact.",
+      "definitionUz": "Kuzatiladigan muhim yoki noyob jarayon.",
+      "exampleEn": "Language borrowing is a natural cultural phenomenon.",
+      "exampleUz": "So'z o'zlashishi tabiiy madaniy hodisadir.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 90,
+      "english": "analyze",
+      "uzbekLatin": "tahlil qilmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈænəlaɪz/",
+      "ipaUk": "/ˈænəlaɪz/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B2",
+      "frequencyRank": 90,
+      "definitionEn": "To examine something in detail to understand it.",
+      "definitionUz": "Tarkibiy qismlarga ajratib chuqur o'rganmoq.",
+      "exampleEn": "Analyze why you missed those quiz questions.",
+      "exampleUz": "Test savollarida nima uchun adashganingizni tahlil qiling.",
+      "deckIds": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 91,
+      "english": "demonstrate",
+      "uzbekLatin": "namoyish qilmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈdemənstreɪt/",
+      "ipaUk": "/ˈdemənstreɪt/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B2",
+      "frequencyRank": 91,
+      "definitionEn": "To show clearly by example or proof.",
+      "definitionUz": "Misol yoki dalil orqali yaqqol ko'rsatmoq.",
+      "exampleEn": "These examples demonstrate how the verb is used.",
+      "exampleUz": "Bu misollar fe'lning qanday ishlatilishini namoyish qiladi.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 92,
+      "english": "emphasize",
+      "uzbekLatin": "ta'kidlamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈemfəsaɪz/",
+      "ipaUk": "/ˈemfəsaɪz/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B2",
+      "frequencyRank": 92,
+      "definitionEn": "To give special importance or attention to.",
+      "definitionUz": "Biror fikrga alohida urg'u bermoq.",
+      "exampleEn": "Teachers emphasize context over isolated lists.",
+      "exampleUz": "O'qituvchilar alohida so'zlardan ko'ra kontekstni ta'kidlaydilar.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 93,
+      "english": "maintain",
+      "uzbekLatin": "saqlab qolmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/meɪnˈteɪn/",
+      "ipaUk": "/meɪnˈteɪn/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B2",
+      "frequencyRank": 93,
+      "definitionEn": "To keep something in good condition or at a level.",
+      "definitionUz": "Mavjud daraja yoki holatni davom ettirmoq.",
+      "exampleEn": "Review daily to maintain your study streak.",
+      "exampleUz": "Kunlik seriyangizni saqlab qolish uchun har kuni takrorlang.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 94,
+      "english": "overcome",
+      "uzbekLatin": "yengib o'tmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˌoʊvərˈkʌm/",
+      "ipaUk": "/ˌəʊvəˈkʌm/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B2",
+      "frequencyRank": 94,
+      "definitionEn": "To succeed in dealing with a difficulty.",
+      "definitionUz": "Qiyinchilik yoki to'siqdan muvaffaqiyatli o'tmoq.",
+      "exampleEn": "She overcame her fear of speaking English.",
+      "exampleUz": "U inglizcha gapirish qo'rquvini yengib o'tdi.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 95,
+      "english": "accurate",
+      "uzbekLatin": "aniq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈækjərət/",
+      "ipaUk": "/ˈækjərət/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B2",
+      "frequencyRank": 95,
+      "definitionEn": "Correct and exact without mistakes.",
+      "definitionUz": "Xatosiz va haqiqatga to'la mos.",
+      "exampleEn": "Aim for accurate spelling in typing quizzes.",
+      "exampleUz": "Yozma testlarda aniq imloga intiling.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 96,
+      "english": "flexible",
+      "uzbekLatin": "moslashuvchan",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈfleksəbəl/",
+      "ipaUk": "/ˈfleksəbəl/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B2",
+      "frequencyRank": 96,
+      "definitionEn": "Able to change or adapt easily to situations.",
+      "definitionUz": "Sharoitga tez va oson moslasha oladigan.",
+      "exampleEn": "A flexible schedule helps working learners.",
+      "exampleUz": "Moslashuvchan jadval ishlaydigan o'quvchilarga yordam beradi.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 97,
+      "english": "significant",
+      "uzbekLatin": "sezilarli",
+      "uzbekCyrillic": "",
+      "ipaUs": "/sɪɡˈnɪfɪkənt/",
+      "ipaUk": "/sɪɡˈnɪfɪkənt/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B2",
+      "frequencyRank": 97,
+      "definitionEn": "Large or important enough to be noticed.",
+      "definitionUz": "E'tiborga molik, katta ahamiyatli.",
+      "exampleEn": "There was a significant rise in her vocabulary score.",
+      "exampleUz": "Uning lug'at ko'rsatkichida sezilarli o'sish kuzatildi.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 98,
+      "english": "comprehensive",
+      "uzbekLatin": "keng qamrovli",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˌkɑːmprɪˈhensɪv/",
+      "ipaUk": "/ˌkɒmprɪˈhensɪv/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B2",
+      "frequencyRank": 98,
+      "definitionEn": "Including all or nearly all aspects.",
+      "definitionUz": "Barcha muhim jihatlarni o'z ichiga olgan.",
+      "exampleEn": "This app offers a comprehensive word guide.",
+      "exampleUz": "Bu ilova keng qamrovli so'z qo'llanmasini taqdim etadi.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 99,
+      "english": "inevitable",
+      "uzbekLatin": "muqarrar",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪnˈevɪtəbəl/",
+      "ipaUk": "/ɪnˈevɪtəbəl/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "B2",
+      "frequencyRank": 99,
+      "definitionEn": "Certain to happen and impossible to avoid.",
+      "definitionUz": "Albatta sodir bo'ladigan, chetlab o'tib bo'lmaydigan.",
+      "exampleEn": "Progress is inevitable when you practice daily.",
+      "exampleUz": "Har kuni mashq qilsangiz, natija muqarrar.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 100,
+      "english": "nevertheless",
+      "uzbekLatin": "shunga qaramay",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˌnevərðəˈles/",
+      "ipaUk": "/ˌnevəðəˈles/",
+      "partOfSpeech": "ADVERB",
+      "cefrLevel": "B2",
+      "frequencyRank": 100,
+      "definitionEn": "In spite of what has just been said.",
+      "definitionUz": "Yuqoridagi holatga qaramasdan.",
+      "exampleEn": "The topic was complex; nevertheless, he mastered it.",
+      "exampleUz": "Mavzu murakkab edi; shunga qaramay, u uni o'zlashtirdi.",
+      "deckIds": [
+        4
+      ]
+    },
+    {
+      "id": 101,
+      "english": "ubiquitous",
+      "uzbekLatin": "hamma joyda uchraydigan",
+      "uzbekCyrillic": "",
+      "ipaUs": "/juːˈbɪkwɪtəs/",
+      "ipaUk": "/juːˈbɪkwɪtəs/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "C1",
+      "frequencyRank": 101,
+      "definitionEn": "Present, appearing, or found everywhere.",
+      "definitionUz": "Deyarli barcha joyda mavjud bo'lgan.",
+      "exampleEn": "Smartphones have become ubiquitous in modern education.",
+      "exampleUz": "Smartfonlar zamonaviy ta'limda hamma joyda uchraydigan vositaga aylandi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 102,
+      "english": "ambiguous",
+      "uzbekLatin": "noaniq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/æmˈbɪɡjuəs/",
+      "ipaUk": "/æmˈbɪɡjuəs/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "C1",
+      "frequencyRank": 102,
+      "definitionEn": "Open to more than one interpretation.",
+      "definitionUz": "Bir nechta ma'noda tushunilishi mumkin bo'lgan.",
+      "exampleEn": "The sentence was ambiguous without extra context.",
+      "exampleUz": "Qo'shimcha kontekstsiz gap noaniq edi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 103,
+      "english": "articulate",
+      "uzbekLatin": "ravon ifodalamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɑːrˈtɪkjəleɪt/",
+      "ipaUk": "/ɑːˈtɪkjəleɪt/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "C1",
+      "frequencyRank": 103,
+      "definitionEn": "To express ideas clearly and effectively.",
+      "definitionUz": "Fikrni aniq, tushunarli va chiroyli bayon qilmoq.",
+      "exampleEn": "She can articulate complex arguments effortlessly.",
+      "exampleUz": "U murakkab dalillarni bemalol ravon ifodalay oladi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 104,
+      "english": "corroborate",
+      "uzbekLatin": "tasdiqlamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/kəˈrɑːbəreɪt/",
+      "ipaUk": "/kəˈrɒbəreɪt/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "C1",
+      "frequencyRank": 104,
+      "definitionEn": "To confirm or support a statement with evidence.",
+      "definitionUz": "Ma'lumotni qo'shimcha dalillar bilan quvvatlamoq.",
+      "exampleEn": "New data corroborated the linguist's theory.",
+      "exampleUz": "Yangi ma'lumotlar tilshunos nazariyasini tasdiqladi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 105,
+      "english": "mitigate",
+      "uzbekLatin": "yumshatmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈmɪtɪɡeɪt/",
+      "ipaUk": "/ˈmɪtɪɡeɪt/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "C1",
+      "frequencyRank": 105,
+      "definitionEn": "To make something less severe or painful.",
+      "definitionUz": "Salbiy ta'sir yoki muammoni kamaytirmoq.",
+      "exampleEn": "Spaced reviews mitigate the forgetting curve.",
+      "exampleUz": "Oraliq takrorlash unutish egri chizig'ini yumshatadi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 106,
+      "english": "resilient",
+      "uzbekLatin": "chidamli",
+      "uzbekCyrillic": "",
+      "ipaUs": "/rɪˈzɪliənt/",
+      "ipaUk": "/rɪˈzɪliənt/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "C1",
+      "frequencyRank": 106,
+      "definitionEn": "Able to recover quickly from difficulties.",
+      "definitionUz": "Qiyinchilikdan tez tiklana oladigan, bardoshli.",
+      "exampleEn": "Resilient learners treat mistakes as feedback.",
+      "exampleUz": "Chidamli o'quvchilar xatolarni foydali saboq deb biladilar.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 107,
+      "english": "nuance",
+      "uzbekLatin": "nozik farq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈnuːɑːns/",
+      "ipaUk": "/ˈnjuːɑːns/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "C1",
+      "frequencyRank": 107,
+      "definitionEn": "A subtle difference in meaning or expression.",
+      "definitionUz": "Ma'no yoki tusdagi nozik tafovut.",
+      "exampleEn": "Reading novels teaches subtle nuances of English.",
+      "exampleUz": "Roman o'qish ingliz tilining nozik farqlarini o'rgatadi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 108,
+      "english": "paradigm",
+      "uzbekLatin": "namuna tizim",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈpærədaɪm/",
+      "ipaUk": "/ˈpærədaɪm/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "C1",
+      "frequencyRank": 108,
+      "definitionEn": "A typical pattern, model, or framework.",
+      "definitionUz": "Tafakkur yoki ilm-fandagi asosiy model.",
+      "exampleEn": "AI tools created a new paradigm in language learning.",
+      "exampleUz": "Sun'iy intellekt til o'rganishda yangi namuna tizim yaratdi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 109,
+      "english": "pragmatic",
+      "uzbekLatin": "amaliy",
+      "uzbekCyrillic": "",
+      "ipaUs": "/præɡˈmætɪk/",
+      "ipaUk": "/præɡˈmætɪk/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "C1",
+      "frequencyRank": 109,
+      "definitionEn": "Dealing with things sensibly and practically.",
+      "definitionUz": "Nazariyadan ko'ra amaliy natijaga tayanuvchi.",
+      "exampleEn": "Focus on high-frequency words as a pragmatic step.",
+      "exampleUz": "Amaliy qadam sifatida ko'p ishlatiladigan so'zlarga e'tibor bering.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 110,
+      "english": "synthesise",
+      "uzbekLatin": "umumlashtirmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈsɪnθəsaɪz/",
+      "ipaUk": "/ˈsɪnθəsaɪz/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "C1",
+      "frequencyRank": 110,
+      "definitionEn": "To combine multiple ideas into a coherent whole.",
+      "definitionUz": "Turli g'oyalarni yaxlit tizimga birlashtirmoq.",
+      "exampleEn": "Good essays synthesise evidence from several sources.",
+      "exampleUz": "Yaxshi insholar bir nechta manba dalillarini umumlashtiradi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 111,
+      "english": "ephemeral",
+      "uzbekLatin": "o'tkinchi",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪˈfemərəl/",
+      "ipaUk": "/ɪˈfemərəl/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "C1",
+      "frequencyRank": 111,
+      "definitionEn": "Lasting for a very short time.",
+      "definitionUz": "Qisqa muddat davom etadigan.",
+      "exampleEn": "Without review, memorized facts remain ephemeral.",
+      "exampleUz": "Takrorlashsiz yodlangan ma'lumotlar o'tkinchi bo'lib qoladi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 112,
+      "english": "eloquent",
+      "uzbekLatin": "notiq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈeləkwənt/",
+      "ipaUk": "/ˈeləkwənt/",
+      "partOfSpeech": "ADJECTIVE",
+      "cefrLevel": "C1",
+      "frequencyRank": 112,
+      "definitionEn": "Fluent, persuasive, and expressive in speech.",
+      "definitionUz": "Ta'sirchan va chiroyli nutq so'zlovchi.",
+      "exampleEn": "He delivered an eloquent speech at graduation.",
+      "exampleUz": "U bitiruv marosimida ta'sirchan nutq so'zladi.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 113,
+      "english": "scrutinize",
+      "uzbekLatin": "sinchiklab tekshirmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈskruːtɪnaɪz/",
+      "ipaUk": "/ˈskruːtɪnaɪz/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "C1",
+      "frequencyRank": 113,
+      "definitionEn": "To examine something very closely and critically.",
+      "definitionUz": "Har bir detalini diqqat bilan ko'rib chiqmoq.",
+      "exampleEn": "Editors scrutinize every line for clarity.",
+      "exampleUz": "Muharrirlar ravshanlik uchun har bir satrni sinchiklab tekshiradilar.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 114,
+      "english": "substantiate",
+      "uzbekLatin": "asoslamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/səbˈstænʃieɪt/",
+      "ipaUk": "/səbˈstænʃieɪt/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "C1",
+      "frequencyRank": 114,
+      "definitionEn": "To provide evidence to prove the truth of a claim.",
+      "definitionUz": "Da'voni aniq faktlar bilan isbotlamoq.",
+      "exampleEn": "Always substantiate your opinion with real examples.",
+      "exampleUz": "Fikringizni doim aniq misollar bilan asoslang.",
+      "deckIds": [
+        5
+      ]
+    },
+    {
+      "id": 115,
+      "english": "airport",
+      "uzbekLatin": "aeroport",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈerpɔːrt/",
+      "ipaUk": "/ˈeəpɔːt/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 115,
+      "definitionEn": "A place where airplanes take off and land.",
+      "definitionUz": "Samolyotlar uchib-qo'nadigan majmua.",
+      "exampleEn": "We arrived at the airport two hours early.",
+      "exampleUz": "Biz aeroportga ikki soat oldin yetib keldik.",
+      "deckIds": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": 116,
+      "english": "ticket",
+      "uzbekLatin": "chipta",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈtɪkɪt/",
+      "ipaUk": "/ˈtɪkɪt/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 116,
+      "definitionEn": "A printed or digital pass for travel or entry.",
+      "definitionUz": "Sayohat yoki kirish huquqini beruvchi hujjat.",
+      "exampleEn": "Show your boarding ticket at the gate.",
+      "exampleUz": "Darvozada chiqish chiptangizni ko'rsating.",
+      "deckIds": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": 117,
+      "english": "passport",
+      "uzbekLatin": "pasport",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈpæspɔːrt/",
+      "ipaUk": "/ˈpɑːspɔːt/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 117,
+      "definitionEn": "An official document for international travel.",
+      "definitionUz": "Xorijga chiqishda shaxsni tasdiqlovchi rasmiy hujjat.",
+      "exampleEn": "Keep your passport in a safe pocket.",
+      "exampleUz": "Pasportingizni xavfsiz cho'ntakda saqlang.",
+      "deckIds": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 118,
+      "english": "luggage",
+      "uzbekLatin": "yuk",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈlʌɡɪdʒ/",
+      "ipaUk": "/ˈlʌɡɪdʒ/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 118,
+      "definitionEn": "Bags and suitcases packed for a journey.",
+      "definitionUz": "Safar uchun tayyorlangan sumka va chamadonlar.",
+      "exampleEn": "My luggage weighs twenty kilograms.",
+      "exampleUz": "Mening yukim yigirma kilogramm keladi.",
+      "deckIds": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 119,
+      "english": "hotel",
+      "uzbekLatin": "mehmonxona",
+      "uzbekCyrillic": "",
+      "ipaUs": "/hoʊˈtel/",
+      "ipaUk": "/həʊˈtel/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 119,
+      "definitionEn": "A building where travelers pay to stay.",
+      "definitionUz": "Sayohatchilar tunab qoladigan joy.",
+      "exampleEn": "We booked a quiet hotel downtown.",
+      "exampleUz": "Biz shahar markazidan tinch mehmonxona band qildik.",
+      "deckIds": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": 120,
+      "english": "reservation",
+      "uzbekLatin": "bron",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˌrezərˈveɪʃən/",
+      "ipaUk": "/ˌrezəˈveɪʃən/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 120,
+      "definitionEn": "An arrangement to keep a room or seat in advance.",
+      "definitionUz": "Joy yoki xonani oldindan band qilish.",
+      "exampleEn": "I have a hotel reservation under Karimov.",
+      "exampleUz": "Menda Karimov nomiga mehmonxona broni bor.",
+      "deckIds": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 121,
+      "english": "direction",
+      "uzbekLatin": "yo'nalish",
+      "uzbekCyrillic": "",
+      "ipaUs": "/dəˈrekʃən/",
+      "ipaUk": "/daɪˈrekʃən/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 121,
+      "definitionEn": "The course along which someone or something moves.",
+      "definitionUz": "Harakat qilinadigan tomon yoki yo'l.",
+      "exampleEn": "Excuse me, could you give me directions to the metro?",
+      "exampleUz": "Kechirasiz, metrogacha yo'lni tushuntirib bera olasizmi?",
+      "deckIds": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 122,
+      "english": "street",
+      "uzbekLatin": "ko'cha",
+      "uzbekCyrillic": "",
+      "ipaUs": "/striːt/",
+      "ipaUk": "/striːt/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 122,
+      "definitionEn": "A public road in a city or town.",
+      "definitionUz": "Shahar yoki qishloqdagi umumiy yo'l.",
+      "exampleEn": "Cross the street at the traffic light.",
+      "exampleUz": "Svetofordan ko'chani kesib o'ting.",
+      "deckIds": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": 123,
+      "english": "station",
+      "uzbekLatin": "bekat",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈsteɪʃən/",
+      "ipaUk": "/ˈsteɪʃən/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 123,
+      "definitionEn": "A regular stopping place for trains or buses.",
+      "definitionUz": "Poyezd yoki avtobus to'xtaydigan joy.",
+      "exampleEn": "The train leaves from platform three at the station.",
+      "exampleUz": "Poyezd bekatning uchinchi platformasidan jo'naydi.",
+      "deckIds": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 124,
+      "english": "departure",
+      "uzbekLatin": "jo'nash",
+      "uzbekCyrillic": "",
+      "ipaUs": "/dɪˈpɑːrtʃər/",
+      "ipaUk": "/dɪˈpɑːtʃə/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 124,
+      "definitionEn": "The act of leaving a place to begin a journey.",
+      "definitionUz": "Safarga chiqish, yo'lga tushish vaqti.",
+      "exampleEn": "Check the departure board for gate updates.",
+      "exampleUz": "Darvoza o'zgarishi uchun jo'nash tablosini tekshiring.",
+      "deckIds": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 125,
+      "english": "arrival",
+      "uzbekLatin": "yetib kelish",
+      "uzbekCyrillic": "",
+      "ipaUs": "/əˈraɪvəl/",
+      "ipaUk": "/əˈraɪvəl/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 125,
+      "definitionEn": "The act of reaching a destination.",
+      "definitionUz": "Belgilangan manzilga kirib kelish.",
+      "exampleEn": "Our arrival time in London is 9:30 AM.",
+      "exampleUz": "Londonga yetib kelish vaqtimiz soat 9:30.",
+      "deckIds": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 126,
+      "english": "currency",
+      "uzbekLatin": "valyuta",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkɜːrənsi/",
+      "ipaUk": "/ˈkʌrənsi/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 126,
+      "definitionEn": "The system of money used in a country.",
+      "definitionUz": "Biror davlatda muomaladagi pul birligi.",
+      "exampleEn": "Where can I exchange foreign currency?",
+      "exampleUz": "Xorijiy valyutani qayerda almashtirsam bo'ladi?",
+      "deckIds": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 127,
+      "english": "map",
+      "uzbekLatin": "xarita",
+      "uzbekCyrillic": "",
+      "ipaUs": "/mæp/",
+      "ipaUk": "/mæp/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A1",
+      "frequencyRank": 127,
+      "definitionEn": "A drawing of an area showing roads and places.",
+      "definitionUz": "Hudud va yo'llarning tasviri.",
+      "exampleEn": "Offline maps are helpful when traveling.",
+      "exampleUz": "Sayohat paytida oflayn xarita juda qo'l keladi.",
+      "deckIds": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": 128,
+      "english": "explore",
+      "uzbekLatin": "kashf qilmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪkˈsplɔːr/",
+      "ipaUk": "/ɪkˈsplɔː/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B1",
+      "frequencyRank": 128,
+      "definitionEn": "To travel around an area to learn about it.",
+      "definitionUz": "Yangi joylarni aylanib o'rganmoq.",
+      "exampleEn": "Let's explore the old city on foot.",
+      "exampleUz": "Keling, eski shaharni piyoda aylanib ko'ramiz.",
+      "deckIds": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 129,
+      "english": "software",
+      "uzbekLatin": "dasturiy ta'minot",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈsɔːftwer/",
+      "ipaUk": "/ˈsɒftweə/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 129,
+      "definitionEn": "Programs and operating data used by a computer.",
+      "definitionUz": "Kompyuter yoki telefon ishlaydigan dasturlar majmui.",
+      "exampleEn": "Our team builds mobile software for learners.",
+      "exampleUz": "Jamoamiz o'quvchilar uchun mobil dasturiy ta'minot yaratadi.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 130,
+      "english": "developer",
+      "uzbekLatin": "dasturchi",
+      "uzbekCyrillic": "",
+      "ipaUs": "/dɪˈveləpər/",
+      "ipaUk": "/dɪˈveləpə/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 130,
+      "definitionEn": "A person who creates software applications.",
+      "definitionUz": "Ilova va dasturlar yaratuvchi mutaxassis.",
+      "exampleEn": "She works as an Android developer.",
+      "exampleUz": "U Android dasturchisi bo'lib ishlaydi.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 131,
+      "english": "project",
+      "uzbekLatin": "loyiha",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈprɑːdʒekt/",
+      "ipaUk": "/ˈprɒdʒekt/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 131,
+      "definitionEn": "A planned piece of work with a specific aim.",
+      "definitionUz": "Aniq maqsadga qaratilgan rejalashtirilgan ish.",
+      "exampleEn": "We launched our vocabulary project this week.",
+      "exampleUz": "Biz shu hafta lug'at loyihamizni ishga tushirdik.",
+      "deckIds": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": 132,
+      "english": "deadline",
+      "uzbekLatin": "oxirgi muddat",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈdedlaɪn/",
+      "ipaUk": "/ˈdedlaɪn/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 132,
+      "definitionEn": "The latest time by which a task must be finished.",
+      "definitionUz": "Vazifani topshirish uchun belgilangan yakuniy vaqt.",
+      "exampleEn": "We finished the feature before the deadline.",
+      "exampleUz": "Biz funksiyani oxirgi muddatdan oldin tugatdik.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 133,
+      "english": "meeting",
+      "uzbekLatin": "uchrashuv",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈmiːtɪŋ/",
+      "ipaUk": "/ˈmiːtɪŋ/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 133,
+      "definitionEn": "An event where people gather to discuss work.",
+      "definitionUz": "Ish masalalarini muhokama qilish yig'ilishi.",
+      "exampleEn": "The design meeting starts at ten.",
+      "exampleUz": "Dizayn uchrashuvi soat o'nda boshlanadi.",
+      "deckIds": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": 134,
+      "english": "interview",
+      "uzbekLatin": "suhbat",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈɪntərvjuː/",
+      "ipaUk": "/ˈɪntəvjuː/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 134,
+      "definitionEn": "A formal meeting to evaluate a job candidate.",
+      "definitionUz": "Ishga qabul qilishda nomzod bilan o'tkaziladigan suhbat.",
+      "exampleEn": "Prepare clear answers for your job interview.",
+      "exampleUz": "Ish suhbati uchun aniq javoblar tayyorlang.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 135,
+      "english": "schedule",
+      "uzbekLatin": "jadval",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈskedʒuːl/",
+      "ipaUk": "/ˈʃedjuːl/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 135,
+      "definitionEn": "A plan showing times for tasks or events.",
+      "definitionUz": "Ishlar va tadbirlar vaqti belgilangan tartib.",
+      "exampleEn": "Check your study schedule every evening.",
+      "exampleUz": "Har oqshom o'qish jadvalingizni tekshiring.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 136,
+      "english": "database",
+      "uzbekLatin": "ma'lumotlar bazasi",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈdeɪtəbeɪs/",
+      "ipaUk": "/ˈdeɪtəbeɪs/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B2",
+      "frequencyRank": 136,
+      "definitionEn": "An organized collection of structured data.",
+      "definitionUz": "Tartibga solingan ma'lumotlar ombori.",
+      "exampleEn": "All words are stored in a local database.",
+      "exampleUz": "Barcha so'zlar mahalliy ma'lumotlar bazasida saqlanadi.",
+      "deckIds": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 137,
+      "english": "feature",
+      "uzbekLatin": "funksiya",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈfiːtʃər/",
+      "ipaUk": "/ˈfiːtʃə/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 137,
+      "definitionEn": "A distinctive capability or part of a product.",
+      "definitionUz": "Mahsulot yoki ilovaning alohida imkoniyati.",
+      "exampleEn": "Offline search is our most requested feature.",
+      "exampleUz": "Oflayn qidiruv — eng ko'p so'ralgan funksiya.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 138,
+      "english": "feedback",
+      "uzbekLatin": "fikr-mulohaza",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈfiːdbæk/",
+      "ipaUk": "/ˈfiːdbæk/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 138,
+      "definitionEn": "Comments on how well someone or something works.",
+      "definitionUz": "Ish sifati haqidagi javob va takliflar.",
+      "exampleEn": "User feedback helps us refine the app.",
+      "exampleUz": "Foydalanuvchi fikr-mulohazasi ilovani yaxshilashga yordam beradi.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 139,
+      "english": "collaborate",
+      "uzbekLatin": "hamkorlik qilmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/kəˈlæbəreɪt/",
+      "ipaUk": "/kəˈlæbəreɪt/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B2",
+      "frequencyRank": 139,
+      "definitionEn": "To work jointly with others on a task.",
+      "definitionUz": "Umumiy natija uchun boshqalar bilan birga ishlamoq.",
+      "exampleEn": "Designers and engineers collaborate closely.",
+      "exampleUz": "Dizaynerlar va muhandislar yaqindan hamkorlik qiladilar.",
+      "deckIds": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 140,
+      "english": "deploy",
+      "uzbekLatin": "ishga tushirmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/dɪˈplɔɪ/",
+      "ipaUk": "/dɪˈplɔɪ/",
+      "partOfSpeech": "VERB",
+      "cefrLevel": "B2",
+      "frequencyRank": 140,
+      "definitionEn": "To release software into active use.",
+      "definitionUz": "Dasturni foydalanuvchilar uchun ishga chiqarmoq.",
+      "exampleEn": "We will deploy the update tomorrow.",
+      "exampleUz": "Biz yangilanishni ertaga ishga tushiramiz.",
+      "deckIds": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 141,
+      "english": "skill",
+      "uzbekLatin": "ko'nikma",
+      "uzbekCyrillic": "",
+      "ipaUs": "/skɪl/",
+      "ipaUk": "/skɪl/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "A2",
+      "frequencyRank": 141,
+      "definitionEn": "The ability to do something well through practice.",
+      "definitionUz": "Mashq orqali egallangan mahorat.",
+      "exampleEn": "Communication is a vital career skill.",
+      "exampleUz": "Muloqot — muhim karyera ko'nikmasi.",
+      "deckIds": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": 142,
+      "english": "career",
+      "uzbekLatin": "karyera",
+      "uzbekCyrillic": "",
+      "ipaUs": "/kəˈrɪr/",
+      "ipaUk": "/kəˈrɪə/",
+      "partOfSpeech": "NOUN",
+      "cefrLevel": "B1",
+      "frequencyRank": 142,
+      "definitionEn": "A person's long-term professional journey.",
+      "definitionUz": "Kasbiy rivojlanish va mehnat faoliyati yo'li.",
+      "exampleEn": "Continuous learning boosts your career.",
+      "exampleUz": "Uzluksiz o'rganish karyerangizni yuksaltiradi.",
+      "deckIds": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 143,
+      "english": "look up",
+      "uzbekLatin": "lug'atdan izlamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/lʊk ʌp/",
+      "ipaUk": "/lʊk ʌp/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "A2",
+      "frequencyRank": 143,
+      "definitionEn": "To search for information in a book or app.",
+      "definitionUz": "Kitob yoki ilovadan ma'lumot qidirib topmoq.",
+      "exampleEn": "Look up unfamiliar words right away.",
+      "exampleUz": "Notanish so'zlarni darhol lug'atdan izlang.",
+      "deckIds": [
+        2,
+        8
+      ]
+    },
+    {
+      "id": 144,
+      "english": "give up",
+      "uzbekLatin": "taslim bo'lmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɡɪv ʌp/",
+      "ipaUk": "/ɡɪv ʌp/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B1",
+      "frequencyRank": 144,
+      "definitionEn": "To stop trying before finishing something.",
+      "definitionUz": "Maqsadga yetmasdan harakatni to'xtatmoq.",
+      "exampleEn": "Never give up when grammar feels tricky.",
+      "exampleUz": "Grammatika qiyin tuyulganda ham taslim bo'lmang.",
+      "deckIds": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": 145,
+      "english": "figure out",
+      "uzbekLatin": "tushunib yetmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈfɪɡjər aʊt/",
+      "ipaUk": "/ˈfɪɡjər aʊt/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B1",
+      "frequencyRank": 145,
+      "definitionEn": "To solve or understand something after thinking.",
+      "definitionUz": "O'ylab ko'rib biror narsaning yechimini topmoq.",
+      "exampleEn": "You will figure out the pattern soon.",
+      "exampleUz": "Tez orada qonuniyatni tushunib yetasiz.",
+      "deckIds": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": 146,
+      "english": "carry on",
+      "uzbekLatin": "davom ettirmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ˈkæri ɑːn/",
+      "ipaUk": "/ˈkæri ɒn/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B1",
+      "frequencyRank": 146,
+      "definitionEn": "To continue doing what you started.",
+      "definitionUz": "Boshlagan ishni to'xtatmasdan olib bormoq.",
+      "exampleEn": "Take a short break, then carry on studying.",
+      "exampleUz": "Qisqa tanaffus qiling, keyin o'qishni davom ettiring.",
+      "deckIds": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": 147,
+      "english": "pick up",
+      "uzbekLatin": "tez o'zlashtirmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/pɪk ʌp/",
+      "ipaUk": "/pɪk ʌp/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B1",
+      "frequencyRank": 147,
+      "definitionEn": "To learn a skill or phrase naturally.",
+      "definitionUz": "Ko'nikma yoki iborani oson o'rganib olmoq.",
+      "exampleEn": "Children pick up new accents quickly.",
+      "exampleUz": "Bolalar yangi talaffuzni tez o'zlashtiradilar.",
+      "deckIds": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": 148,
+      "english": "keep in mind",
+      "uzbekLatin": "yodda tutmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/kiːp ɪn maɪnd/",
+      "ipaUk": "/kiːp ɪn maɪnd/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B1",
+      "frequencyRank": 148,
+      "definitionEn": "To remember and consider a fact.",
+      "definitionUz": "Muhim narsani esdan chiqarmaslik.",
+      "exampleEn": "Keep in mind that context changes meaning.",
+      "exampleUz": "Kontekst ma'noni o'zgartirishini yodda tuting.",
+      "deckIds": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": 149,
+      "english": "make sense",
+      "uzbekLatin": "mantiqiy bo'lmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/meɪk sens/",
+      "ipaUk": "/meɪk sens/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B1",
+      "frequencyRank": 149,
+      "definitionEn": "To be clear and easy to understand.",
+      "definitionUz": "Ma'noli va tushunarli tuyulmoq.",
+      "exampleEn": "The explanation finally makes sense to me.",
+      "exampleUz": "Tushuntirish nihoyat menga mantiqiy tuyuldi.",
+      "deckIds": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": 150,
+      "english": "on the other hand",
+      "uzbekLatin": "boshqa tomondan",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɑːn ði ˈʌðər hænd/",
+      "ipaUk": "/ɒn ði ˈʌðə hænd/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B2",
+      "frequencyRank": 150,
+      "definitionEn": "Used to introduce an opposite point of view.",
+      "definitionUz": "Qarama-qarshi yoki boshqa jihatni kiritish iborasi.",
+      "exampleEn": "Studying alone is quiet; on the other hand, group practice is fun.",
+      "exampleUz": "Yolg'iz o'qish tinch; boshqa tomondan, guruhda mashq qilish qiziq.",
+      "deckIds": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": 151,
+      "english": "in the long run",
+      "uzbekLatin": "uzoq muddatda",
+      "uzbekCyrillic": "",
+      "ipaUs": "/ɪn ðə lɔːŋ rʌn/",
+      "ipaUk": "/ɪn ðə lɒŋ rʌn/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B2",
+      "frequencyRank": 151,
+      "definitionEn": "Over a long period of time in the future.",
+      "definitionUz": "Kelajakda, uzoq vaqt davomida.",
+      "exampleEn": "Ten minutes a day pays off in the long run.",
+      "exampleUz": "Kuniga o'n daqiqa uzoq muddatda katta samara beradi.",
+      "deckIds": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": 152,
+      "english": "break the ice",
+      "uzbekLatin": "muloqotni boshlamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/breɪk ði aɪs/",
+      "ipaUk": "/breɪk ði aɪs/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B2",
+      "frequencyRank": 152,
+      "definitionEn": "To make people feel relaxed in a new situation.",
+      "definitionUz": "Yangi davrada noqulaylikni yo'qotib suhbat ochmoq.",
+      "exampleEn": "A friendly greeting helps break the ice.",
+      "exampleUz": "Samimiy salomlashish muloqotni boshlashga yordam beradi.",
+      "deckIds": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": 153,
+      "english": "put off",
+      "uzbekLatin": "kechiktirmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/pʊt ɔːf/",
+      "ipaUk": "/pʊt ɒf/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B1",
+      "frequencyRank": 153,
+      "definitionEn": "To delay doing something until later.",
+      "definitionUz": "Biror ishni keyinroqqa qoldirmoq.",
+      "exampleEn": "Do not put off today's review until tomorrow.",
+      "exampleUz": "Bugungi takrorlashni ertaga kechiktirmang.",
+      "deckIds": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": 154,
+      "english": "come across",
+      "uzbekLatin": "duch kelmoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/kʌm əˈkrɔːs/",
+      "ipaUk": "/kʌm əˈkrɒs/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B1",
+      "frequencyRank": 154,
+      "definitionEn": "To find or meet something by chance.",
+      "definitionUz": "Tasodifan topib olmoq yoki uchratmoq.",
+      "exampleEn": "I came across an interesting proverb while reading.",
+      "exampleUz": "O'qiyotib qiziq bir maqolga duch keldim.",
+      "deckIds": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": 155,
+      "english": "brush up on",
+      "uzbekLatin": "bilimni yangilamoq",
+      "uzbekCyrillic": "",
+      "ipaUs": "/brʌʃ ʌp ɑːn/",
+      "ipaUk": "/brʌʃ ʌp ɒn/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B2",
+      "frequencyRank": 155,
+      "definitionEn": "To review and improve an old skill.",
+      "definitionUz": "Avval o'rganilgan bilimni qayta charxlamoq.",
+      "exampleEn": "Let's brush up on irregular verbs before the test.",
+      "exampleUz": "Testdan oldin noto'g'ri fe'llarni yangilab olaylik.",
+      "deckIds": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": 156,
+      "english": "by heart",
+      "uzbekLatin": "yoddan",
+      "uzbekCyrillic": "",
+      "ipaUs": "/baɪ hɑːrt/",
+      "ipaUk": "/baɪ hɑːt/",
+      "partOfSpeech": "PHRASE",
+      "cefrLevel": "B1",
+      "frequencyRank": 156,
+      "definitionEn": "From memory without looking at notes.",
+      "definitionUz": "Yozuvga qaramasdan, xotiradan.",
+      "exampleEn": "She knows all fifty expressions by heart.",
+      "exampleUz": "U barcha ellikta iborani yoddan biladi.",
+      "deckIds": [
+        3,
+        8
+      ]
+    }
+  ]
+}
